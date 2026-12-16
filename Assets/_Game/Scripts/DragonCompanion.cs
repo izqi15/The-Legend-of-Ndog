@@ -742,93 +742,112 @@ if (puzzle != null)
         return material;
     }
 
-    private void OnGUI()
-    {
-        if (!initialized)
-            return;
+    
+private void OnGUI()
+{
+    if (!initialized)
+        return;
 
-        if (playerHealth != null && playerHealth.IsDead)
-            return;
+    if (playerHealth != null && playerHealth.IsDead)
+        return;
 
-        Matrix4x4 originalMatrix = GUI.matrix;
-        Color originalColor = GUI.color;
+    Matrix4x4 originalMatrix = GUI.matrix;
+    Color originalColor = GUI.color;
 
-        float scale = Mathf.Max(
-            0.5f,
-            Screen.height / 720f
-        );
+    float scale = Mathf.Max(
+        0.5f,
+        Screen.height / 720f
+    );
 
-        GUI.matrix = Matrix4x4.Scale(
-            new Vector3(scale, scale, 1f)
-        );
+    GUI.matrix = Matrix4x4.Scale(
+        new Vector3(scale, scale, 1f)
+    );
 
-        float width = Screen.width / scale;
-        float height = Screen.height / scale;
+    // Panel berada tepat di bawah HP Ndog Keeper.
+    float x = 16f;
+    float y = 138f;
 
-        float x = width - 236f;
-        float y = height - 150f;
+    float panelWidth = 260f;
+    float panelHeight = 76f;
 
-        GUI.color = new Color(0.04f, 0.02f, 0.01f, 0.9f);
+    // Background panel.
+    GUI.color = new Color(
+        0.04f, 0.025f, 0.015f, 0.9f
+    );
 
-        GUI.DrawTexture(
-            new Rect(x, y, 220f, 100f),
-            Texture2D.whiteTexture
-        );
+    GUI.DrawTexture(
+        new Rect(x, y, panelWidth, panelHeight),
+        Texture2D.whiteTexture
+    );
 
-        GUI.color = Color.white;
+    GUI.color = Color.white;
 
-        GUIStyle title = new GUIStyle(GUI.skin.label);
-        title.fontSize = 18;
-        title.fontStyle = FontStyle.Bold;
-        title.normal.textColor =
-            new Color(1f, 0.65f, 0.2f);
+    // Title.
+    GUIStyle title = new GUIStyle(GUI.skin.label);
 
-        GUI.Label(
-            new Rect(x + 12f, y + 6f, 200f, 28f),
-            dragonName + " - FIRE DRAGON",
-            title
-        );
+    title.fontSize = 17;
+    title.fontStyle = FontStyle.Bold;
 
-        GUIStyle text = new GUIStyle(GUI.skin.label);
-        text.fontSize = 14;
-        text.normal.textColor = Color.white;
+    title.normal.textColor =
+        new Color(1f, 0.65f, 0.2f);
 
-        string status = skillTimer <= 0f
-            ? "READY"
-            : skillTimer.ToString("F1") + "s";
+    GUI.Label(
+        new Rect(x + 12f, y + 7f, 235f, 23f),
+        "IGNIS - FIRE BREATH",
+        title
+    );
 
-        GUI.Label(
-            new Rect(x + 12f, y + 36f, 200f, 25f),
-            "[E] Fire Breath : " + status,
-            text
-        );
+    // Skill status.
+    GUIStyle text = new GUIStyle(GUI.skin.label);
 
-        float progress = 1f - Mathf.Clamp01(
-            skillTimer / Mathf.Max(0.01f, skillCooldown)
-        );
+    text.fontSize = 13;
+    text.normal.textColor = Color.white;
 
-        GUI.color = new Color(0.2f, 0.12f, 0.06f);
+    string status = skillTimer <= 0f
+        ? "READY"
+        : "COOLDOWN  " + skillTimer.ToString("F1") + "s";
 
-        GUI.DrawTexture(
-            new Rect(x + 12f, y + 69f, 196f, 12f),
-            Texture2D.whiteTexture
-        );
+    GUI.Label(
+        new Rect(x + 12f, y + 32f, 235f, 20f),
+        status,
+        text
+    );
 
-        GUI.color = new Color(1f, 0.45f, 0.05f);
+    // Cooldown progress.
+    float progress = 1f - Mathf.Clamp01(
+        skillTimer / Mathf.Max(0.01f, skillCooldown)
+    );
 
-        GUI.DrawTexture(
-            new Rect(
-                x + 12f,
-                y + 69f,
-                196f * progress,
-                12f
-            ),
-            Texture2D.whiteTexture
-        );
+    // Background bar.
+    GUI.color = new Color(
+        0.22f, 0.13f, 0.08f, 1f
+    );
 
-        GUI.matrix = originalMatrix;
-        GUI.color = originalColor;
-    }
+    GUI.DrawTexture(
+        new Rect(x + 12f, y + 55f, 236f, 10f),
+        Texture2D.whiteTexture
+    );
+
+    // Active bar.
+    GUI.color = skillTimer <= 0f
+        ? new Color(1f, 0.75f, 0.2f)
+        : new Color(1f, 0.38f, 0.04f);
+
+    GUI.DrawTexture(
+        new Rect(
+            x + 12f,
+            y + 55f,
+            236f * progress,
+            10f
+        ),
+        Texture2D.whiteTexture
+    );
+
+    // Restore GUI settings.
+    GUI.matrix = originalMatrix;
+    GUI.color = originalColor;
+}
+
 
     private void OnDestroy()
     {

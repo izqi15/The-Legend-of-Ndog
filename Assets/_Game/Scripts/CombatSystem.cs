@@ -129,6 +129,13 @@ bool attackPressed =
     mouseAttack ||
     mobileAttack;
 
+    if (!playerHealth.IsDead &&
+    attackPressed &&
+    attackTimer <= 0f)
+{
+    Attack();
+}
+
         AnimateSword();
         UpdatePopups();
     }

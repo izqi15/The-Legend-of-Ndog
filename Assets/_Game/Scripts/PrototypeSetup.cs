@@ -14,6 +14,9 @@ public class PrototypeSetup : MonoBehaviour
     public float gravity = -20f;
     [Header("Jump Settings")]
     public float jumpHeight = 1.5f;
+    [Header("Lava Death Settings")]
+    [SerializeField] private float lavaDeathY = -2.5f;
+
 
     [Header("Camera Settings")]
     public Vector3 cameraOffset = new Vector3(0, 12, -10);
@@ -103,19 +106,55 @@ mobileControls.Initialize();
 
 
 
+
 private void Update()
 {
     if (player == null || controller == null)
         return;
 
+    // =========================================
+    // LAVA DEATH DETECTION
+    // =========================================
+
+    if (playerHealth != null &&
+        !playerHealth.IsDead &&
+        player.position.y <= lavaDeathY)
+    {
+        // Lava ignores dodge invulnerability.
+        playerHealth.IsInvulnerable = false;
+
+        // Instantly reduce HP to zero.
+        playerHealth.TakeDamage(
+            playerHealth.CurrentHealth
+        );
+
+        Debug.Log(
+            "[Player] The Ndog Keeper fell into lava and died!"
+        );
+
+        return;
+    }
+
+    // =========================================
+    // DEATH CHECK
+    // =========================================
+
     if (playerHealth != null && playerHealth.IsDead)
         return;
+
+    // =========================================
+    // DUNGEON COMPLETION CHECK
+    // =========================================
 
     DungeonPuzzleSystem puzzle =
         GetComponent<DungeonPuzzleSystem>();
 
     if (puzzle != null && puzzle.LevelCompleted)
         return;
+
+    // =========================================
+    // MOVEMENT
+    // =========================================
 
     bool wasDodging = dodgeTimer > 0f;
 
@@ -127,6 +166,7 @@ private void Update()
             wasDodging || dodgeTimer > 0f;
     }
 }
+
 
 
     private void LateUpdate()

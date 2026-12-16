@@ -420,6 +420,7 @@ MonoBehaviour:
   dodgeCooldown: 0.8
   rotationSpeed: 15
   gravity: -20
+  jumpHeight: 1.5
   cameraOffset: {x: 0, y: 12, z: -10}
   cameraSmoothness: 8
 --- !u!4 &1841150442
@@ -449,9 +450,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3450cb6109d045adbaa37bbb24f502f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireDungeonGenerator
-  seed: 2026
+  mapScale: 2
+  platformThickness: 3
+  stoneTileSize: 1.5
+  generateStoneTiles: 1
+  stairWidth: 2.8
+  stairDepth: 0.55
+  stairRiser: 0.18
+  lavaSizeX: 180
+  lavaSizeZ: 240
+  lavaLevel: -3.7
+  lavaGlow: 2.5
+  emberCount: 35
+  basaltCount: 65
   torchIntensity: 5
-  lavaGlow: 2
+  generateTorches: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
