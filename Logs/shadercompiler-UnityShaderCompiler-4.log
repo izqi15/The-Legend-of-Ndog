@@ -10,3 +10,6 @@ RunExternalCompiler: end
 compileSnippet complete
  ok=1 outsize=2016
 
+Cmd: shutdown
+
+Quitting shader compiler process

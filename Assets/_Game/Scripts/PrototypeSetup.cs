@@ -101,6 +101,35 @@ if (mobileControls == null)
 }
 
 mobileControls.Initialize();
+
+
+// Initialize Dungeon Minimap
+DungeonMinimap minimap =
+    GetComponent<DungeonMinimap>();
+
+if (minimap == null)
+{
+    minimap =
+        gameObject.AddComponent<DungeonMinimap>();
+}
+
+Transform dungeonRoot =
+    transform.Find("Chapter 1 - Fire Dungeon");
+
+if (dungeonRoot != null)
+{
+    minimap.Initialize(
+        player,
+        dungeonRoot
+    );
+}
+else
+{
+    Debug.LogError(
+        "[PrototypeSetup] Dungeon root not found. Minimap cannot initialize."
+    );
+}
+
 }
 
 

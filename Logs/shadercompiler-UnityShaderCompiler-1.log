@@ -19,3 +19,4 @@ RunExternalCompiler: end
 compileSnippet complete
  ok=1 outsize=37761
 
+Cmd: shutdown

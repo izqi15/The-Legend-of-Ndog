@@ -62,6 +62,7 @@
     <Compile Include="Assets/_Game/Scripts/MobileControlsUI.cs" />
     <Compile Include="Assets/_Game/Scripts/MobileInput.cs" />
     <Compile Include="Assets/_Game/Scripts/MobileActionButton.cs" />
+    <Compile Include="Assets/_Game/Scripts/DungeonMinimap.cs" />
     <Compile Include="Assets/TutorialInfo/Readme.cs" />
     <Compile Include="Assets/_Game/Scripts/FireDungeonGenerator.cs" />
     <Compile Include="Assets/_Game/Scripts/HealthSystem.cs" />
