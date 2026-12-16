@@ -1,0 +1,858 @@
+using UnityEngine.UI;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using System.Collections;
+
+[DisallowMultipleComponent]
+public class DragonCompanion : MonoBehaviour
+{
+    private DragonCompanion dragonCompanion;
+private Text buttonLabel;
+    [Header("Companion Settings")]
+    public string dragonName = "Ignis";
+    public float followSpeed = 6f;
+    public float hoverHeight = 2.2f;
+    public float followDistance = 1.8f;
+    public float teleportDistance = 12f;
+
+    [Header("Automatic Fireball")]
+    public float detectionRange = 7f;
+    public float fireballDamage = 15f;
+    public float fireballCooldown = 2.5f;
+    public float fireballSpeed = 12f;
+
+    [Header("Fire Breath Skill")]
+    public float skillDamage = 35f;
+    public float skillRange = 5f;
+    public float skillAngle = 100f;
+    public float skillCooldown = 8f;
+
+    private Transform player;
+    private HealthSystem playerHealth;
+
+    private Transform dragon;
+    private Transform visual;
+    private Transform leftWing;
+    private Transform rightWing;
+    private Transform tail;
+    private Transform mouth;
+
+    private Material bodyMaterial;
+    private Material bellyMaterial;
+    private Material wingMaterial;
+    private Material hornMaterial;
+    private Material eyeMaterial;
+    private Material fireMaterial;
+
+    private float attackTimer;
+    private float skillTimer;
+    private float scanTimer;
+    private float breathTimer;
+
+    private GoblinAI currentTarget;
+    private bool initialized;
+
+    public void Initialize(Transform target)
+    {
+        if (initialized || target == null)
+            return;
+
+        player = target;
+        playerHealth = player.GetComponent<HealthSystem>();
+
+        CreateMaterials();
+        CreateDragon();
+
+        initialized = true;
+    }
+
+    private void Update()
+    {
+DungeonPuzzleSystem puzzle =
+    GetComponent<DungeonPuzzleSystem>();
+
+if (puzzle != null && puzzle.LevelCompleted)
+    return;
+
+        if (!initialized || player == null)
+            return;
+
+        if (playerHealth != null && playerHealth.IsDead)
+            return;
+
+        float dt = Time.deltaTime;
+
+        attackTimer = Mathf.Max(0f, attackTimer - dt);
+        skillTimer = Mathf.Max(0f, skillTimer - dt);
+        scanTimer -= dt;
+        breathTimer = Mathf.Max(0f, breathTimer - dt);
+
+        // Scan musuh secara berkala.
+        if (scanTimer <= 0f)
+        {
+            currentTarget = FindNearestEnemy();
+            scanTimer = 0.25f;
+        }
+
+        FollowPlayer();
+        AnimateDragon();
+
+        Keyboard keyboard = Keyboard.current;
+
+bool keyboardSkill =
+    keyboard != null &&
+    keyboard.eKey.wasPressedThisFrame;
+
+bool mobileSkill = MobileInput.ConsumeSkill();
+
+if ((keyboardSkill || mobileSkill) &&
+    skillTimer <= 0f)
+{
+    FireBreath();
+}
+
+        // Serangan otomatis.
+        if (IsValidTarget(currentTarget) &&
+            attackTimer <= 0f &&
+            breathTimer <= 0f)
+        {
+            float distance = Vector3.Distance(
+                dragon.position,
+                currentTarget.transform.position
+            );
+
+            if (distance <= detectionRange + 2f)
+            {
+                StartCoroutine(
+                    FireballRoutine(currentTarget)
+                );
+
+                attackTimer = fireballCooldown;
+            }
+        }
+    }
+
+    private void FollowPlayer()
+    {
+        Vector3 desiredPosition =
+            player.position -
+            player.forward * followDistance +
+            player.right * 1.3f +
+            Vector3.up * hoverHeight;
+
+        desiredPosition.y +=
+            Mathf.Sin(Time.time * 3f) * 0.2f;
+
+        float distance = Vector3.Distance(
+            dragon.position,
+            desiredPosition
+        );
+
+        if (distance > teleportDistance)
+        {
+            dragon.position = desiredPosition;
+        }
+        else
+        {
+            dragon.position = Vector3.Lerp(
+                dragon.position,
+                desiredPosition,
+                1f - Mathf.Exp(
+                    -followSpeed * Time.deltaTime
+                )
+            );
+        }
+
+        Vector3 lookDirection = player.forward;
+
+        if (IsValidTarget(currentTarget))
+        {
+            lookDirection =
+                currentTarget.transform.position -
+                dragon.position;
+        }
+
+        if (breathTimer > 0f)
+            lookDirection = player.forward;
+
+        lookDirection.y = 0f;
+
+        if (lookDirection.sqrMagnitude > 0.001f)
+        {
+            dragon.rotation = Quaternion.Slerp(
+                dragon.rotation,
+                Quaternion.LookRotation(lookDirection),
+                1f - Mathf.Exp(-10f * Time.deltaTime)
+            );
+        }
+    }
+
+    private void AnimateDragon()
+    {
+        float flap = Mathf.Sin(Time.time * 12f) * 35f;
+
+        leftWing.localRotation =
+            Quaternion.Euler(0f, 0f, -flap);
+
+        rightWing.localRotation =
+            Quaternion.Euler(0f, 0f, flap);
+
+        tail.localRotation = Quaternion.Euler(
+            0f,
+            Mathf.Sin(Time.time * 5f) * 18f,
+            0f
+        );
+
+        visual.localRotation = Quaternion.Euler(
+            Mathf.Sin(Time.time * 3f) * 5f,
+            0f,
+            Mathf.Sin(Time.time * 2f) * 4f
+        );
+    }
+
+    private GoblinAI FindNearestEnemy()
+    {
+        GoblinAI[] enemies =
+            FindObjectsByType<GoblinAI>(
+                FindObjectsSortMode.None
+            );
+
+        GoblinAI nearest = null;
+        float nearestDistance = detectionRange;
+
+        foreach (GoblinAI enemy in enemies)
+        {
+            if (!IsValidTarget(enemy))
+                continue;
+
+            float distance = Vector3.Distance(
+                player.position,
+                enemy.transform.position
+            );
+
+            if (distance < nearestDistance)
+            {
+                nearest = enemy;
+                nearestDistance = distance;
+            }
+        }
+
+        return nearest;
+    }
+
+    private bool IsValidTarget(GoblinAI enemy)
+    {
+        return enemy != null &&
+               enemy.Health != null &&
+               !enemy.Health.IsDead;
+    }
+
+    private IEnumerator FireballRoutine(GoblinAI target)
+    {
+        if (!IsValidTarget(target))
+            yield break;
+
+        GameObject projectile = CreateFireOrb(
+            mouth.position,
+            0.35f
+        );
+
+        float lifetime = 3f;
+
+        while (lifetime > 0f && IsValidTarget(target))
+        {
+            if (playerHealth != null && playerHealth.IsDead)
+                break;
+
+            Vector3 targetPosition =
+                target.transform.position +
+                Vector3.up * 0.9f;
+
+            projectile.transform.position =
+                Vector3.MoveTowards(
+                    projectile.transform.position,
+                    targetPosition,
+                    fireballSpeed * Time.deltaTime
+                );
+
+            if (Vector3.Distance(
+                projectile.transform.position,
+                targetPosition) < 0.25f)
+            {
+                Vector3 direction =
+                    target.transform.position -
+                    dragon.position;
+
+                if (target.Health.TakeDamage(fireballDamage))
+                {
+                    if (!target.Health.IsDead)
+                        target.ApplyKnockback(direction);
+                }
+
+                StartCoroutine(
+                    ImpactEffect(targetPosition)
+                );
+
+                break;
+            }
+
+            lifetime -= Time.deltaTime;
+            yield return null;
+        }
+
+        Destroy(projectile);
+    }
+
+    private void FireBreath()
+    {
+        skillTimer = skillCooldown;
+        breathTimer = 0.65f;
+
+        Vector3 direction = player.forward;
+        Vector3 origin = player.position;
+
+        DungeonPuzzleSystem puzzle =
+    GetComponent<DungeonPuzzleSystem>();
+
+if (puzzle != null)
+{
+    puzzle.ActivateAltarsInCone(
+        origin,
+        direction,
+        skillRange,
+        skillAngle
+    );
+}
+
+        GoblinAI[] enemies =
+            FindObjectsByType<GoblinAI>(
+                FindObjectsSortMode.None
+            );
+
+        foreach (GoblinAI enemy in enemies)
+        {
+            if (!IsValidTarget(enemy))
+                continue;
+
+            Vector3 offset =
+                enemy.transform.position - origin;
+
+            if (Mathf.Abs(offset.y) > 2f)
+                continue;
+
+            offset.y = 0f;
+
+            if (offset.magnitude > skillRange)
+                continue;
+
+            if (Vector3.Angle(direction, offset) >
+                skillAngle * 0.5f)
+                continue;
+
+            if (enemy.Health.TakeDamage(skillDamage))
+            {
+                if (!enemy.Health.IsDead)
+                    enemy.ApplyKnockback(offset);
+
+                StartCoroutine(
+                    ImpactEffect(
+                        enemy.transform.position +
+                        Vector3.up
+                    )
+                );
+            }
+        }
+
+        StartCoroutine(
+            FireBreathEffect(direction)
+        );
+    }
+
+    private IEnumerator FireBreathEffect(Vector3 direction)
+    {
+        Vector3 start = mouth.position;
+
+        // Efek semburan api berbentuk cone.
+        for (int i = 0; i < 24; i++)
+        {
+            float angle = Random.Range(
+                -skillAngle * 0.5f,
+                skillAngle * 0.5f
+            );
+
+            Vector3 fireDirection =
+                Quaternion.Euler(0f, angle, 0f) *
+                direction;
+
+            fireDirection.y = Random.Range(-0.4f, -0.05f);
+            fireDirection.Normalize();
+
+            GameObject flame = CreateFireOrb(
+                start,
+                Random.Range(0.2f, 0.45f)
+            );
+
+            StartCoroutine(
+                MoveFlame(flame, fireDirection)
+            );
+
+            if (i % 4 == 0)
+                yield return new WaitForSeconds(0.035f);
+        }
+    }
+
+    private IEnumerator MoveFlame(
+        GameObject flame,
+        Vector3 direction)
+    {
+        float duration = 0.5f;
+        float timer = 0f;
+
+        Vector3 originalScale =
+            flame.transform.localScale;
+
+        while (timer < duration)
+        {
+            flame.transform.position +=
+                direction * skillRange *
+                2f * Time.deltaTime;
+
+            flame.transform.localScale =
+                originalScale *
+                Mathf.Lerp(1f, 2.5f, timer / duration);
+
+            timer += Time.deltaTime;
+
+            yield return null;
+        }
+
+        Destroy(flame);
+    }
+
+    private IEnumerator ImpactEffect(Vector3 position)
+    {
+        GameObject impact = CreateFireOrb(position, 0.4f);
+
+        float timer = 0f;
+        float duration = 0.3f;
+
+        while (timer < duration)
+        {
+            impact.transform.localScale =
+                Vector3.one * Mathf.Lerp(
+                    0.4f, 1.3f, timer / duration
+                );
+
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        Destroy(impact);
+    }
+
+    private GameObject CreateFireOrb(
+        Vector3 position,
+        float size)
+    {
+        GameObject orb =
+            GameObject.CreatePrimitive(PrimitiveType.Sphere);
+
+        orb.name = "Ignis Fire Effect";
+        orb.transform.SetParent(transform, true);
+        orb.transform.position = position;
+        orb.transform.localScale = Vector3.one * size;
+
+        orb.GetComponent<Renderer>().sharedMaterial =
+            fireMaterial;
+
+        Collider col = orb.GetComponent<Collider>();
+
+        if (col != null)
+        {
+            col.enabled = false;
+            Destroy(col);
+        }
+
+        return orb;
+    }
+
+    private void CreateMaterials()
+    {
+        bodyMaterial = MakeMaterial(
+            new Color(0.9f, 0.22f, 0.035f)
+        );
+
+        bellyMaterial = MakeMaterial(
+            new Color(1f, 0.65f, 0.18f)
+        );
+
+        wingMaterial = MakeMaterial(
+            new Color(0.5f, 0.045f, 0.02f)
+        );
+
+        hornMaterial = MakeMaterial(
+            new Color(1f, 0.83f, 0.45f)
+        );
+
+        eyeMaterial = MakeMaterial(
+            new Color(0.035f, 0.015f, 0.005f)
+        );
+
+        fireMaterial = MakeMaterial(
+            new Color(1f, 0.35f, 0.025f)
+        );
+
+        fireMaterial.EnableKeyword("_EMISSION");
+
+        fireMaterial.SetColor(
+            "_EmissionColor",
+            new Color(1f, 0.3f, 0.025f) * 4f
+        );
+    }
+
+    private void CreateDragon()
+    {
+        dragon = new GameObject(
+            dragonName + " - Fire Dragon"
+        ).transform;
+
+        dragon.SetParent(transform, true);
+
+        dragon.position =
+            player.position +
+            Vector3.up * hoverHeight -
+            player.forward * followDistance;
+
+        visual = new GameObject("Dragon Model").transform;
+        visual.SetParent(dragon, false);
+
+        // Body
+        Part("Body", PrimitiveType.Sphere,
+            Vector3.zero,
+            new Vector3(0.65f, 0.65f, 0.95f),
+            bodyMaterial, visual);
+
+        // Belly
+        Part("Belly", PrimitiveType.Sphere,
+            new Vector3(0f, -0.17f, 0.15f),
+            new Vector3(0.47f, 0.38f, 0.68f),
+            bellyMaterial, visual);
+
+        // Neck
+        Part("Neck", PrimitiveType.Sphere,
+            new Vector3(0f, 0.18f, 0.38f),
+            new Vector3(0.35f, 0.5f, 0.35f),
+            bodyMaterial, visual);
+
+        // Head
+        Part("Head", PrimitiveType.Sphere,
+            new Vector3(0f, 0.4f, 0.53f),
+            new Vector3(0.65f, 0.55f, 0.65f),
+            bodyMaterial, visual);
+
+        // Snout
+        Part("Snout", PrimitiveType.Sphere,
+            new Vector3(0f, 0.31f, 0.81f),
+            new Vector3(0.43f, 0.28f, 0.4f),
+            bellyMaterial, visual);
+
+        for (int side = -1; side <= 1; side += 2)
+        {
+            // Eyes
+            Part("Eye", PrimitiveType.Sphere,
+                new Vector3(side * 0.235f, 0.46f, 0.73f),
+                new Vector3(0.16f, 0.19f, 0.13f),
+                eyeMaterial, visual);
+
+            // Eye highlight
+            Part("Eye Highlight", PrimitiveType.Sphere,
+                new Vector3(side * 0.24f, 0.49f, 0.79f),
+                Vector3.one * 0.045f,
+                hornMaterial, visual);
+
+            // Horns
+            GameObject horn = Part(
+                "Horn", PrimitiveType.Capsule,
+                new Vector3(side * 0.19f, 0.69f, 0.4f),
+                new Vector3(0.12f, 0.19f, 0.12f),
+                hornMaterial, visual
+            );
+
+            horn.transform.localRotation =
+                Quaternion.Euler(
+                    -25f, 0f, -side * 25f
+                );
+
+            // Front feet
+            Part("Front Foot", PrimitiveType.Sphere,
+                new Vector3(side * 0.23f, -0.3f, 0.28f),
+                new Vector3(0.22f, 0.3f, 0.24f),
+                bodyMaterial, visual);
+
+            // Back feet
+            Part("Back Foot", PrimitiveType.Sphere,
+                new Vector3(side * 0.23f, -0.3f, -0.25f),
+                new Vector3(0.26f, 0.3f, 0.3f),
+                bodyMaterial, visual);
+        }
+
+        // Wings
+        leftWing = CreateWing(-1);
+        rightWing = CreateWing(1);
+
+        // Tail
+        tail = new GameObject("Tail Pivot").transform;
+        tail.SetParent(visual, false);
+        tail.localPosition = new Vector3(0f, 0f, -0.4f);
+
+        for (int i = 0; i < 5; i++)
+        {
+            float size = 0.3f - i * 0.04f;
+
+            Part("Tail Segment " + i,
+                PrimitiveType.Sphere,
+                new Vector3(
+                    0f,
+                    i * 0.035f,
+                    -i * 0.18f
+                ),
+                new Vector3(size, size, size * 1.4f),
+                bodyMaterial, tail);
+        }
+
+        Part("Tail Flame", PrimitiveType.Sphere,
+            new Vector3(0f, 0.18f, -0.9f),
+            new Vector3(0.18f, 0.3f, 0.18f),
+            fireMaterial, tail);
+
+        // Fire spawn point
+        mouth = new GameObject("Fire Spawn").transform;
+        mouth.SetParent(visual, false);
+        mouth.localPosition =
+            new Vector3(0f, 0.32f, 1.05f);
+
+        // Dynamic orange glow
+        Light glow = dragon.gameObject.AddComponent<Light>();
+
+        glow.type = LightType.Point;
+        glow.color = new Color(1f, 0.3f, 0.05f);
+        glow.intensity = 1.5f;
+        glow.range = 3f;
+        glow.shadows = LightShadows.None;
+    }
+
+    private Transform CreateWing(int side)
+    {
+        Transform pivot = new GameObject(
+            side < 0 ? "Left Wing" : "Right Wing"
+        ).transform;
+
+        pivot.SetParent(visual, false);
+
+        pivot.localPosition =
+            new Vector3(side * 0.25f, 0.15f, -0.05f);
+
+        Mesh mesh = new Mesh();
+        mesh.name = "Dragon Wing Mesh";
+
+        mesh.vertices = new Vector3[]
+        {
+            new Vector3(0f, 0f, 0f),
+            new Vector3(side * 0.45f, 0.15f, 0.15f),
+            new Vector3(side * 1.05f, 0.1f, -0.1f),
+            new Vector3(side * 0.65f, 0f, -0.35f),
+            new Vector3(side * 0.85f, 0f, -0.65f),
+            new Vector3(side * 0.3f, 0f, -0.4f)
+        };
+
+        // Kedua sisi sayap dapat terlihat.
+        mesh.triangles = new int[]
+        {
+            0, 1, 2,
+            0, 2, 3,
+            0, 3, 4,
+            0, 4, 5,
+
+            2, 1, 0,
+            3, 2, 0,
+            4, 3, 0,
+            5, 4, 0
+        };
+
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+
+        MeshFilter filter =
+            pivot.gameObject.AddComponent<MeshFilter>();
+
+        filter.sharedMesh = mesh;
+
+        MeshRenderer renderer =
+            pivot.gameObject.AddComponent<MeshRenderer>();
+
+        renderer.sharedMaterial = wingMaterial;
+
+        // Wing joints
+        Part("Wing Joint", PrimitiveType.Sphere,
+            new Vector3(side * 0.25f, 0.05f, 0f),
+            new Vector3(0.45f, 0.1f, 0.12f),
+            bodyMaterial, pivot);
+
+        return pivot;
+    }
+
+    private GameObject Part(
+        string partName,
+        PrimitiveType type,
+        Vector3 position,
+        Vector3 scale,
+        Material material,
+        Transform parent)
+    {
+        GameObject obj = GameObject.CreatePrimitive(type);
+
+        obj.name = partName;
+        obj.transform.SetParent(parent, false);
+        obj.transform.localPosition = position;
+        obj.transform.localScale = scale;
+
+        obj.GetComponent<Renderer>().sharedMaterial =
+            material;
+
+        Collider col = obj.GetComponent<Collider>();
+
+        if (col != null)
+        {
+            col.enabled = false;
+            Destroy(col);
+        }
+
+        return obj;
+    }
+
+    private Material MakeMaterial(Color color)
+    {
+        Material material = new Material(
+            Shader.Find("Universal Render Pipeline/Lit")
+        );
+
+        material.color = color;
+        material.SetFloat("_Smoothness", 0.2f);
+
+        return material;
+    }
+
+    private void OnGUI()
+    {
+        if (!initialized)
+            return;
+
+        if (playerHealth != null && playerHealth.IsDead)
+            return;
+
+        Matrix4x4 originalMatrix = GUI.matrix;
+        Color originalColor = GUI.color;
+
+        float scale = Mathf.Max(
+            0.5f,
+            Screen.height / 720f
+        );
+
+        GUI.matrix = Matrix4x4.Scale(
+            new Vector3(scale, scale, 1f)
+        );
+
+        float width = Screen.width / scale;
+        float height = Screen.height / scale;
+
+        float x = width - 236f;
+        float y = height - 150f;
+
+        GUI.color = new Color(0.04f, 0.02f, 0.01f, 0.9f);
+
+        GUI.DrawTexture(
+            new Rect(x, y, 220f, 100f),
+            Texture2D.whiteTexture
+        );
+
+        GUI.color = Color.white;
+
+        GUIStyle title = new GUIStyle(GUI.skin.label);
+        title.fontSize = 18;
+        title.fontStyle = FontStyle.Bold;
+        title.normal.textColor =
+            new Color(1f, 0.65f, 0.2f);
+
+        GUI.Label(
+            new Rect(x + 12f, y + 6f, 200f, 28f),
+            dragonName + " - FIRE DRAGON",
+            title
+        );
+
+        GUIStyle text = new GUIStyle(GUI.skin.label);
+        text.fontSize = 14;
+        text.normal.textColor = Color.white;
+
+        string status = skillTimer <= 0f
+            ? "READY"
+            : skillTimer.ToString("F1") + "s";
+
+        GUI.Label(
+            new Rect(x + 12f, y + 36f, 200f, 25f),
+            "[E] Fire Breath : " + status,
+            text
+        );
+
+        float progress = 1f - Mathf.Clamp01(
+            skillTimer / Mathf.Max(0.01f, skillCooldown)
+        );
+
+        GUI.color = new Color(0.2f, 0.12f, 0.06f);
+
+        GUI.DrawTexture(
+            new Rect(x + 12f, y + 69f, 196f, 12f),
+            Texture2D.whiteTexture
+        );
+
+        GUI.color = new Color(1f, 0.45f, 0.05f);
+
+        GUI.DrawTexture(
+            new Rect(
+                x + 12f,
+                y + 69f,
+                196f * progress,
+                12f
+            ),
+            Texture2D.whiteTexture
+        );
+
+        GUI.matrix = originalMatrix;
+        GUI.color = originalColor;
+    }
+
+    private void OnDestroy()
+    {
+        if (leftWing != null)
+            Destroy(leftWing.GetComponent<MeshFilter>().sharedMesh);
+
+        if (rightWing != null)
+            Destroy(rightWing.GetComponent<MeshFilter>().sharedMesh);
+
+        if (dragon != null)
+            Destroy(dragon.gameObject);
+
+        Destroy(bodyMaterial);
+        Destroy(bellyMaterial);
+        Destroy(wingMaterial);
+        Destroy(hornMaterial);
+        Destroy(eyeMaterial);
+        Destroy(fireMaterial);
+    }
+
+    public float SkillRemaining => skillTimer;
+
+public float SkillProgress =>
+    1f - Mathf.Clamp01(
+        skillTimer / Mathf.Max(0.01f, skillCooldown)
+    );
+}
