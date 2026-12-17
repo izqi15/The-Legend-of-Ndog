@@ -51,12 +51,15 @@ private Text buttonLabel;
 
     private DungeonEnemy currentTarget;
     private bool initialized;
+    private CombatSystem progression;
+    private int CurrentLevel => progression == null ? 1 : progression.IgnisLevel;
 
     public void Initialize(Transform target)
     {
         if (initialized || target == null)
             return;
 
+        progression = GetComponent<CombatSystem>();
         player = target;
         playerHealth = player.GetComponent<HealthSystem>();
 
@@ -281,7 +284,7 @@ if ((keyboardSkill || mobileSkill) &&
                     target.transform.position -
                     dragon.position;
 
-                if (target.Health.TakeDamage(fireballDamage))
+                if (target.Health.TakeDamage(fireballDamage + 2f * (CurrentLevel - 1)))
                 {
                     if (!target.Health.IsDead)
                         target.ApplyKnockback(direction);
@@ -345,7 +348,7 @@ if (puzzle != null)
                 skillAngle * 0.5f)
                 continue;
 
-            if (enemy.Health.TakeDamage(skillDamage))
+            if (enemy.Health.TakeDamage(skillDamage + 4f * (CurrentLevel - 1)))
             {
                 if (!enemy.Health.IsDead)
                     enemy.ApplyKnockback(offset);
@@ -781,15 +784,15 @@ private void OnGUI()
     // Title.
     GUIStyle title = new GUIStyle(GUI.skin.label);
 
-    title.fontSize = 17;
+    title.fontSize = 15;
     title.fontStyle = FontStyle.Bold;
 
     title.normal.textColor =
         new Color(1f, 0.65f, 0.2f);
 
     GUI.Label(
-        new Rect(x + 12f, y + 7f, 235f, 23f),
-        "IGNIS - FIRE BREATH",
+        new Rect(x + 12f, y + 1f, 235f, 21f),
+        "IGNIS   Lv." + CurrentLevel + "    FIRE BREATH",
         title
     );
 
@@ -799,12 +802,24 @@ private void OnGUI()
     text.fontSize = 13;
     text.normal.textColor = Color.white;
 
+    if (progression != null)
+    {
+        Rect xp = new Rect(x + 12f, y + 23f, 236f, 17f);
+        GUI.color = new Color(0.11f, 0.09f, 0.18f);
+        GUI.DrawTexture(xp, Texture2D.whiteTexture);
+        GUI.color = new Color(0.47f, 0.23f, 0.78f);
+        GUI.DrawTexture(new Rect(xp.x, xp.y, xp.width * progression.IgnisProgress, xp.height),
+            Texture2D.whiteTexture);
+        GUI.color = Color.white;
+        GUI.Label(new Rect(xp.x + 6f, xp.y - 2f, 225f, 21f), progression.IgnisExpLabel, text);
+    }
+
     string status = skillTimer <= 0f
         ? "READY"
         : "COOLDOWN  " + skillTimer.ToString("F1") + "s";
 
     GUI.Label(
-        new Rect(x + 12f, y + 32f, 235f, 20f),
+        new Rect(x + 12f, y + 40f, 235f, 19f),
         status,
         text
     );
@@ -820,7 +835,7 @@ private void OnGUI()
     );
 
     GUI.DrawTexture(
-        new Rect(x + 12f, y + 55f, 236f, 10f),
+        new Rect(x + 12f, y + 60f, 236f, 10f),
         Texture2D.whiteTexture
     );
 
@@ -832,7 +847,7 @@ private void OnGUI()
     GUI.DrawTexture(
         new Rect(
             x + 12f,
-            y + 55f,
+            y + 60f,
             236f * progress,
             10f
         ),
@@ -871,4 +886,5 @@ public float SkillProgress =>
         skillTimer / Mathf.Max(0.01f, skillCooldown)
     );
 }
+
 

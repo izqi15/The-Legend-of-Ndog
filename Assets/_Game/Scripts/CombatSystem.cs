@@ -30,7 +30,192 @@ public class CombatSystem : MonoBehaviour
     private float swingTimer;
     private float hurtTimer;
 
-    private int experience;
+    // Only the current dungeon attempt owns these values. No global save is cleared.
+    private sealed class LevelTrack
+    {
+        private readonly int first, step;
+        public int Level { get; private set; } = 1;
+        public int XP { get; private set; }
+        public int Needed => first + (Level - 1) * step;
+        public bool Maxed => Level >= 50;
+        public float Fraction => Maxed ? 1f : (float)XP / Needed;
+        public string Label => Maxed ? "MAX" : "EXP " + XP + " / " + Needed;
+
+        public LevelTrack(int first, int step)
+        {
+            this.first = first;
+            this.step = step;
+        }
+
+        public bool Gain(int amount)
+        {
+            if (amount <= 0 || Maxed) return false;
+            int oldLevel = Level;
+            XP += amount;
+            while (!Maxed && XP >= Needed)
+            {
+                XP -= Needed;
+                Level++;
+            }
+            if (Maxed) XP = 0;
+            return Level > oldLevel;
+        }
+
+        public void Reset()
+        {
+            XP = 0;
+            Level = 1;
+        }
+    }
+
+    private class Drop
+    {
+        public Transform model;
+        public Vector3 origin;
+        public int coins, ore;
+    }
+
+    private readonly LevelTrack keeperTrack = new LevelTrack(100, 50);
+    private readonly LevelTrack ignisTrack = new LevelTrack(80, 40);
+    private readonly List<Drop> drops = new List<Drop>();
+    private int coins, ore, earned;
+    private string levelNotice, lostRewards;
+    private float noticeUntil, retryAt;
+    private bool failed, reloading;
+    private DragonCompanion companion;
+
+    public int KeeperLevel => keeperTrack.Level;
+    public int KeeperExp => keeperTrack.XP;
+    public int IgnisLevel => ignisTrack.Level;
+    public int IgnisExp => ignisTrack.XP;
+    public float IgnisProgress => ignisTrack.Fraction;
+    public string IgnisExpLabel => ignisTrack.Label;
+    public int Gold => coins;
+    public int Materials => ore;
+
+    private void Reward(Vector3 position, int xp, bool boss)
+    {
+        if (failed || playerHealth.IsDead) return;
+        earned += xp;
+        bool keeperUp = keeperTrack.Gain(xp);
+        if (companion == null) companion = GetComponent<DragonCompanion>();
+        bool dragonUp = companion != null && companion.isActiveAndEnabled &&
+            ignisTrack.Gain(xp);
+        if (keeperUp || dragonUp)
+        {
+            levelNotice = "LEVEL UP" +
+                (keeperUp ? "    Keeper Lv. " + KeeperLevel : "") +
+                (dragonUp ? "    Ignis Lv. " + IgnisLevel : "");
+            noticeUntil = Time.time + 2.4f;
+        }
+
+        // Keep a drop on the actual floor even if the enemy was knocked off a ledge.
+        if (!Physics.Raycast(position + Vector3.up * 2f, Vector3.down,
+            out RaycastHit ground, 6f, Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore) || ground.point.y < -0.5f)
+            position = player.position;
+        else if (ground.collider.GetComponent<HealthSystem>() == null)
+            position = ground.point;
+
+        GameObject item = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        item.name = "Dungeon loot";
+        item.GetComponent<Collider>().enabled = false;
+        item.GetComponent<Renderer>().sharedMaterial = gold;
+        item.transform.localScale = Vector3.one * 0.38f;
+        item.transform.position = position + Vector3.up * 0.48f;
+        drops.Add(new Drop {
+            model = item.transform, origin = item.transform.position,
+            coins = boss ? 50 : Random.Range(4, 10),
+            ore = boss ? 5 : Random.Range(0, 3)
+        });
+    }
+
+    private void CollectDrops()
+    {
+        for (int i = drops.Count - 1; i >= 0; i--)
+        {
+            Drop drop = drops[i];
+            if (drop.model == null) { drops.RemoveAt(i); continue; }
+            drop.model.rotation = Quaternion.Euler(35f, Time.time * 105f, 45f);
+            drop.model.position = drop.origin + Vector3.up * (Mathf.Sin(Time.time * 3f) * 0.1f);
+            Vector3 offset = player.position - drop.origin;
+            if (Mathf.Abs(offset.y) > 1.3f) continue;
+            offset.y = 0;
+            if (offset.sqrMagnitude > 1.25f * 1.25f) continue;
+            coins += drop.coins;
+            ore += drop.ore;
+            AddPopup(player.position + Vector3.up * 2.8f,
+                "+" + drop.coins + " Gold" + (drop.ore > 0 ? "  +" + drop.ore + " Mat" : ""),
+                new Color(1f, 0.8f, 0.25f));
+            Destroy(drop.model.gameObject);
+            drops.RemoveAt(i);
+        }
+    }
+
+    private void GameOver(HealthSystem source)
+    {
+        if (failed) return;
+        failed = true;
+        lostRewards = "Lost this attempt    " + earned + " EXP   /   " +
+            coins + " Gold   /   " + ore + " Material";
+        retryAt = Time.unscaledTime + 4f;
+        keeperTrack.Reset();
+        ignisTrack.Reset();
+        earned = coins = ore = defeatedEnemies = 0;
+        popups.Clear();
+        foreach (Drop drop in drops)
+            if (drop.model != null) Destroy(drop.model.gameObject);
+        drops.Clear();
+        MobileInput.Reset();
+        Transform controls = transform.Find("Mobile Controls Canvas");
+        if (controls != null) controls.gameObject.SetActive(false);
+        var map = GetComponent<DungeonMinimap>();
+        if (map != null) map.enabled = false;
+    }
+
+    private void Retry()
+    {
+        if (reloading) return;
+        reloading = true;
+        MobileInput.Reset();
+        Time.timeScale = 1f;
+        Scene scene = SceneManager.GetActiveScene();
+        if (scene.buildIndex >= 0) SceneManager.LoadScene(scene.buildIndex);
+        else
+        {
+#if UNITY_EDITOR
+            UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
+                scene.path, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+            SceneManager.LoadScene(scene.name);
+#endif
+        }
+    }
+
+    private void DrawGameOver(float width, float height)
+    {
+        float mid = height * 0.5f;
+        DrawRect(new Rect(0, 0, width, height), new Color(0.045f, 0.018f, 0.015f, 0.9f));
+        GUIStyle label = new GUIStyle(GUI.skin.label);
+        label.alignment = TextAnchor.MiddleCenter;
+        label.fontStyle = FontStyle.Bold;
+        label.fontSize = 16;
+        label.normal.textColor = new Color(1f, 0.73f, 0.32f);
+        GUI.Label(new Rect(0, mid - 138, width, 30), "CHAPTER 1    /    FIRE DUNGEON", label);
+        label.fontSize = 54;
+        label.normal.textColor = new Color(1f, 0.32f, 0.18f);
+        GUI.Label(new Rect(0, mid - 105, width, 80), "GAME OVER", label);
+        DrawRect(new Rect(width * 0.5f - 110, mid - 15, 220, 2), new Color(1f, 0.5f, 0.18f));
+        label.fontSize = 17;
+        label.normal.textColor = Color.white;
+        GUI.Label(new Rect(0, mid, width, 40), lostRewards, label);
+        int seconds = Mathf.Max(0, Mathf.CeilToInt(retryAt - Time.unscaledTime));
+        label.normal.textColor = new Color(1f, 0.77f, 0.44f);
+        GUI.Label(new Rect(0, mid + 54, width, 40), "Restarting in " + seconds + "s", label);
+        label.fontSize = 14;
+        GUI.Label(new Rect(0, mid + 94, width, 30), "Press R or tap to retry now", label);
+    }
+
     private int defeatedEnemies;
     private int goblinCount;
 
@@ -43,7 +228,7 @@ public class CombatSystem : MonoBehaviour
             Mathf.RoundToInt(damage).ToString(), Color.yellow);
         boss.Health.OnDeath += target =>
         {
-            experience += 200;
+            Reward(boss.transform.position, 200, true);
             AddPopup(boss.transform.position + Vector3.up * 3f, "+200 EXP", Color.green);
         };
     }
@@ -79,6 +264,7 @@ public class CombatSystem : MonoBehaviour
                 player.gameObject.AddComponent<HealthSystem>();
 
         playerHealth.Initialize(playerMaxHealth);
+        playerHealth.OnDeath += GameOver;
 
         playerHealth.OnDamaged += damage =>
         {
@@ -121,6 +307,16 @@ public class CombatSystem : MonoBehaviour
     private void Update()
     {
         if (!initialized) return;
+        if (failed)
+        {
+            bool retryKey = Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame;
+            bool touch = Touchscreen.current != null &&
+                Touchscreen.current.primaryTouch.press.wasPressedThisFrame;
+            bool click = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+            if (Time.unscaledTime >= retryAt ||
+                (Time.unscaledTime >= retryAt - 3.5f && (retryKey || touch || click))) Retry();
+            return;
+        }
         DungeonPuzzleSystem puzzle = GetComponent<DungeonPuzzleSystem>();
         if (puzzle != null && puzzle.LevelCompleted) return;
 
@@ -129,15 +325,7 @@ public class CombatSystem : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         Mouse mouse = Mouse.current;
         bool mobileAttack = MobileInput.ConsumeAttack();
-        if (playerHealth.IsDead)
-        {
-            if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
-            {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-                return;
-            }
-        }
-        else
+        CollectDrops();
         {
             bool keyboardAttack = keyboard != null && keyboard.jKey.wasPressedThisFrame;
             bool mouseAttack = !Application.isMobilePlatform && mouse != null &&
@@ -177,7 +365,7 @@ public class CombatSystem : MonoBehaviour
             if (angle > attackAngle * 0.5f)
                 continue;
 
-            if (enemy.Health.TakeDamage(attackDamage))
+            if (enemy.Health.TakeDamage(attackDamage + 3f * (KeeperLevel - 1)))
             {
                 enemy.ApplyKnockback(direction);
             }
@@ -216,7 +404,8 @@ public class CombatSystem : MonoBehaviour
 
         enemy.Health.OnDeath += target =>
         {
-            experience += enemy.expReward;
+            if (failed) return;
+            Reward(enemy.transform.position, enemy.expReward, false);
             defeatedEnemies++;
 
             AddPopup(
@@ -417,8 +606,16 @@ public class CombatSystem : MonoBehaviour
         float width = Screen.width / scale;
         float height = Screen.height / scale;
 
+        if (failed)
+        {
+            DrawGameOver(width, height);
+            GUI.matrix = originalMatrix;
+            GUI.color = originalColor;
+            return;
+        }
+
         GUIStyle titleStyle = new GUIStyle(GUI.skin.label);
-        titleStyle.fontSize = 19;
+        titleStyle.fontSize = 17;
         titleStyle.fontStyle = FontStyle.Bold;
         titleStyle.normal.textColor = Color.white;
 
@@ -433,7 +630,7 @@ public class CombatSystem : MonoBehaviour
 
         GUI.Label(
             new Rect(28, 22, 240, 30),
-            "THE NDOG KEEPER",
+            "THE NDOG KEEPER   Lv." + KeeperLevel,
             titleStyle
         );
 
@@ -451,12 +648,21 @@ public class CombatSystem : MonoBehaviour
             textStyle
         );
 
-        GUI.Label(
-            new Rect(28, 82, 310, 24),
-            "EXP: " + experience +
-            "   Goblins: " + defeatedEnemies + "/" + goblinCount,
-            textStyle
-        );
+        DrawBar(new Rect(28, 80, 232, 19), keeperTrack.Fraction,
+            new Color(0.12f, 0.42f, 0.78f));
+        GUI.Label(new Rect(35, 78, 224, 22), keeperTrack.Label, textStyle);
+        textStyle.fontSize = 12;
+        GUI.Label(new Rect(28, 101, 244, 21),
+            "Gold " + coins + "    Mat " + ore + "    Goblins " + defeatedEnemies + "/" + goblinCount,
+            textStyle);
+        textStyle.fontSize = 14;
+        if (Time.time < noticeUntil)
+        {
+            var notice = new GUIStyle(titleStyle);
+            notice.alignment = TextAnchor.MiddleCenter;
+            notice.normal.textColor = new Color(1f, 0.8f, 0.22f);
+            GUI.Label(new Rect(0, height * 0.29f, width, 32f), levelNotice, notice);
+        }
 
         GUI.Label(
             new Rect(width - 320, 18, 310, 30),
@@ -536,48 +742,6 @@ public class CombatSystem : MonoBehaviour
             DrawRect(new Rect(width - 10, 0, 10, height), red);
         }
 
-        if (playerHealth.IsDead)
-        {
-            DrawRect(
-                new Rect(0, 0, width, height),
-                new Color(0, 0, 0, 0.8f)
-            );
-
-            GUIStyle deathStyle =
-                new GUIStyle(GUI.skin.label);
-
-            deathStyle.fontSize = 42;
-            deathStyle.fontStyle = FontStyle.Bold;
-            deathStyle.alignment = TextAnchor.MiddleCenter;
-            deathStyle.normal.textColor =
-                new Color(1f, 0.25f, 0.15f);
-
-            GUI.Label(
-                new Rect(0, height / 2 - 70, width, 60),
-                "YOU HAVE FALLEN",
-                deathStyle
-            );
-
-            textStyle.alignment = TextAnchor.MiddleCenter;
-
-            GUI.Label(
-                new Rect(0, height / 2, width, 40),
-                "Press R to retry",
-                textStyle
-            );
-        }
-        else if (goblinCount > 0 && defeatedEnemies >= goblinCount && GetComponent<DungeonPuzzleSystem>() == null)
-        {
-            textStyle.alignment = TextAnchor.MiddleCenter;
-            textStyle.normal.textColor = Color.yellow;
-
-            GUI.Label(
-                new Rect(0, 145, width, 40),
-                "ALL GOBLINS DEFEATED!",
-                textStyle
-            );
-        }
-
         GUI.matrix = originalMatrix;
         GUI.color = originalColor;
     }
@@ -629,10 +793,12 @@ public class CombatSystem : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (playerHealth != null) playerHealth.OnDeath -= GameOver;
         Destroy(steel);
         Destroy(gold);
         Destroy(leather);
         Destroy(slashMaterial);
     }
 }
+
 
