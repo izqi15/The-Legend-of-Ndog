@@ -71,6 +71,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
         new List<Light>();
 
     private bool initialized;
+    private bool bossDefeated;
     private bool gateUnlocked;
     private bool levelCompleted;
 
@@ -154,6 +155,16 @@ public class DungeonPuzzleSystem : MonoBehaviour
         CreateAltar(3, altarThreePosition);
 
         CreateGate();
+        var boss = IgnarothBoss.Spawn(transform, gateRoot, player);
+        if (boss != null)
+        {
+            GetComponent<CombatSystem>().RegisterBoss(boss);
+            boss.Health.OnDeath += _ =>
+            {
+                bossDefeated = true;
+                ShowNotification("IGNAROTH DEFEATED!  +200 EXP");
+            };
+        }
 
         initialized = true;
 
@@ -219,7 +230,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
         if (!gateUnlocked &&
             allAltarsActivated &&
-            enemiesCleared)
+            enemiesCleared && bossDefeated)
         {
             UnlockGate();
         }
@@ -1131,7 +1142,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
         float y = 55f;
 
         DrawRect(
-            new Rect(x, y, 270f, 135f),
+            new Rect(x, y, 270f, 160f),
             new Color(0.04f, 0.025f, 0.015f, 0.92f)
         );
 
@@ -1154,6 +1165,9 @@ public class DungeonPuzzleSystem : MonoBehaviour
             RemainingEnemies,
             text
         );
+
+        GUI.Label(new Rect(x + 12f, y + 118f, 245f, 22f),
+            bossDefeated ? "Ignaroth: DEFEATED" : "Ignaroth: Guarding the gateway", text);
 
         text.normal.textColor = gateUnlocked
             ? Color.green
@@ -1315,3 +1329,4 @@ public class GatewayExitTrigger : MonoBehaviour
         );
     }
 }
+

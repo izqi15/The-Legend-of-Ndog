@@ -32,10 +32,25 @@ public class CombatSystem : MonoBehaviour
 
     private int experience;
     private int defeatedEnemies;
+    private int goblinCount;
+
+    public void RegisterBoss(IgnarothBoss boss)
+    {
+        if (boss == null || enemies.Contains(boss)) return;
+        enemies.Add(boss);
+        boss.Health.OnDamaged += damage => AddPopup(
+            boss.transform.position + Vector3.up * 3.8f,
+            Mathf.RoundToInt(damage).ToString(), Color.yellow);
+        boss.Health.OnDeath += target =>
+        {
+            experience += 200;
+            AddPopup(boss.transform.position + Vector3.up * 3f, "+200 EXP", Color.green);
+        };
+    }
     private bool initialized;
 
-    private readonly List<GoblinAI> enemies =
-        new List<GoblinAI>();
+    private readonly List<DungeonEnemy> enemies =
+        new List<DungeonEnemy>();
 
     private readonly List<DamagePopup> popups =
         new List<DamagePopup>();
@@ -79,62 +94,58 @@ public class CombatSystem : MonoBehaviour
         CreateSword();
         CreateSlashEffect();
 
-        SpawnGoblin(new Vector3(-3f, 0.1f, 5f));
-        SpawnGoblin(new Vector3(3f, 0.1f, 6f));
-        SpawnGoblin(new Vector3(0f, 0.1f, -7f));
+        Physics.SyncTransforms();
+        Transform dungeon = transform.Find("Chapter 1 - Fire Dungeon");
+        if (dungeon == null)
+        {
+            Debug.LogError("CombatSystem needs FireDungeonGenerator.Generate() first.", this);
+            return;
+        }
 
+        // Coordinates already include the 2x map scale.
+        SpawnGuard(dungeon, "Central Temple", -8, 6);
+        SpawnGuard(dungeon, "Central Temple", 7, -7);
+        SpawnGuard(dungeon, "Eastern Chamber", 19, -3);
+        SpawnGuard(dungeon, "Eastern Chamber", 28, -11);
+        SpawnGuard(dungeon, "Western Chamber", -21, 1);
+        SpawnGuard(dungeon, "Western Chamber", -30, -8);
+        SpawnGuard(dungeon, "Southern Chamber", -3, -30);
+        SpawnGuard(dungeon, "Southern Chamber", 10, -34);
+        SpawnGuard(dungeon, "Southern Chamber", -3, -43);
+        SpawnGuard(dungeon, "Southeastern Platform", 24, -49, true);
+
+        Debug.Log($"[Combat] Spawned {goblinCount} goblins.", this);
         initialized = true;
     }
 
     private void Update()
     {
-DungeonPuzzleSystem puzzle =
-    GetComponent<DungeonPuzzleSystem>();
+        if (!initialized) return;
+        DungeonPuzzleSystem puzzle = GetComponent<DungeonPuzzleSystem>();
+        if (puzzle != null && puzzle.LevelCompleted) return;
 
-if (puzzle != null && puzzle.LevelCompleted)
-    return;
-
-        if (!initialized)
-            return;
-
-        attackTimer = Mathf.Max(
-            0f, attackTimer - Time.deltaTime
-        );
-
-        hurtTimer = Mathf.Max(
-            0f, hurtTimer - Time.deltaTime
-        );
-
+        attackTimer = Mathf.Max(0f, attackTimer - Time.deltaTime);
+        hurtTimer = Mathf.Max(0f, hurtTimer - Time.deltaTime);
         Keyboard keyboard = Keyboard.current;
         Mouse mouse = Mouse.current;
-
-        bool keyboardAttack =
-    Keyboard.current != null &&
-    Keyboard.current.jKey.wasPressedThisFrame;
-
-bool pointerOverUI =
-    EventSystem.current != null &&
-    EventSystem.current.IsPointerOverGameObject();
-
-bool mouseAttack =
-    !Application.isMobilePlatform &&
-    Mouse.current != null &&
-    Mouse.current.leftButton.wasPressedThisFrame &&
-    !pointerOverUI;
-
-bool mobileAttack = MobileInput.ConsumeAttack();
-
-bool attackPressed =
-    keyboardAttack ||
-    mouseAttack ||
-    mobileAttack;
-
-    if (!playerHealth.IsDead &&
-    attackPressed &&
-    attackTimer <= 0f)
-{
-    Attack();
-}
+        bool mobileAttack = MobileInput.ConsumeAttack();
+        if (playerHealth.IsDead)
+        {
+            if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                return;
+            }
+        }
+        else
+        {
+            bool keyboardAttack = keyboard != null && keyboard.jKey.wasPressedThisFrame;
+            bool mouseAttack = !Application.isMobilePlatform && mouse != null &&
+                mouse.leftButton.wasPressedThisFrame &&
+                (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject());
+            if (attackTimer <= 0f && (keyboardAttack || mouseAttack || mobileAttack))
+                Attack();
+        }
 
         AnimateSword();
         UpdatePopups();
@@ -145,7 +156,7 @@ bool attackPressed =
         attackTimer = attackCooldown;
         swingTimer = 0.25f;
 
-        foreach (GoblinAI enemy in enemies)
+        foreach (DungeonEnemy enemy in enemies)
         {
             if (enemy == null || enemy.Health.IsDead)
                 continue;
@@ -173,17 +184,25 @@ bool attackPressed =
         }
     }
 
-    private void SpawnGoblin(Vector3 position)
+    private void SpawnGuard(Transform dungeon, string room, int x, int z, bool elite = false)
     {
-        GameObject obj = new GameObject("Goblin");
+        Transform platform = dungeon.Find(room);
+        MeshCollider floor = platform != null ? platform.GetComponent<MeshCollider>() : null;
+        Vector3 origin = dungeon.TransformPoint(new Vector3(x, 8f, z));
+        if (floor == null || !floor.Raycast(new Ray(origin, Vector3.down), out RaycastHit hit, 16f)
+            || hit.normal.y < 0.7f)
+        {
+            Debug.LogError($"[Combat] Missing floor at {room} ({x}, {z}).", this);
+            return;
+        }
 
-        obj.transform.position = position;
-
+        GameObject obj = new GameObject(elite ? "Goblin Elite" : "Goblin");
+        obj.transform.position = hit.point + Vector3.up * 0.05f;
         GoblinAI enemy = obj.AddComponent<GoblinAI>();
-
-        enemy.Initialize(player);
+        enemy.InitializeGuard(player, floor, elite);
 
         enemies.Add(enemy);
+        goblinCount++;
 
         enemy.Health.OnDamaged += damage =>
         {
@@ -433,9 +452,9 @@ bool attackPressed =
         );
 
         GUI.Label(
-            new Rect(28, 82, 240, 24),
+            new Rect(28, 82, 310, 24),
             "EXP: " + experience +
-            "   Goblins: " + defeatedEnemies + "/3",
+            "   Goblins: " + defeatedEnemies + "/" + goblinCount,
             textStyle
         );
 
@@ -447,15 +466,16 @@ bool attackPressed =
 
         GUI.Label(
             new Rect(20, height - 40, 600, 30),
-            "WASD: Move   SHIFT: Run   SPACE: Dodge   J: Attack",
+            "WASD: Move   SHIFT: Run   Q: Dodge   SPACE: Jump   J: Attack",
             textStyle
         );
 
-        foreach (GoblinAI enemy in enemies)
+        foreach (DungeonEnemy enemy in enemies)
         {
             if (enemy == null || enemy.Health.IsDead)
                 continue;
 
+            if (enemy is IgnarothBoss) continue;
             Vector3 point =
                 gameCamera.WorldToScreenPoint(
                     enemy.transform.position +
@@ -546,7 +566,7 @@ bool attackPressed =
                 textStyle
             );
         }
-        else if (defeatedEnemies >= 3)
+        else if (goblinCount > 0 && defeatedEnemies >= goblinCount && GetComponent<DungeonPuzzleSystem>() == null)
         {
             textStyle.alignment = TextAnchor.MiddleCenter;
             textStyle.normal.textColor = Color.yellow;
@@ -615,3 +635,4 @@ bool attackPressed =
         Destroy(slashMaterial);
     }
 }
+

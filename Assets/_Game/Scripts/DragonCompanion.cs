@@ -49,7 +49,7 @@ private Text buttonLabel;
     private float scanTimer;
     private float breathTimer;
 
-    private GoblinAI currentTarget;
+    private DungeonEnemy currentTarget;
     private bool initialized;
 
     public void Initialize(Transform target)
@@ -210,17 +210,15 @@ if ((keyboardSkill || mobileSkill) &&
         );
     }
 
-    private GoblinAI FindNearestEnemy()
+    private DungeonEnemy FindNearestEnemy()
     {
-        GoblinAI[] enemies =
-            FindObjectsByType<GoblinAI>(
-                FindObjectsSortMode.None
-            );
+        DungeonEnemy[] enemies =
+            FindObjectsByType<DungeonEnemy>();
 
-        GoblinAI nearest = null;
+        DungeonEnemy nearest = null;
         float nearestDistance = detectionRange;
 
-        foreach (GoblinAI enemy in enemies)
+        foreach (DungeonEnemy enemy in enemies)
         {
             if (!IsValidTarget(enemy))
                 continue;
@@ -240,14 +238,14 @@ if ((keyboardSkill || mobileSkill) &&
         return nearest;
     }
 
-    private bool IsValidTarget(GoblinAI enemy)
+    private bool IsValidTarget(DungeonEnemy enemy)
     {
         return enemy != null &&
                enemy.Health != null &&
                !enemy.Health.IsDead;
     }
 
-    private IEnumerator FireballRoutine(GoblinAI target)
+    private IEnumerator FireballRoutine(DungeonEnemy target)
     {
         if (!IsValidTarget(target))
             yield break;
@@ -324,12 +322,10 @@ if (puzzle != null)
     );
 }
 
-        GoblinAI[] enemies =
-            FindObjectsByType<GoblinAI>(
-                FindObjectsSortMode.None
-            );
+        DungeonEnemy[] enemies =
+            FindObjectsByType<DungeonEnemy>();
 
-        foreach (GoblinAI enemy in enemies)
+        foreach (DungeonEnemy enemy in enemies)
         {
             if (!IsValidTarget(enemy))
                 continue;
@@ -875,3 +871,4 @@ public float SkillProgress =>
         skillTimer / Mathf.Max(0.01f, skillCooldown)
     );
 }
+

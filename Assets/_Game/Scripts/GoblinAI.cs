@@ -3,7 +3,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(HealthSystem))]
-public class GoblinAI : MonoBehaviour
+public class GoblinAI : DungeonEnemy
 {
     [Header("Goblin Settings")]
     public float maxHealth = 60f;
@@ -36,10 +36,31 @@ public class GoblinAI : MonoBehaviour
     private bool preparingAttack;
     private bool initialized;
 
-    public HealthSystem Health => health;
+    public override HealthSystem Health => health;
+
+    private MeshCollider guardFloor;
+    private Vector3 home;
+    private float patrolSide = 1f;
+    private bool isElite;
+
+    public void InitializeGuard(Transform target, MeshCollider floor, bool elite)
+    {
+        guardFloor = floor;
+        isElite = elite;
+        if (elite)
+        {
+            maxHealth = 120f;
+            attackDamage = 16f;
+            attackWindup = 0.6f;
+            expReward = 60;
+        }
+        Initialize(target);
+    }
 
     public void Initialize(Transform target)
     {
+        if (initialized) return;
+        home = transform.position;
         player = target;
         playerHealth = target.GetComponent<HealthSystem>();
 
@@ -64,7 +85,15 @@ public class GoblinAI : MonoBehaviour
         if (!initialized || health.IsDead)
             return;
 
+        if (transform.position.y < -2.5f)
+        {
+            health.IsInvulnerable = false;
+            health.TakeDamage(health.CurrentHealth);
+            return;
+        }
+
         float dt = Time.deltaTime;
+        if (dt <= 0f) return;
 
         attackTimer = Mathf.Max(0, attackTimer - dt);
 
@@ -81,8 +110,9 @@ public class GoblinAI : MonoBehaviour
 
             float distance = direction.magnitude;
 
-            if (distance <= detectionRange ||
-                preparingAttack)
+            bool inReach = Mathf.Abs(player.position.y - transform.position.y) < 1.9f;
+            if (inReach && (distance <= detectionRange || preparingAttack)
+                && (player.position - home).sqrMagnitude < 100f)
             {
                 if (direction.sqrMagnitude > 0.001f)
                 {
@@ -118,6 +148,20 @@ public class GoblinAI : MonoBehaviour
                     windupTimer = attackWindup;
                 }
             }
+            else
+            {
+                preparingAttack = false;
+                Vector3 route = home + Vector3.right * patrolSide * 1.25f - transform.position;
+                route.y = 0f;
+                if (route.sqrMagnitude < 0.04f)
+                    patrolSide *= -1f;
+                else
+                {
+                    movement = route.normalized * (moveSpeed * 0.42f);
+                    transform.rotation = Quaternion.Slerp(transform.rotation,
+                        Quaternion.LookRotation(route), 1f - Mathf.Exp(-6f * dt));
+                }
+            }
         }
         else
         {
@@ -140,6 +184,20 @@ public class GoblinAI : MonoBehaviour
             1f - Mathf.Exp(-9f * dt)
         );
 
+        // Include knockback when checking the next foot position.
+        if (guardFloor != null && movement.sqrMagnitude > 0.0001f)
+        {
+            Vector3 ahead = transform.position + movement * dt
+                + movement.normalized * (controller.radius + 0.12f);
+            Ray probe = new Ray(ahead + Vector3.up, Vector3.down);
+            if (!guardFloor.Raycast(probe, out RaycastHit hit, 1.6f) || hit.normal.y < 0.7f)
+            {
+                movement = Vector3.zero;
+                knockback = Vector3.zero;
+                patrolSide *= -1f;
+            }
+        }
+
         movement.y = verticalVelocity;
 
         controller.Move(movement * dt);
@@ -147,7 +205,7 @@ public class GoblinAI : MonoBehaviour
         AnimateModel(movement);
     }
 
-    public void ApplyKnockback(Vector3 direction)
+    public override void ApplyKnockback(Vector3 direction)
     {
         direction.y = 0;
 
@@ -188,7 +246,7 @@ public class GoblinAI : MonoBehaviour
         );
 
         armor = MakeMaterial(
-            new Color(0.28f, 0.15f, 0.07f)
+            isElite ? new Color(0.85f, 0.08f, 0.02f) : new Color(0.28f, 0.15f, 0.07f)
         );
 
         steel = MakeMaterial(
@@ -329,3 +387,4 @@ public class GoblinAI : MonoBehaviour
         Destroy(eyes);
     }
 }
+
