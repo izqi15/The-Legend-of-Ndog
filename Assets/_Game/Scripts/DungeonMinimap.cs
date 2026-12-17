@@ -795,47 +795,6 @@ public class DungeonMinimap : MonoBehaviour
             ScaleMode.StretchToFill
         );
 
-        // =============================================
-        // PLAYER MARKER
-        // =============================================
-
-        Vector2 playerPosition =
-            GetPlayerMapPosition();
-
-        // Important:
-        // Texture pixel coordinates use bottom-left origin.
-        // GUI coordinates use top-left origin.
-        float markerX =
-            mapRect.x +
-            playerPosition.x * mapRect.width;
-
-        float markerY =
-            mapRect.y +
-            (1f - playerPosition.y) * mapRect.height;
-
-        float markerSize = 23f;
-
-        Rect markerRect = new Rect(
-            markerX - markerSize * 0.5f,
-            markerY - markerSize * 0.5f,
-            markerSize,
-            markerSize
-        );
-
-        // Rotate arrow using dungeon-local player direction.
-        Matrix4x4 markerMatrix = GUI.matrix;
-
-        GUIUtility.RotateAroundPivot(
-            GetPlayerMapRotation(),
-            markerRect.center
-        );
-
-        GUI.DrawTexture(
-            markerRect,
-            playerDotTexture
-        );
-
-        GUI.matrix = markerMatrix;
 
         // =============================================
         // FOOTER

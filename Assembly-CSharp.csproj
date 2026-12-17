@@ -58,8 +58,8 @@
     <Compile Include="Assets/_Game/Scripts/DragonCompanion.cs" />
     <Compile Include="Assets/_Game/Scripts/DungeonPuzzleSystem.cs" />
     <Compile Include="Assets/_Game/Scripts/PrototypeSetup.cs" />
-    <Compile Include="Assets/_Game/Scripts/GoblinAI.cs" />
     <Compile Include="Assets/_Game/Scripts/MobileControlsUI.cs" />
+    <Compile Include="Assets/_Game/Scripts/GoblinAI.cs" />
     <Compile Include="Assets/_Game/Scripts/MobileInput.cs" />
     <Compile Include="Assets/_Game/Scripts/MobileActionButton.cs" />
     <Compile Include="Assets/_Game/Scripts/DungeonMinimap.cs" />
