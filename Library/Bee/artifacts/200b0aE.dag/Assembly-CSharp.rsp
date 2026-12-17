@@ -495,6 +495,7 @@
 "Assets/_Game/Scripts/CombatSystem.cs"
 "Assets/_Game/Scripts/DragonCompanion.cs"
 "Assets/_Game/Scripts/DungeonEnemy.cs"
+"Assets/_Game/Scripts/DungeonInventory.cs"
 "Assets/_Game/Scripts/DungeonMinimap.cs"
 "Assets/_Game/Scripts/DungeonPuzzleSystem.cs"
 "Assets/_Game/Scripts/FireAltar.cs"

@@ -51,6 +51,24 @@ private Text buttonLabel;
 
     private DungeonEnemy currentTarget;
     private bool initialized;
+    public HealthSystem DragonHealth { get; private set; }
+    private float recovery;
+    private const float IgnisMaxHP = 80f;
+
+    public void HitByEruption(Vector3 center, float radius)
+    {
+        if (!isActiveAndEnabled || !initialized || DragonHealth.IsDead || playerHealth.IsDead) return;
+        Vector3 delta = dragon.position - center;
+        delta.y = 0f;
+        if (delta.sqrMagnitude <= radius * radius && DragonHealth.TakeDamage(18f)
+            && DragonHealth.IsDead)
+        {
+            recovery = 10f;
+            currentTarget = null;
+            visual.gameObject.SetActive(false);
+        }
+    }
+
     private CombatSystem progression;
     private int CurrentLevel => progression == null ? 1 : progression.IgnisLevel;
 
@@ -65,6 +83,8 @@ private Text buttonLabel;
 
         CreateMaterials();
         CreateDragon();
+        DragonHealth = dragon.gameObject.AddComponent<HealthSystem>();
+        DragonHealth.Initialize(IgnisMaxHP);
 
         initialized = true;
     }
@@ -89,6 +109,19 @@ if (puzzle != null && puzzle.LevelCompleted)
         skillTimer = Mathf.Max(0f, skillTimer - dt);
         scanTimer -= dt;
         breathTimer = Mathf.Max(0f, breathTimer - dt);
+
+        if (DragonHealth.IsDead)
+        {
+            MobileInput.ConsumeSkill();
+            FollowPlayer();
+            recovery = Mathf.Max(0f, recovery - dt);
+            if (recovery <= 0f)
+            {
+                DragonHealth.Initialize(IgnisMaxHP);
+                visual.gameObject.SetActive(true);
+            }
+            return;
+        }
 
         // Scan musuh secara berkala.
         if (scanTimer <= 0f)
@@ -818,6 +851,11 @@ private void OnGUI()
         ? "READY"
         : "COOLDOWN  " + skillTimer.ToString("F1") + "s";
 
+    if (DragonHealth.IsDead)
+        status = "RESTING  " + Mathf.CeilToInt(recovery) + "s";
+    else
+        status = "HP " + Mathf.CeilToInt(DragonHealth.CurrentHealth) + "/80    " + status;
+
     GUI.Label(
         new Rect(x + 12f, y + 40f, 235f, 19f),
         status,
@@ -826,7 +864,7 @@ private void OnGUI()
 
     // Cooldown progress.
     float progress = 1f - Mathf.Clamp01(
-        skillTimer / Mathf.Max(0.01f, skillCooldown)
+        DragonHealth != null && DragonHealth.IsDead ? recovery / 10f : skillTimer / Mathf.Max(0.01f, skillCooldown)
     );
 
     // Background bar.
@@ -840,7 +878,7 @@ private void OnGUI()
     );
 
     // Active bar.
-    GUI.color = skillTimer <= 0f
+    GUI.color = SkillRemaining <= 0f
         ? new Color(1f, 0.75f, 0.2f)
         : new Color(1f, 0.38f, 0.04f);
 
@@ -879,12 +917,13 @@ private void OnGUI()
         Destroy(fireMaterial);
     }
 
-    public float SkillRemaining => skillTimer;
+    public float SkillRemaining => Mathf.Max(skillTimer, recovery);
 
 public float SkillProgress =>
     1f - Mathf.Clamp01(
-        skillTimer / Mathf.Max(0.01f, skillCooldown)
+        DragonHealth != null && DragonHealth.IsDead ? recovery / 10f : skillTimer / Mathf.Max(0.01f, skillCooldown)
     );
 }
+
 
 

@@ -65,6 +65,7 @@
     <Compile Include="Assets/_Game/Scripts/DungeonMinimap.cs" />
     <Compile Include="Assets/TutorialInfo/Readme.cs" />
     <Compile Include="Assets/_Game/Scripts/DungeonEnemy.cs" />
+    <Compile Include="Assets/_Game/Scripts/DungeonInventory.cs" />
     <Compile Include="Assets/_Game/Scripts/FireDungeonGenerator.cs" />
     <Compile Include="Assets/_Game/Scripts/HealthSystem.cs" />
     <Compile Include="Assets/_Game/Scripts/IgnarothBoss.cs" />

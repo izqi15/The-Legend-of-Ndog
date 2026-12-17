@@ -147,6 +147,11 @@ public sealed class IgnarothBoss : DungeonEnemy
                 if (miss.sqrMagnitude <= radius * radius && elevation >= -0.8f &&
                     elevation <= (slam ? 0.7f : 2.8f))
                     keeper.TakeDamage(slam ? 24f : 18f);
+                if (!slam && !keeper.IsDead)
+                {
+                    var ally = GetComponentInParent<DragonCompanion>();
+                    if (ally != null) ally.HitByEruption(target, radius);
+                }
             }
         }
         if (state == State.Impact)
@@ -397,3 +402,4 @@ public sealed class IgnarothBoss : DungeonEnemy
         Destroy(gold);
     }
 }
+

@@ -72,13 +72,14 @@ public class CombatSystem : MonoBehaviour
     {
         public Transform model;
         public Vector3 origin;
-        public int coins, ore;
+        public int coins, ore, potions;
     }
 
     private readonly LevelTrack keeperTrack = new LevelTrack(100, 50);
     private readonly LevelTrack ignisTrack = new LevelTrack(80, 40);
     private readonly List<Drop> drops = new List<Drop>();
-    private int coins, ore, earned;
+    private int earned;
+    private DungeonInventory bag;
     private string levelNotice, lostRewards;
     private float noticeUntil, retryAt;
     private bool failed, reloading;
@@ -90,8 +91,9 @@ public class CombatSystem : MonoBehaviour
     public int IgnisExp => ignisTrack.XP;
     public float IgnisProgress => ignisTrack.Fraction;
     public string IgnisExpLabel => ignisTrack.Label;
-    public int Gold => coins;
-    public int Materials => ore;
+    public int Gold => bag == null ? 0 : bag.Gold;
+    public int Materials => bag == null ? 0 : bag.Materials;
+    public int Potions => bag == null ? 0 : bag.Potions;
 
     private void Reward(Vector3 position, int xp, bool boss)
     {
@@ -126,12 +128,15 @@ public class CombatSystem : MonoBehaviour
         drops.Add(new Drop {
             model = item.transform, origin = item.transform.position,
             coins = boss ? 50 : Random.Range(4, 10),
-            ore = boss ? 5 : Random.Range(0, 3)
+            ore = boss ? 5 : Random.Range(0, 3),
+            potions = boss ? 2 : (xp >= 60 || Random.value < 0.35f ? 1 : 0)
         });
     }
 
     private void CollectDrops()
     {
+        Drop nearest = null;
+        float best = 1.8f * 1.8f;
         for (int i = drops.Count - 1; i >= 0; i--)
         {
             Drop drop = drops[i];
@@ -141,15 +146,26 @@ public class CombatSystem : MonoBehaviour
             Vector3 offset = player.position - drop.origin;
             if (Mathf.Abs(offset.y) > 1.3f) continue;
             offset.y = 0;
-            if (offset.sqrMagnitude > 1.25f * 1.25f) continue;
-            coins += drop.coins;
-            ore += drop.ore;
-            AddPopup(player.position + Vector3.up * 2.8f,
-                "+" + drop.coins + " Gold" + (drop.ore > 0 ? "  +" + drop.ore + " Mat" : ""),
-                new Color(1f, 0.8f, 0.25f));
-            Destroy(drop.model.gameObject);
-            drops.RemoveAt(i);
+            if (offset.sqrMagnitude > best) continue;
+            best = offset.sqrMagnitude;
+            nearest = drop;
         }
+        if (nearest == null || bag.IsOpen)
+        {
+            bag.Offer(null);
+            return;
+        }
+        string details = nearest.coins + " Gold" +
+            (nearest.ore > 0 ? "   " + nearest.ore + " Mat" : "") +
+            (nearest.potions > 0 ? "   " + nearest.potions + " Potion" : "");
+        bag.Offer(details);
+        if (!bag.PickRequested && (Keyboard.current == null ||
+            !Keyboard.current.fKey.wasPressedThisFrame)) return;
+        if (!bag.Store(nearest.coins, nearest.ore, nearest.potions)) return;
+        AddPopup(player.position + Vector3.up * 2.8f,
+            "+ Loot", new Color(1f, 0.8f, 0.25f));
+        Destroy(nearest.model.gameObject);
+        drops.Remove(nearest);
     }
 
     private void GameOver(HealthSystem source)
@@ -157,11 +173,12 @@ public class CombatSystem : MonoBehaviour
         if (failed) return;
         failed = true;
         lostRewards = "Lost this attempt    " + earned + " EXP   /   " +
-            coins + " Gold   /   " + ore + " Material";
+            Gold + " Gold   /   " + Materials + " Material   /   " + Potions + " Potion";
         retryAt = Time.unscaledTime + 4f;
         keeperTrack.Reset();
         ignisTrack.Reset();
-        earned = coins = ore = defeatedEnemies = 0;
+        bag.LoseAttempt();
+        earned = defeatedEnemies = 0;
         popups.Clear();
         foreach (Drop drop in drops)
             if (drop.model != null) Destroy(drop.model.gameObject);
@@ -264,6 +281,9 @@ public class CombatSystem : MonoBehaviour
                 player.gameObject.AddComponent<HealthSystem>();
 
         playerHealth.Initialize(playerMaxHealth);
+        bag = GetComponent<DungeonInventory>();
+        if (bag == null) bag = gameObject.AddComponent<DungeonInventory>();
+        bag.Initialize(playerHealth);
         playerHealth.OnDeath += GameOver;
 
         playerHealth.OnDamaged += damage =>
@@ -328,7 +348,7 @@ public class CombatSystem : MonoBehaviour
         CollectDrops();
         {
             bool keyboardAttack = keyboard != null && keyboard.jKey.wasPressedThisFrame;
-            bool mouseAttack = !Application.isMobilePlatform && mouse != null &&
+            bool mouseAttack = !bag.IsOpen && !Application.isMobilePlatform && mouse != null &&
                 mouse.leftButton.wasPressedThisFrame &&
                 (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject());
             if (attackTimer <= 0f && (keyboardAttack || mouseAttack || mobileAttack))
@@ -653,7 +673,7 @@ public class CombatSystem : MonoBehaviour
         GUI.Label(new Rect(35, 78, 224, 22), keeperTrack.Label, textStyle);
         textStyle.fontSize = 12;
         GUI.Label(new Rect(28, 101, 244, 21),
-            "Gold " + coins + "    Mat " + ore + "    Goblins " + defeatedEnemies + "/" + goblinCount,
+            "Gold " + Gold + "    Mat " + Materials + "    Goblins " + defeatedEnemies + "/" + goblinCount,
             textStyle);
         textStyle.fontSize = 14;
         if (Time.time < noticeUntil)
@@ -800,5 +820,6 @@ public class CombatSystem : MonoBehaviour
         Destroy(slashMaterial);
     }
 }
+
 
 
