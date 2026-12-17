@@ -95,7 +95,17 @@ public class CombatSystem : MonoBehaviour
     public int Materials => bag == null ? 0 : bag.Materials;
     public int Potions => bag == null ? 0 : bag.Potions;
 
-    private void Reward(Vector3 position, int xp, bool boss)
+    [Header("Loot chances (%)")]
+    [SerializeField, Range(0, 100)] private int goblinPotionChance = 8;
+    [SerializeField, Range(0, 100)] private int elitePotionChance = 20;
+    [SerializeField, Range(0, 100)] private int bossPotionChance = 50;
+
+    private static bool Roll(int percent)
+    {
+        return Random.Range(0, 100) < percent;
+    }
+
+    private void Reward(Vector3 position, int xp, bool boss, bool elite = false)
     {
         if (failed || playerHealth.IsDead) return;
         earned += xp;
@@ -110,6 +120,13 @@ public class CombatSystem : MonoBehaviour
                 (dragonUp ? "    Ignis Lv. " + IgnisLevel : "");
             noticeUntil = Time.time + 2.4f;
         }
+
+        // Roll items independently after granting XP. Never spawn an empty pickup.
+        int chance = boss ? bossPotionChance : elite ? elitePotionChance : goblinPotionChance;
+        int potionCount = Roll(chance) ? 1 : 0;
+        int goldCount = boss ? 50 : (Roll(elite ? 85 : 55) ? Random.Range(4, 10) : 0);
+        int materialCount = boss ? 5 : (Roll(elite ? 55 : 25) ? Random.Range(1, 3) : 0);
+        if (goldCount + materialCount + potionCount == 0) return;
 
         // Keep a drop on the actual floor even if the enemy was knocked off a ledge.
         if (!Physics.Raycast(position + Vector3.up * 2f, Vector3.down,
@@ -127,9 +144,9 @@ public class CombatSystem : MonoBehaviour
         item.transform.position = position + Vector3.up * 0.48f;
         drops.Add(new Drop {
             model = item.transform, origin = item.transform.position,
-            coins = boss ? 50 : Random.Range(4, 10),
-            ore = boss ? 5 : Random.Range(0, 3),
-            potions = boss ? 2 : (xp >= 60 || Random.value < 0.35f ? 1 : 0)
+            coins = goldCount,
+            ore = materialCount,
+            potions = potionCount
         });
     }
 
@@ -155,10 +172,10 @@ public class CombatSystem : MonoBehaviour
             bag.Offer(null);
             return;
         }
-        string details = nearest.coins + " Gold" +
+        string details = (nearest.coins > 0 ? nearest.coins + " Gold" : "") +
             (nearest.ore > 0 ? "   " + nearest.ore + " Mat" : "") +
             (nearest.potions > 0 ? "   " + nearest.potions + " Potion" : "");
-        bag.Offer(details);
+        bag.Offer(details.Trim());
         if (!bag.PickRequested && (Keyboard.current == null ||
             !Keyboard.current.fKey.wasPressedThisFrame)) return;
         if (!bag.Store(nearest.coins, nearest.ore, nearest.potions)) return;
@@ -425,7 +442,7 @@ public class CombatSystem : MonoBehaviour
         enemy.Health.OnDeath += target =>
         {
             if (failed) return;
-            Reward(enemy.transform.position, enemy.expReward, false);
+            Reward(enemy.transform.position, enemy.expReward, false, elite);
             defeatedEnemies++;
 
             AddPopup(
@@ -820,6 +837,3 @@ public class CombatSystem : MonoBehaviour
         Destroy(slashMaterial);
     }
 }
-
-
-

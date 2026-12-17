@@ -5110,3 +5110,1042 @@ Asset Pipeline Refresh (id=9ee0e5bcfe7984d61afcf83ca67cd85a): Total: 3.765 secon
 [Licensing::Module] Successfully updated access token: "mm3Cvq5f"... (expires: 2026-12-17T13:31:04Z)
 [Worker0] Imported GUID: 7267e2c993ef04244b6d6632dd1dad59 - Path: Assets/_Game/Scripts/IgnarothBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'abbc5684a7fc37af6b59ff6a8128ae42') in 0.084238208 seconds
 [Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Asset Pipeline Refresh (id=ea9974b8da58a444d9b9440ffa15fd8a): Total: 0.199 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Asset Pipeline Refresh (id=049342aadc7c6450db4f61f904adc27a): Total: 0.156 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Entering Playmode with Reload Domain disabled.
+If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            3.957 ms
+	Integration:            59.697 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.006 ms
+	Total Operation Time:   63.661 ms
+[FireDungeon] Generation complete. Map scale: 2x.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+FireDungeonGenerator:Generate () (at Assets/_Game/Scripts/FireDungeonGenerator.cs:317)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:49)
+
+(Filename: Assets/_Game/Scripts/FireDungeonGenerator.cs Line: 317)
+
+[Combat] Spawned 10 goblins.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+CombatSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/CombatSystem.cs:323)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:65)
+
+(Filename: Assets/_Game/Scripts/CombatSystem.cs Line: 323)
+
+[Gateway] Forced local position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:CreateGate () (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:461)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:157)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 461)
+
+[DungeonPuzzle] Gateway created on lower-right platform.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:CreateGate () (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:588)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:157)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 588)
+
+[Ignaroth] Ready at (31.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+IgnarothBoss:Spawn (UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Transform) (at Assets/_Game/Scripts/IgnarothBoss.cs:55)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:158)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/IgnarothBoss.cs Line: 55)
+
+[DungeonPuzzle] Initialized successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:175)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 175)
+
+[DungeonPuzzle] Gateway LOCAL position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:179)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 179)
+
+[DungeonPuzzle] Gateway WORLD position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:184)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 184)
+
+[MobileControlsUI] Input System UI module created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateEventSystem () (at Assets/_Game/Scripts/MobileControlsUI.cs:203)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:84)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 203)
+
+[MobileControlsUI] Virtual joystick created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateJoystick () (at Assets/_Game/Scripts/MobileControlsUI.cs:393)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:122)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 393)
+
+[MobileControlsUI] Mobile controls initialized successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:129)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 129)
+
+[DungeonMinimap] Initialized. Dungeon scale: 2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonMinimap:Initialize (UnityEngine.Transform,UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonMinimap.cs:212)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:121)
+
+(Filename: Assets/_Game/Scripts/DungeonMinimap.cs Line: 212)
+
+Serialization during EnterPlayMode: 4.85 ms / 7.2 KB (read 3.65 ms / 4.4 KB, write 1.19 ms / 2.9 KB)
+Thread 0x17c4ef000 may have been prematurely finalized
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.610 ms
+	Integration:            15.175 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.028 ms
+	Total Operation Time:   15.814 ms
+Unloading 18 unused Assets / (1.6 MB). Loaded Objects now: 6798.
+Memory consumption went from 418.9 MB to 417.2 MB.
+Total: 23.047000 ms (FindLiveObjects: 0.477750 ms CreateObjectMapping: 0.076583 ms MarkObjects: 19.080250 ms  DeleteObjects: 3.248042 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+Serialization during ExitPlayMode: 2.75 ms / 19.9 KB (read 2.41 ms / 19.9 KB, write 0.34 ms / 0.0 KB)
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+[Licensing::Client] Successfully resolved entitlement details
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /Users/issa/The legend of Ndog
+ExitCode: 0 Duration: 2s610ms
+[528/681    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[673/681    2s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll (+2 others)
+Assets/_Game/Scripts/DungeonInventory.cs(71,44): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/MobileActionButton.cs(41,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/MobileControlsUI.cs(157,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/DungeonInventory.cs(440,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/FireDungeonGenerator.cs(1357,17): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets/_Game/Scripts/FireDungeonGenerator.cs(1356,13): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets/_Game/Scripts/MobileInput.cs(4,21): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Move, RunHeld, attackPressed, jumpPressed, dodgePressed, skillPressed.
+Assets/_Game/Scripts/MobileInput.cs(6,27): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(7,24): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(9,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(10,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(11,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(12,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+[674/681    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll, with 146 defines and 337 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[675/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[676/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[677/681    0s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[678/681    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll, with 144 defines and 358 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[679/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+[680/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+*** Tundra build success (2.56 seconds), 9 items updated, 681 evaluated
+Total cache size 25848596
+Assets/_Game/Scripts/DungeonInventory.cs(71,44): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/MobileActionButton.cs(41,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/MobileControlsUI.cs(157,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/DungeonInventory.cs(440,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/FireDungeonGenerator.cs(1357,17): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets/_Game/Scripts/FireDungeonGenerator.cs(1356,13): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets/_Game/Scripts/MobileInput.cs(4,21): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Move, RunHeld, attackPressed, jumpPressed, dodgePressed, skillPressed.
+Assets/_Game/Scripts/MobileInput.cs(6,27): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(7,24): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(9,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(10,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(11,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(12,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Total cache size after purge 25848596, took 00:00:00.0258920
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+Thread 0x17c4af000 may have been prematurely finalized
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+2026-12-17 19:23:35.679 Unity[15406:456068] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xcb97afca0 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.432 seconds
+Domain Reload Profiling: 2332ms
+	BeginReloadAssembly (499ms)
+		DisableScriptedObjects (103ms)
+		CreateAndSetChildDomain (194ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (49ms)
+	LoadAllAssembliesAndSetupDomain (331ms)
+		LoadAssemblies (126ms)
+		TypeCache.Refresh (11ms)
+		AnalyzeDomain (81ms)
+			BuildScriptInfoCaches (78ms)
+	FinalizeReload (1434ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (111ms)
+			ProcessInitializeOnLoadAttributes (293ms)
+			ProcessInitializeOnLoadMethodAttributes (94ms)
+		AwakeInstancesAfterBackupRestoration (433ms)
+	Serialization: 185ms
+		Read: 152ms, 1773043 bytes
+		Write: 33ms, 2023061 bytes
+Serialization during DomainReload: 185.78 ms / 3707.1 KB (read 152.58 ms / 1731.5 KB, write 33.20 ms / 1975.6 KB)
+
+Asset Pipeline Refresh (id=38bbcc972974449cda81877b4b4ca760): Total: 6.092 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1905 ms
+		Asset DB Callback time: managed=54 ms, native=7 ms
+		Scripting: domain reloads=1, domain reload time=947 ms, compile time=2 ms, other=0 ms
+		Serialization: total=194.962 ms / 3951.2 KB (read=152.579 ms / 1731.5 KB, write=42.383 ms / 2219.7 KB)
+		Project Asset Count: scripts=1050, non-scripts=2248
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokePackagesCallback: 0.850ms
+	ApplyChangesToAssetFolders: 0.153ms
+	Scan: 187.020ms
+	Collect global state as custom dependencies: 2.946ms
+	ProcessAssetsWithTransientArtifactChanges: 5.566ms
+	CategorizeAssets: 146.401ms
+	CompileScripts: 1.656ms
+	ImportOutOfDateAssets: 1441.004ms (1437.699ms without children)
+		CollectScriptTypesHashes: 1.841ms
+		ReloadNativeAssets: 0.947ms
+		UnloadImportedAssets: 0.388ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.420ms
+		ImportSchedulerStart: 1.518ms
+	PostProcessAllAssets: 54.053ms
+		PostProcessCallbackCreateDeferredMaterials 0.525ms
+		XRBuildSystem.XRAssetImported 0.104ms
+		MonoPostProcessAllAssets: 51.917ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 11.344ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 7.324ms
+			SyncVS.PostprocessSyncProject 5.716ms
+			AssetChangedListener.OnPostprocessAllAssets 4.294ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 4.280ms
+			AssetPostprocessor.OnPostprocessAllAssets 2.275ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.255ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.954ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.719ms
+			ResourceTableCollectionPostprocessor.OnPostprocessAllAssets 0.689ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.488ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.353ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.339ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.327ms
+			RoslynAnalyzerAssetWatcher.OnPostprocessAllAssets 0.262ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.224ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.220ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.219ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.212ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.202ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.199ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.198ms
+			PostProcessor.OnPostprocessAllAssets 0.176ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.174ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.163ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.155ms
+			AssetEvents.OnPostprocessAllAssets 0.148ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.139ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.133ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.102ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.094ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.079ms
+			TextCoreAssetPostprocessor.OnPostprocessAllAssets 0.077ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.076ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.075ms
+			Postprocessor.OnPostprocessAllAssets 0.068ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.065ms
+	PostAssetChangesProfiler: 3.313ms
+	PersistCurrentRevisions: 0.093ms
+	GenerateScriptTypeHashes: 2.033ms
+	GenerateScriptTypeSerializationHashes: 3.539ms
+	Untracked: 982.683ms
+
+[Licensing::Client] Successfully resolved entitlement details
+2026-12-17 19:23:36.949 Unity[15406:456068] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xcbe174640 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+2026-12-17 19:23:37.591 Unity[15406:456068] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xcb97ae120 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+[Worker1] Imported GUID: fcace873867f845be9554367c7899719 - Path: Assets/_Game/Scripts/DungeonInventory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '1a32c87589cc2ac310ef255fb69591a0') in 0.074519917 seconds
+Entering Playmode with Reload Domain disabled.
+If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            2.874 ms
+	Integration:            35.566 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.006 ms
+	Total Operation Time:   38.447 ms
+[FireDungeon] Generation complete. Map scale: 2x.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+FireDungeonGenerator:Generate () (at Assets/_Game/Scripts/FireDungeonGenerator.cs:317)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:49)
+
+(Filename: Assets/_Game/Scripts/FireDungeonGenerator.cs Line: 317)
+
+[Combat] Spawned 10 goblins.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+CombatSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/CombatSystem.cs:323)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:65)
+
+(Filename: Assets/_Game/Scripts/CombatSystem.cs Line: 323)
+
+[Gateway] Forced local position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:CreateGate () (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:461)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:157)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 461)
+
+[DungeonPuzzle] Gateway created on lower-right platform.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:CreateGate () (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:588)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:157)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 588)
+
+[Ignaroth] Ready at (31.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+IgnarothBoss:Spawn (UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Transform) (at Assets/_Game/Scripts/IgnarothBoss.cs:55)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:158)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/IgnarothBoss.cs Line: 55)
+
+[DungeonPuzzle] Initialized successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:175)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 175)
+
+[DungeonPuzzle] Gateway LOCAL position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:179)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 179)
+
+[DungeonPuzzle] Gateway WORLD position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:184)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 184)
+
+[MobileControlsUI] Input System UI module created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateEventSystem () (at Assets/_Game/Scripts/MobileControlsUI.cs:203)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:84)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 203)
+
+[MobileControlsUI] Virtual joystick created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateJoystick () (at Assets/_Game/Scripts/MobileControlsUI.cs:393)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:122)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 393)
+
+[MobileControlsUI] Mobile controls initialized successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:129)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 129)
+
+[DungeonMinimap] Initialized. Dungeon scale: 2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonMinimap:Initialize (UnityEngine.Transform,UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonMinimap.cs:212)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:121)
+
+(Filename: Assets/_Game/Scripts/DungeonMinimap.cs Line: 212)
+
+Serialization during EnterPlayMode: 2.91 ms / 5.7 KB (read 2.27 ms / 2.9 KB, write 0.64 ms / 2.9 KB)
+2026-12-17 19:23:38.972 Unity[15406:456068] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xcbe174500 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+Thread 0x17c463000 may have been prematurely finalized
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.728 ms
+	Integration:            15.532 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.031 ms
+	Total Operation Time:   16.292 ms
+Unloading 14 unused Assets / (1.1 MB). Loaded Objects now: 6798.
+Memory consumption went from 419.5 MB to 418.4 MB.
+Total: 25.117167 ms (FindLiveObjects: 0.541792 ms CreateObjectMapping: 0.066666 ms MarkObjects: 21.884834 ms  DeleteObjects: 2.440541 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+Serialization during ExitPlayMode: 0.73 ms / 19.9 KB (read 0.36 ms / 19.9 KB, write 0.37 ms / 0.0 KB)
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+[Licensing::Client] Successfully resolved entitlement details
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /Users/issa/The legend of Ndog
+ExitCode: 0 Duration: 0s957ms
+[528/681    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[673/681    0s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll (+2 others)
+Assets/_Game/Scripts/DungeonInventory.cs(71,44): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/MobileActionButton.cs(41,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/MobileControlsUI.cs(157,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/DungeonInventory.cs(440,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/FireDungeonGenerator.cs(1357,17): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets/_Game/Scripts/FireDungeonGenerator.cs(1356,13): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets/_Game/Scripts/MobileInput.cs(4,21): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Move, RunHeld, attackPressed, jumpPressed, dodgePressed, skillPressed.
+Assets/_Game/Scripts/MobileInput.cs(6,27): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(7,24): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(9,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(10,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(11,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(12,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+[674/681    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll, with 146 defines and 337 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[675/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[676/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[677/681    0s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[678/681    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll, with 144 defines and 358 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[679/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+[680/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+*** Tundra build success (0.92 seconds), 9 items updated, 681 evaluated
+Assets/_Game/Scripts/DungeonInventory.cs(71,44): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/MobileActionButton.cs(41,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/MobileControlsUI.cs(157,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/DungeonInventory.cs(440,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets/_Game/Scripts/FireDungeonGenerator.cs(1357,17): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets/_Game/Scripts/FireDungeonGenerator.cs(1356,13): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets/_Game/Scripts/MobileInput.cs(4,21): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Move, RunHeld, attackPressed, jumpPressed, dodgePressed, skillPressed.
+Assets/_Game/Scripts/MobileInput.cs(6,27): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(7,24): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(9,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(10,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(11,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets/_Game/Scripts/MobileInput.cs(12,25): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Total cache size 25848596
+Total cache size after purge 25848596, took 00:00:00.0206152
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+Thread 0x414b7f000 may have been prematurely finalized
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+2026-12-17 19:29:19.421 Unity[15406:456068] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xcb97ad180 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.293 seconds
+Domain Reload Profiling: 2213ms
+	BeginReloadAssembly (510ms)
+		DisableScriptedObjects (85ms)
+		CreateAndSetChildDomain (202ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (57ms)
+	LoadAllAssembliesAndSetupDomain (333ms)
+		LoadAssemblies (120ms)
+		TypeCache.Refresh (11ms)
+		AnalyzeDomain (79ms)
+			BuildScriptInfoCaches (76ms)
+	FinalizeReload (1293ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (119ms)
+			ProcessInitializeOnLoadAttributes (274ms)
+			ProcessInitializeOnLoadMethodAttributes (85ms)
+		AwakeInstancesAfterBackupRestoration (406ms)
+	Serialization: 184ms
+		Read: 144ms, 1773043 bytes
+		Write: 39ms, 2023349 bytes
+Serialization during DomainReload: 184.06 ms / 3707.4 KB (read 144.69 ms / 1731.5 KB, write 39.36 ms / 1975.9 KB)
+
+Asset Pipeline Refresh (id=e4960695178a2491aaaa418006a37790): Total: 4.158 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1622 ms
+		Asset DB Callback time: managed=55 ms, native=5 ms
+		Scripting: domain reloads=1, domain reload time=1008 ms, compile time=1 ms, other=0 ms
+		Serialization: total=193.851 ms / 3951.8 KB (read=144.691 ms / 1731.5 KB, write=49.160 ms / 2220.4 KB)
+		Project Asset Count: scripts=1050, non-scripts=2248
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokePackagesCallback: 0.747ms
+	ApplyChangesToAssetFolders: 0.149ms
+	Scan: 164.972ms
+	Collect global state as custom dependencies: 2.640ms
+	ProcessAssetsWithTransientArtifactChanges: 2.753ms
+	CategorizeAssets: 48.705ms
+	CompileScripts: 1.317ms
+	ImportOutOfDateAssets: 1300.511ms (1297.423ms without children)
+		CollectScriptTypesHashes: 1.582ms
+		ReloadNativeAssets: 1.002ms
+		UnloadImportedAssets: 0.189ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.429ms
+		ImportSchedulerStart: 1.446ms
+	PostProcessAllAssets: 52.312ms
+		XRBuildSystem.XRAssetImported 0.108ms
+		MonoPostProcessAllAssets: 51.942ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 12.533ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 5.998ms
+			SyncVS.PostprocessSyncProject 5.512ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 4.568ms
+			AssetChangedListener.OnPostprocessAllAssets 4.544ms
+			AssetPostprocessor.OnPostprocessAllAssets 3.024ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.101ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.890ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.816ms
+			ResourceTableCollectionPostprocessor.OnPostprocessAllAssets 0.661ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.430ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.381ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.334ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.318ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.242ms
+			RoslynAnalyzerAssetWatcher.OnPostprocessAllAssets 0.238ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.235ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.217ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.200ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.195ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.185ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.179ms
+			AssetEvents.OnPostprocessAllAssets 0.162ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.153ms
+			PostProcessor.OnPostprocessAllAssets 0.144ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.141ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.134ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.122ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.114ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.091ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.087ms
+			TextCoreAssetPostprocessor.OnPostprocessAllAssets 0.085ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.080ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.076ms
+			Postprocessor.OnPostprocessAllAssets 0.073ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.059ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.059ms
+	PostAssetChangesProfiler: 3.435ms
+	PersistCurrentRevisions: 0.087ms
+	GenerateScriptTypeHashes: 1.954ms
+	GenerateScriptTypeSerializationHashes: 3.442ms
+	Untracked: 1049.878ms
+
+[Licensing::Client] Successfully resolved entitlement details
+2026-12-17 19:29:20.598 Unity[15406:456068] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xcb9796c60 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+2026-12-17 19:29:21.353 Unity[15406:456068] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xcb97a9680 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+[Worker0] Imported GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '24976106754d1c7ba528c4618d9d0bc4') in 0.080077292 seconds
+Entering Playmode with Reload Domain disabled.
+If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            3.022 ms
+	Integration:            37.355 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.005 ms
+	Total Operation Time:   40.384 ms
+[FireDungeon] Generation complete. Map scale: 2x.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+FireDungeonGenerator:Generate () (at Assets/_Game/Scripts/FireDungeonGenerator.cs:317)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:49)
+
+(Filename: Assets/_Game/Scripts/FireDungeonGenerator.cs Line: 317)
+
+[Combat] Spawned 10 goblins.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+CombatSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/CombatSystem.cs:340)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:65)
+
+(Filename: Assets/_Game/Scripts/CombatSystem.cs Line: 340)
+
+[Gateway] Forced local position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:CreateGate () (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:461)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:157)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 461)
+
+[DungeonPuzzle] Gateway created on lower-right platform.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:CreateGate () (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:588)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:157)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 588)
+
+[Ignaroth] Ready at (31.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+IgnarothBoss:Spawn (UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Transform) (at Assets/_Game/Scripts/IgnarothBoss.cs:55)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:158)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/IgnarothBoss.cs Line: 55)
+
+[DungeonPuzzle] Initialized successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:175)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 175)
+
+[DungeonPuzzle] Gateway LOCAL position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:179)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 179)
+
+[DungeonPuzzle] Gateway WORLD position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:184)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 184)
+
+[MobileControlsUI] Input System UI module created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateEventSystem () (at Assets/_Game/Scripts/MobileControlsUI.cs:203)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:84)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 203)
+
+[MobileControlsUI] Virtual joystick created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateJoystick () (at Assets/_Game/Scripts/MobileControlsUI.cs:393)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:122)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 393)
+
+[MobileControlsUI] Mobile controls initialized successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:129)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 129)
+
+[DungeonMinimap] Initialized. Dungeon scale: 2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonMinimap:Initialize (UnityEngine.Transform,UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonMinimap.cs:212)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:121)
+
+(Filename: Assets/_Game/Scripts/DungeonMinimap.cs Line: 212)
+
+Serialization during EnterPlayMode: 3.04 ms / 5.7 KB (read 2.40 ms / 2.9 KB, write 0.64 ms / 2.9 KB)
+2026-12-17 19:29:23.538 Unity[15406:456068] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xcb9787c00 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+Fire Altar 2 activated!
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+FireAltar:Activate () (at Assets/_Game/Scripts/FireAltar.cs:84)
+DungeonPuzzleSystem:ActivateAltarsInCone (UnityEngine.Vector3,UnityEngine.Vector3,single,single) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:323)
+DragonCompanion:FireBreath () (at Assets/_Game/Scripts/DragonCompanion.cs:353)
+DragonCompanion:Update () (at Assets/_Game/Scripts/DragonCompanion.cs:147)
+
+(Filename: Assets/_Game/Scripts/FireAltar.cs Line: 84)
+
+Fire Altar 2 activated.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:ActivateAltarsInCone (UnityEngine.Vector3,UnityEngine.Vector3,single,single) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:331)
+DragonCompanion:FireBreath () (at Assets/_Game/Scripts/DragonCompanion.cs:353)
+DragonCompanion:Update () (at Assets/_Game/Scripts/DragonCompanion.cs:147)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 331)
+
+[Player] The Ndog Keeper fell into lava and died!
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+PrototypeSetup:Update () (at Assets/_Game/Scripts/PrototypeSetup.cs:160)
+
+(Filename: Assets/_Game/Scripts/PrototypeSetup.cs Line: 160)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 10.371916 ms
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            1.812 ms
+	Integration:            24.643 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       1.933 ms
+	Total Operation Time:   28.389 ms
+Unloading 87 unused Assets / (1.7 MB). Loaded Objects now: 6987.
+Memory consumption went from 427.1 MB to 425.4 MB.
+Total: 29.093667 ms (FindLiveObjects: 4.796792 ms CreateObjectMapping: 0.378834 ms MarkObjects: 21.135500 ms  DeleteObjects: 2.622041 ms)
+
+[FireDungeon] Generation complete. Map scale: 2x.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+FireDungeonGenerator:Generate () (at Assets/_Game/Scripts/FireDungeonGenerator.cs:317)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:49)
+
+(Filename: Assets/_Game/Scripts/FireDungeonGenerator.cs Line: 317)
+
+[Combat] Spawned 10 goblins.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+CombatSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/CombatSystem.cs:340)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:65)
+
+(Filename: Assets/_Game/Scripts/CombatSystem.cs Line: 340)
+
+[Gateway] Forced local position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:CreateGate () (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:461)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:157)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 461)
+
+[DungeonPuzzle] Gateway created on lower-right platform.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:CreateGate () (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:588)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:157)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 588)
+
+[Ignaroth] Ready at (31.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+IgnarothBoss:Spawn (UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Transform) (at Assets/_Game/Scripts/IgnarothBoss.cs:55)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:158)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/IgnarothBoss.cs Line: 55)
+
+[DungeonPuzzle] Initialized successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:175)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 175)
+
+[DungeonPuzzle] Gateway LOCAL position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:179)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 179)
+
+[DungeonPuzzle] Gateway WORLD position: (37.00, 0.90, -40.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonPuzzleSystem:Initialize (UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonPuzzleSystem.cs:184)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:92)
+
+(Filename: Assets/_Game/Scripts/DungeonPuzzleSystem.cs Line: 184)
+
+[MobileControlsUI] Input System UI module created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateEventSystem () (at Assets/_Game/Scripts/MobileControlsUI.cs:203)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:84)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 203)
+
+[MobileControlsUI] Virtual joystick created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateJoystick () (at Assets/_Game/Scripts/MobileControlsUI.cs:393)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:122)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 393)
+
+[MobileControlsUI] Mobile controls initialized successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:129)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:103)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 129)
+
+[DungeonMinimap] Initialized. Dungeon scale: 2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+DungeonMinimap:Initialize (UnityEngine.Transform,UnityEngine.Transform) (at Assets/_Game/Scripts/DungeonMinimap.cs:212)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:121)
+
+(Filename: Assets/_Game/Scripts/DungeonMinimap.cs Line: 212)
+
+Thread 0x17b37f000 may have been prematurely finalized
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.684 ms
+	Integration:            13.571 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.018 ms
+	Total Operation Time:   14.274 ms
+Unloading 5 unused Assets / (213.1 KB). Loaded Objects now: 6788.
+Memory consumption went from 417.2 MB to 417.0 MB.
+Total: 16.433500 ms (FindLiveObjects: 0.493250 ms CreateObjectMapping: 0.049792 ms MarkObjects: 15.662708 ms  DeleteObjects: 0.067917 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+Serialization during ExitPlayMode: 0.66 ms / 19.9 KB (read 0.33 ms / 19.9 KB, write 0.33 ms / 0.0 KB)
