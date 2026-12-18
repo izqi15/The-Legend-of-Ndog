@@ -36,17 +36,22 @@ public class PrototypeSetup : MonoBehaviour
 
 private void Start()
 {
-    // Generate Dungeon
-    FireDungeonGenerator generator =
-        GetComponent<FireDungeonGenerator>();
-
-    if (generator == null)
+    var journey = GetComponent<CampJourney>();
+    if (journey == null) journey = gameObject.AddComponent<CampJourney>();
+    if (!journey.Begin()) { enabled = false; return; }
+    if (!journey.InCamp)
     {
-        generator =
-            gameObject.AddComponent<FireDungeonGenerator>();
+        var generator = GetComponent<FireDungeonGenerator>();
+        if (generator == null) generator = gameObject.AddComponent<FireDungeonGenerator>();
+        generator.enabled = true;
+        generator.Generate();
     }
-
-    generator.Generate();
+    else
+    {
+        var generator = GetComponent<FireDungeonGenerator>();
+        if (generator != null) generator.enabled = false;
+        gameObject.AddComponent<EmberCamp>().Build();
+    }
 
     // Create Player and Camera
     CreatePlayer();
@@ -79,6 +84,8 @@ private void Start()
 
     companion.Initialize(player);
 
+    if (!journey.InCamp)
+    {
     // Fire Elemental Puzzle
     DungeonPuzzleSystem puzzle =
         GetComponent<DungeonPuzzleSystem>();
@@ -90,6 +97,7 @@ private void Start()
     }
 
     puzzle.Initialize(player);
+    }
     // Initialize Mobile Controls
 MobileControlsUI mobileControls =
     GetComponent<MobileControlsUI>();
@@ -101,6 +109,13 @@ if (mobileControls == null)
 }
 
 mobileControls.Initialize();
+journey.Bind(player, combat);
+if (journey.InCamp)
+{
+    gameCamera.clearFlags = CameraClearFlags.SolidColor;
+    gameCamera.backgroundColor = new Color(.05f,.1f,.17f);
+    return;
+}
 
 
 // Initialize Dungeon Minimap

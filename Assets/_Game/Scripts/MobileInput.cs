@@ -1,6 +1,8 @@
 
 using UnityEngine;
 
+// Reset explicitly at SubsystemRegistration. Keep state across scene reloads.
+[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 public static class MobileInput
 {
     public static Vector2 Move { get; set; }

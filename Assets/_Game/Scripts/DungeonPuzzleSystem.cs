@@ -162,7 +162,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
             boss.Health.OnDeath += _ =>
             {
                 bossDefeated = true;
-                ShowNotification("IGNAROTH DEFEATED!  +200 EXP");
+                ShowNotification(GetComponent<CampJourney>().Replay ? "IGNAROTH DEFEATED!" : "IGNAROTH DEFEATED!  +200 EXP");
             };
         }
 
@@ -206,20 +206,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
         AnimateFire();
 
-        if (levelCompleted)
-        {
-            Keyboard keyboard = Keyboard.current;
-
-            if (keyboard != null &&
-                keyboard.rKey.wasPressedThisFrame)
-            {
-                SceneManager.LoadScene(
-                    SceneManager.GetActiveScene().name
-                );
-            }
-
-            return;
-        }
+        if (levelCompleted) return;
 
         bool allAltarsActivated =
             GetActivatedCount() >= altars.Count;
@@ -1027,6 +1014,12 @@ public class DungeonPuzzleSystem : MonoBehaviour
         if (levelCompleted)
             return;
 
+        var journey = GetComponent<CampJourney>();
+        if (journey == null || !journey.CrossGateway())
+        {
+            ShowNotification("Save failed. Step back and enter the gateway again.");
+            return;
+        }
         levelCompleted = true;
 
         ShowNotification(
@@ -1254,7 +1247,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
                     width,
                     35f
                 ),
-                "Press R to replay",
+                "Entering Ember Camp...",
                 text
             );
         }
@@ -1315,6 +1308,15 @@ public class GatewayExitTrigger : MonoBehaviour
         DungeonPuzzleSystem system)
     {
         puzzleSystem = system;
+    }
+
+    private float nextCheck;
+    private void OnTriggerStay(Collider other)
+    {
+        if (Time.unscaledTime < nextCheck || puzzleSystem == null || puzzleSystem.LevelCompleted) return;
+        if (!other.CompareTag("Player")) return;
+        nextCheck = Time.unscaledTime + 2f;
+        OnTriggerEnter(other);
     }
 
     private void OnTriggerEnter(Collider other)

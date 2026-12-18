@@ -154,7 +154,7 @@ public class MobileControlsUI : MonoBehaviour
     private void CreateEventSystem()
     {
         eventSystem =
-            FindFirstObjectByType<EventSystem>();
+            FindAnyObjectByType<EventSystem>();
 
         // Create EventSystem only when the scene
         // does not already contain one.

@@ -61,6 +61,12 @@ public class CombatSystem : MonoBehaviour
             return Level > oldLevel;
         }
 
+        public void Load(int level, int xp)
+        {
+            Level = level;
+            XP = xp;
+        }
+
         public void Reset()
         {
             XP = 0;
@@ -78,7 +84,13 @@ public class CombatSystem : MonoBehaviour
     private readonly LevelTrack keeperTrack = new LevelTrack(100, 50);
     private readonly LevelTrack ignisTrack = new LevelTrack(80, 40);
     private readonly List<Drop> drops = new List<Drop>();
+    private CampJourney journey;
     private int earned;
+    public void ApplyCampChange(NdogProgress p)
+    {
+        bag.ApplyBalance(p);
+        playerHealth.Initialize(playerMaxHealth + p.armor * 10f);
+    }
     private DungeonInventory bag;
     private string levelNotice, lostRewards;
     private float noticeUntil, retryAt;
@@ -107,7 +119,7 @@ public class CombatSystem : MonoBehaviour
 
     private void Reward(Vector3 position, int xp, bool boss, bool elite = false)
     {
-        if (failed || playerHealth.IsDead) return;
+        if (failed || playerHealth.IsDead || journey.Replay || journey.InCamp) return;
         earned += xp;
         bool keeperUp = keeperTrack.Gain(xp);
         if (companion == null) companion = GetComponent<DragonCompanion>();
@@ -191,6 +203,7 @@ public class CombatSystem : MonoBehaviour
         failed = true;
         lostRewards = "Lost this attempt    " + earned + " EXP   /   " +
             Gold + " Gold   /   " + Materials + " Material   /   " + Potions + " Potion";
+        if (journey.Replay) lostRewards = "Replay failed. Your Camp save is safe.";
         retryAt = Time.unscaledTime + 4f;
         keeperTrack.Reset();
         ignisTrack.Reset();
@@ -213,6 +226,7 @@ public class CombatSystem : MonoBehaviour
         reloading = true;
         MobileInput.Reset();
         Time.timeScale = 1f;
+        CampJourney.NextReplay = journey.Replay;
         Scene scene = SceneManager.GetActiveScene();
         if (scene.buildIndex >= 0) SceneManager.LoadScene(scene.buildIndex);
         else
@@ -262,6 +276,7 @@ public class CombatSystem : MonoBehaviour
             Mathf.RoundToInt(damage).ToString(), Color.yellow);
         boss.Health.OnDeath += target =>
         {
+            if (journey.Replay) return;
             Reward(boss.transform.position, 200, true);
             AddPopup(boss.transform.position + Vector3.up * 3f, "+200 EXP", Color.green);
         };
@@ -297,10 +312,15 @@ public class CombatSystem : MonoBehaviour
             playerHealth =
                 player.gameObject.AddComponent<HealthSystem>();
 
-        playerHealth.Initialize(playerMaxHealth);
+        journey = GetComponent<CampJourney>();
+        NdogProgress profile = journey.Profile;
+        keeperTrack.Load(profile.keeperLevel, profile.keeperXP);
+        ignisTrack.Load(profile.ignisLevel, profile.ignisXP);
+        playerHealth.Initialize(playerMaxHealth + 10f * profile.armor);
         bag = GetComponent<DungeonInventory>();
         if (bag == null) bag = gameObject.AddComponent<DungeonInventory>();
         bag.Initialize(playerHealth);
+        bag.ApplyBalance(profile);
         playerHealth.OnDeath += GameOver;
 
         playerHealth.OnDamaged += damage =>
@@ -317,6 +337,7 @@ public class CombatSystem : MonoBehaviour
         CreateSword();
         CreateSlashEffect();
 
+        if (journey.InCamp) { initialized = true; return; }
         Physics.SyncTransforms();
         Transform dungeon = transform.Find("Chapter 1 - Fire Dungeon");
         if (dungeon == null)
@@ -357,6 +378,7 @@ public class CombatSystem : MonoBehaviour
         DungeonPuzzleSystem puzzle = GetComponent<DungeonPuzzleSystem>();
         if (puzzle != null && puzzle.LevelCompleted) return;
 
+        if (journey.InCamp) { MobileInput.ConsumeAttack(); return; }
         attackTimer = Mathf.Max(0f, attackTimer - Time.deltaTime);
         hurtTimer = Mathf.Max(0f, hurtTimer - Time.deltaTime);
         Keyboard keyboard = Keyboard.current;
@@ -402,7 +424,7 @@ public class CombatSystem : MonoBehaviour
             if (angle > attackAngle * 0.5f)
                 continue;
 
-            if (enemy.Health.TakeDamage(attackDamage + 3f * (KeeperLevel - 1)))
+            if (enemy.Health.TakeDamage(attackDamage + 3f * (KeeperLevel - 1) + 5f * journey.Profile.blade))
             {
                 enemy.ApplyKnockback(direction);
             }
@@ -442,8 +464,9 @@ public class CombatSystem : MonoBehaviour
         enemy.Health.OnDeath += target =>
         {
             if (failed) return;
-            Reward(enemy.transform.position, enemy.expReward, false, elite);
             defeatedEnemies++;
+            if (journey.Replay) return;
+            Reward(enemy.transform.position, enemy.expReward, false, elite);
 
             AddPopup(
                 enemy.transform.position +
@@ -690,7 +713,7 @@ public class CombatSystem : MonoBehaviour
         GUI.Label(new Rect(35, 78, 224, 22), keeperTrack.Label, textStyle);
         textStyle.fontSize = 12;
         GUI.Label(new Rect(28, 101, 244, 21),
-            "Gold " + Gold + "    Mat " + Materials + "    Goblins " + defeatedEnemies + "/" + goblinCount,
+            "Gold " + Gold + "    Mat " + Materials + (journey.InCamp ? "    Potion " + Potions : "    Goblins " + defeatedEnemies + "/" + goblinCount),
             textStyle);
         textStyle.fontSize = 14;
         if (Time.time < noticeUntil)
@@ -703,13 +726,13 @@ public class CombatSystem : MonoBehaviour
 
         GUI.Label(
             new Rect(width - 320, 18, 310, 30),
-            "CHAPTER 1 - THE AWAKENING OF FIRE",
+            journey.InCamp ? "EMBER CAMP" : journey.Replay ? "REPLAY  /  NO REWARDS" : "CHAPTER 1 - THE AWAKENING OF FIRE",
             textStyle
         );
 
         GUI.Label(
             new Rect(20, height - 40, 600, 30),
-            "WASD: Move   SHIFT: Run   Q: Dodge   SPACE: Jump   J: Attack",
+            journey.InCamp ? "WASD  Move     F  Interact     I  Inventory" : "WASD: Move   SHIFT: Run   Q: Dodge   SPACE: Jump   J: Attack",
             textStyle
         );
 

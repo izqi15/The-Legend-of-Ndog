@@ -53,6 +53,7 @@
     <Analyzer Include="/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/TargetingPacks/netstandard2.1/analyzers/dotnet/roslyn4.4/cs/System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets/_Game/Scripts/Editor/NdogSaveCheck.cs" />
     <Compile Include="Assets/TutorialInfo/Editor/ReadmeEditor.cs" />
   </ItemGroup>
   <ItemGroup>

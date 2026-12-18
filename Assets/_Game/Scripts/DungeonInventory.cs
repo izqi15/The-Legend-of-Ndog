@@ -68,7 +68,7 @@ public sealed class DungeonInventory : MonoBehaviour
         // PrototypeSetup creates mobile controls in Start before this new component starts.
         ignis = GetComponent<DragonCompanion>();
         puzzle = GetComponent<DungeonPuzzleSystem>();
-        if (EventSystem.current == null && FindFirstObjectByType<EventSystem>() == null)
+        if (EventSystem.current == null && FindAnyObjectByType<EventSystem>() == null)
         {
             var events = new GameObject("Inventory EventSystem", typeof(EventSystem),
                 typeof(InputSystemUIInputModule));
@@ -170,6 +170,14 @@ public sealed class DungeonInventory : MonoBehaviour
     {
         toast.text = message;
         toastUntil = Time.unscaledTime + 1.6f;
+    }
+
+    internal void ApplyBalance(NdogProgress data)
+    {
+        Gold = data.gold;
+        Materials = data.materials;
+        Potions = data.potions;
+        Refresh();
     }
 
     public void LoseAttempt()
@@ -437,7 +445,7 @@ public sealed class DungeonInventory : MonoBehaviour
         Suspend(puzzle);
         Suspend(GetComponent<PrototypeSetup>());
         Suspend(GetComponent<DungeonMinimap>());
-        Suspend(FindFirstObjectByType<IgnarothBoss>());
+        Suspend(FindAnyObjectByType<IgnarothBoss>());
     }
 
     private void ResumeWorld()

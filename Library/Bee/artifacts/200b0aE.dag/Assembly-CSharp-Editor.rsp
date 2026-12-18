@@ -511,6 +511,7 @@
 -analyzer:"/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/TargetingPacks/netstandard2.1/analyzers/dotnet/roslyn4.4/cs/Microsoft.Extensions.Logging.Generators.dll"
 -analyzer:"/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/TargetingPacks/netstandard2.1/analyzers/dotnet/roslyn4.4/cs/System.Text.Json.SourceGeneration.dll"
 "Assets/TutorialInfo/Editor/ReadmeEditor.cs"
+"Assets/_Game/Scripts/Editor/NdogSaveCheck.cs"
 -langversion:9.0
 /unsafe+
 /deterministic

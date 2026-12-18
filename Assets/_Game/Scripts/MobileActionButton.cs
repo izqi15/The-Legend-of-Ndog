@@ -38,7 +38,7 @@ private Text buttonLabel;
     if (actionType == ActionType.DragonSkill)
     {
         dragonCompanion =
-            FindFirstObjectByType<DragonCompanion>();
+            FindAnyObjectByType<DragonCompanion>();
     }
 }
 

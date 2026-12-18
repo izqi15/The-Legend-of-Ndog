@@ -1353,9 +1353,7 @@ public class FireDungeonGenerator : MonoBehaviour
             new Color(0.30f, 0.22f, 0.17f);
 
         Light[] lights =
-            FindObjectsByType<Light>(
-                FindObjectsSortMode.None
-            );
+            FindObjectsByType<Light>();
 
         foreach (Light light in lights)
         {
