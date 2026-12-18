@@ -5,7 +5,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 
 [DisallowMultipleComponent]
-[RequireComponent(typeof(RectTransform))]
 public class MobileControlsUI : MonoBehaviour
 {
     [Header("Display Settings")]

@@ -1,0 +1,25 @@
+# Unity rebuilds these on import or at build time.
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+.vscode/
+.idea/
+.vs/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.unityproj
+*.booproj
+*.apk
+*.aab
+*.unitypackage
+.DS_Store
+Thumbs.db

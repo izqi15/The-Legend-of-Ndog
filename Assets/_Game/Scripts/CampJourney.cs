@@ -12,8 +12,11 @@ public sealed class CampJourney : MonoBehaviour
     public bool InCamp { get; private set; }
     public bool Replay { get; private set; }
     public NdogProgress Profile { get; private set; }
-    public static bool NextReplay;
-    private readonly NdogSave saves = new NdogSave();
+    public ChapterOne Stage { get; private set; }
+    private static int requestedReplay;
+    private int selection = 1;
+    public void Retry() { if (!travelling) Reload(Replay); }
+    private NdogSave saves;
     private CombatSystem combat;
     private DungeonInventory bag;
     private Transform hero;
@@ -27,12 +30,17 @@ public sealed class CampJourney : MonoBehaviour
     private static readonly Color Gold = new Color(1f,.78f,.41f);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetRoute() { NextReplay = false; }
+    private static void ResetRoute() { requestedReplay = 0; }
 
     public bool Begin()
     {
-        bool request = NextReplay;
-        NextReplay = false;
+        saves = new NdogSave();
+#if UNITY_EDITOR
+        string previewPath = UnityEditor.SessionState.GetString("Ndog.Preview.Directory", "");
+        if (!string.IsNullOrEmpty(previewPath)) saves = new NdogSave(previewPath);
+#endif
+        int request = requestedReplay;
+        requestedReplay = 0;
         if (!saves.Load(out NdogProgress p))
         {
             damagedSave = true;
@@ -40,8 +48,12 @@ public sealed class CampJourney : MonoBehaviour
             return false;
         }
         Profile = p;
-        Replay = request && p.fireCleared;
-        InCamp = p.fireCleared && !Replay;
+        int level = ChapterOne.Resolve(p.completed, request);
+        InCamp = level == 0;
+        Replay = !InCamp && level <= p.completed;
+        if (!InCamp) Stage = ChapterOne.For(level);
+        selection = Replay ? level : 1;
+        Time.timeScale = 1f;
         MobileInput.Reset();
         return true;
     }
@@ -81,23 +93,33 @@ public sealed class CampJourney : MonoBehaviour
         }
     }
 
+    // The boss counts as a clear on death. Replacing the snapshot after
+    // collecting the drop cannot grant its contents twice.
+    public bool SaveClear()
+    {
+        if (travelling || InCamp || combat == null || bag.IsOpen ||
+            hero == null || hero.GetComponent<HealthSystem>().IsDead) return false;
+        if (!GetComponent<DungeonPuzzleSystem>().GateUnlocked) return false;
+        if (Replay) return true;
+        if (Stage.Number != Profile.completed + 1 && !(Stage.IsBoss && Profile.fireCleared))
+            return false;
+        var p = Profile.Copy();
+        p.completed = Stage.Number;
+        p.keeperLevel = combat.KeeperLevel;
+        p.keeperXP = combat.KeeperExp;
+        p.ignisLevel = combat.IgnisLevel;
+        p.ignisXP = combat.IgnisExp;
+        p.gold = bag.Gold;
+        p.materials = bag.Materials;
+        p.potions = bag.Potions;
+        if (!saves.Commit(p)) return false;
+        Profile = p;
+        return true;
+    }
+
     public bool CrossGateway()
     {
-        if (travelling || InCamp || combat == null || bag.IsOpen) return false;
-        if (!Replay)
-        {
-            var p = Profile.Copy();
-            p.fireCleared = true;
-            p.keeperLevel = combat.KeeperLevel;
-            p.keeperXP = combat.KeeperExp;
-            p.ignisLevel = combat.IgnisLevel;
-            p.ignisXP = combat.IgnisExp;
-            p.gold = bag.Gold;
-            p.materials = bag.Materials;
-            p.potions = bag.Potions;
-            if (!saves.Commit(p)) return false;
-            Profile = p;
-        }
+        if (!SaveClear()) return false;
         travelling = true;
         if (hud != null) hud.SetActive(false);
         var controls = transform.Find("Mobile Controls Canvas");
@@ -109,14 +131,14 @@ public sealed class CampJourney : MonoBehaviour
 
     private IEnumerator AfterExit()
     {
-        yield return new WaitForSecondsRealtime(1.4f);
+        yield return new WaitForSecondsRealtime(Stage.IsBoss && !Replay ? 4.5f : 1.8f);
         Reload(false);
     }
 
     private void Reload(bool replay)
     {
         travelling = true;
-        NextReplay = replay;
+        requestedReplay = replay ? selection : 0;
         Time.timeScale = 1f;
         MobileInput.Reset();
         Scene scene = SceneManager.GetActiveScene();
@@ -177,8 +199,8 @@ public sealed class CampJourney : MonoBehaviour
     {
         zone = Nearby();
         primary.gameObject.SetActive(zone == 1 || zone == 3 || zone == 4);
-        secondary.gameObject.SetActive(zone == 1);
-        ((RectTransform)primary.transform).anchoredPosition = new Vector2(zone == 1 ? -122 : 0, -124);
+        secondary.gameObject.SetActive(zone == 1 || zone == 4);
+        ((RectTransform)primary.transform).anchoredPosition = new Vector2(zone == 1 || zone == 4 ? -122 : 0, -124);
         if (zone == 1)
         {
             title.text = "FORGE    /    EQUIPMENT";
@@ -203,9 +225,11 @@ public sealed class CampJourney : MonoBehaviour
         }
         else if (zone == 4)
         {
-            title.text = "TRAVEL GATE";
-            body.text = "Fire Dungeon replay gives no rewards.\nThe Frozen Depths is not available yet.";
-            primaryText.text = "[F] Replay Fire Dungeon";
+            title.text = "CHAPTER 1    /    REPLAY";
+            body.text = "Lv. " + selection + "    " + ChapterOne.For(selection).Name +
+                "\nMode latihan tanpa hadiah. Progres Camp tetap aman.";
+            primaryText.text = "[F] Mainkan";
+            secondaryText.text = "[G] Pilih level berikutnya";
         }
         else
         {
@@ -221,7 +245,12 @@ public sealed class CampJourney : MonoBehaviour
         lockUntil = Time.unscaledTime + .28f;
         if (Replay) { Reload(false); return; }
         if (!InCamp || Nearby() != zone) return;
-        if (zone == 4) { Reload(true); return; }
+        if (zone == 4)
+        {
+            if (alternate) { selection = selection % Profile.completed + 1; RefreshZone(); }
+            else Reload(true);
+            return;
+        }
         var p = Profile.Copy();
         if (zone == 1)
         {

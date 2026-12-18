@@ -6,8 +6,6 @@ using System.Collections;
 [DisallowMultipleComponent]
 public class DragonCompanion : MonoBehaviour
 {
-    private DragonCompanion dragonCompanion;
-private Text buttonLabel;
     [Header("Companion Settings")]
     public string dragonName = "Ignis";
     public float followSpeed = 6f;
@@ -31,6 +29,7 @@ private Text buttonLabel;
     private HealthSystem playerHealth;
 
     private Transform dragon;
+    public Transform ModelRoot => dragon;
     private Transform visual;
     private Transform leftWing;
     private Transform rightWing;
@@ -248,8 +247,7 @@ if ((keyboardSkill || mobileSkill) &&
 
     private DungeonEnemy FindNearestEnemy()
     {
-        DungeonEnemy[] enemies =
-            FindObjectsByType<DungeonEnemy>();
+        var enemies = progression.Enemies;
 
         DungeonEnemy nearest = null;
         float nearestDistance = detectionRange;
@@ -358,8 +356,7 @@ if (puzzle != null)
     );
 }
 
-        DungeonEnemy[] enemies =
-            FindObjectsByType<DungeonEnemy>();
+        var enemies = progression.Enemies;
 
         foreach (DungeonEnemy enemy in enemies)
         {
@@ -924,6 +921,3 @@ public float SkillProgress =>
         DragonHealth != null && DragonHealth.IsDead ? recovery / 10f : skillTimer / Mathf.Max(0.01f, skillCooldown)
     );
 }
-
-
-

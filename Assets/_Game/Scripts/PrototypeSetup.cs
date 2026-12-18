@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 
 public class PrototypeSetup : MonoBehaviour
 {
+    [HideInInspector] public Shader[] buildShaders;
+
     [Header("Player Settings")]
     public float walkSpeed = 3f;
     public float runSpeed = 6f;
@@ -34,182 +36,104 @@ public class PrototypeSetup : MonoBehaviour
 
    
 
-private void Start()
-{
-    var journey = GetComponent<CampJourney>();
-    if (journey == null) journey = gameObject.AddComponent<CampJourney>();
-    if (!journey.Begin()) { enabled = false; return; }
-    if (!journey.InCamp)
+    private T ComponentOrAdd<T>() where T : Component
     {
-        var generator = GetComponent<FireDungeonGenerator>();
-        if (generator == null) generator = gameObject.AddComponent<FireDungeonGenerator>();
-        generator.enabled = true;
-        generator.Generate();
-    }
-    else
-    {
-        var generator = GetComponent<FireDungeonGenerator>();
-        if (generator != null) generator.enabled = false;
-        gameObject.AddComponent<EmberCamp>().Build();
+        T existing = GetComponent<T>();
+        return existing != null ? existing : gameObject.AddComponent<T>();
     }
 
-    // Create Player and Camera
-    CreatePlayer();
-    SetupCamera();
-
-    // Combat System
-    CombatSystem combat =
-        GetComponent<CombatSystem>();
-
-    if (combat == null)
+    private void Start()
     {
-        combat =
-            gameObject.AddComponent<CombatSystem>();
+        var journey = ComponentOrAdd<CampJourney>();
+        if (!journey.Begin()) { enabled = false; return; }
+        var generator = ComponentOrAdd<FireDungeonGenerator>();
+        generator.enabled = !journey.InCamp;
+        if (journey.InCamp) ComponentOrAdd<EmberCamp>().Build();
+        else generator.Generate();
+
+        CreatePlayer();
+        SetupCamera();
+        var combat = ComponentOrAdd<CombatSystem>();
+        combat.Initialize(player);
+        playerHealth = player.GetComponent<HealthSystem>();
+        var companion = ComponentOrAdd<DragonCompanion>();
+        companion.Initialize(player);
+        if (!journey.InCamp)
+        {
+            ComponentOrAdd<DungeonPuzzleSystem>().Initialize(player);
+            ComponentOrAdd<DungeonMinimap>().Initialize(player, transform.Find("Chapter 1 - Fire Dungeon"));
+        }
+        ComponentOrAdd<MobileControlsUI>().Initialize();
+        journey.Bind(player,combat);
+        if (journey.InCamp)
+        {
+            gameCamera.clearFlags = CameraClearFlags.SolidColor;
+            gameCamera.backgroundColor = new Color(.05f,.1f,.17f);
+        }
+        else if (!journey.Replay && (journey.Stage.Number == 1 || journey.Stage.IsBoss))
+            gameObject.AddComponent<ChapterIntro>().Play(gameCamera,companion.ModelRoot,journey.Stage.IsBoss);
     }
 
-    combat.Initialize(player);
-
-    playerHealth =
-        player.GetComponent<HealthSystem>();
-
-    // Dragon Companion
-    DragonCompanion companion =
-        GetComponent<DragonCompanion>();
-
-    if (companion == null)
+    private void Update()
     {
-        companion =
-            gameObject.AddComponent<DragonCompanion>();
+        if (player == null || controller == null || Time.timeScale == 0f)
+            return;
+
+        // =========================================
+        // Do not lose a boss victory while approaching the drop.
+        var current = GetComponent<DungeonPuzzleSystem>();
+        if (current != null && current.LevelCompleted) return;
+        if ((current == null || current.Victory) && player.position.y <= lavaDeathY)
+        {
+            controller.enabled = false;
+            player.position = Vector3.up*.15f;
+            controller.enabled = true;
+            verticalVelocity = 0;
+            return;
+        }
+        // LAVA DEATH DETECTION
+        // =========================================
+
+        if (playerHealth != null &&
+            !playerHealth.IsDead && !GetComponent<CampJourney>().InCamp &&
+            player.position.y <= lavaDeathY)
+        {
+            // Lava ignores dodge invulnerability.
+            playerHealth.IsInvulnerable = false;
+
+            // Instantly reduce HP to zero.
+            playerHealth.TakeDamage(
+                playerHealth.CurrentHealth
+            );
+
+            Debug.Log(
+                "[Player] The Ndog Keeper fell into lava and died!"
+            );
+
+            return;
+        }
+
+        // =========================================
+        // DEATH CHECK
+        // =========================================
+
+        if (playerHealth != null && playerHealth.IsDead)
+            return;
+
+        // =========================================
+        // MOVEMENT
+        // =========================================
+
+        bool wasDodging = dodgeTimer > 0f;
+
+        HandleMovement();
+
+        if (playerHealth != null)
+        {
+            playerHealth.IsInvulnerable =
+                wasDodging || dodgeTimer > 0f;
+        }
     }
-
-    companion.Initialize(player);
-
-    if (!journey.InCamp)
-    {
-    // Fire Elemental Puzzle
-    DungeonPuzzleSystem puzzle =
-        GetComponent<DungeonPuzzleSystem>();
-
-    if (puzzle == null)
-    {
-        puzzle =
-            gameObject.AddComponent<DungeonPuzzleSystem>();
-    }
-
-    puzzle.Initialize(player);
-    }
-    // Initialize Mobile Controls
-MobileControlsUI mobileControls =
-    GetComponent<MobileControlsUI>();
-
-if (mobileControls == null)
-{
-    mobileControls =
-        gameObject.AddComponent<MobileControlsUI>();
-}
-
-mobileControls.Initialize();
-journey.Bind(player, combat);
-if (journey.InCamp)
-{
-    gameCamera.clearFlags = CameraClearFlags.SolidColor;
-    gameCamera.backgroundColor = new Color(.05f,.1f,.17f);
-    return;
-}
-
-
-// Initialize Dungeon Minimap
-DungeonMinimap minimap =
-    GetComponent<DungeonMinimap>();
-
-if (minimap == null)
-{
-    minimap =
-        gameObject.AddComponent<DungeonMinimap>();
-}
-
-Transform dungeonRoot =
-    transform.Find("Chapter 1 - Fire Dungeon");
-
-if (dungeonRoot != null)
-{
-    minimap.Initialize(
-        player,
-        dungeonRoot
-    );
-}
-else
-{
-    Debug.LogError(
-        "[PrototypeSetup] Dungeon root not found. Minimap cannot initialize."
-    );
-}
-
-}
-
-
-
-
-
-private void Update()
-{
-    if (player == null || controller == null)
-        return;
-
-    // =========================================
-    // LAVA DEATH DETECTION
-    // =========================================
-
-    if (playerHealth != null &&
-        !playerHealth.IsDead &&
-        player.position.y <= lavaDeathY)
-    {
-        // Lava ignores dodge invulnerability.
-        playerHealth.IsInvulnerable = false;
-
-        // Instantly reduce HP to zero.
-        playerHealth.TakeDamage(
-            playerHealth.CurrentHealth
-        );
-
-        Debug.Log(
-            "[Player] The Ndog Keeper fell into lava and died!"
-        );
-
-        return;
-    }
-
-    // =========================================
-    // DEATH CHECK
-    // =========================================
-
-    if (playerHealth != null && playerHealth.IsDead)
-        return;
-
-    // =========================================
-    // DUNGEON COMPLETION CHECK
-    // =========================================
-
-    DungeonPuzzleSystem puzzle =
-        GetComponent<DungeonPuzzleSystem>();
-
-    if (puzzle != null && puzzle.LevelCompleted)
-        return;
-
-    // =========================================
-    // MOVEMENT
-    // =========================================
-
-    bool wasDodging = dodgeTimer > 0f;
-
-    HandleMovement();
-
-    if (playerHealth != null)
-    {
-        playerHealth.IsInvulnerable =
-            wasDodging || dodgeTimer > 0f;
-    }
-}
 
 
 
@@ -231,74 +155,6 @@ private void Update()
         );
     }
 
-    private void CreateDungeon()
-    {
-        GameObject dungeon = new GameObject("Dungeon");
-
-        Color floorColor = new Color(0.24f, 0.26f, 0.29f);
-        Color wallColor = new Color(0.15f, 0.17f, 0.21f);
-
-        Material floorMaterial = CreateMaterial(floorColor);
-        Material wallMaterial = CreateMaterial(wallColor);
-
-        // Dungeon floor
-        CreateBlock(
-            "Floor",
-            new Vector3(0, -0.5f, 0),
-            new Vector3(24, 1, 24),
-            floorMaterial,
-            dungeon.transform
-        );
-
-        // Dungeon walls
-        CreateBlock(
-            "North Wall",
-            new Vector3(0, 1.5f, 12),
-            new Vector3(24, 3, 1),
-            wallMaterial,
-            dungeon.transform
-        );
-
-        CreateBlock(
-            "South Wall",
-            new Vector3(0, 1.5f, -12),
-            new Vector3(24, 3, 1),
-            wallMaterial,
-            dungeon.transform
-        );
-
-        CreateBlock(
-            "East Wall",
-            new Vector3(12, 1.5f, 0),
-            new Vector3(1, 3, 24),
-            wallMaterial,
-            dungeon.transform
-        );
-
-        CreateBlock(
-            "West Wall",
-            new Vector3(-12, 1.5f, 0),
-            new Vector3(1, 3, 24),
-            wallMaterial,
-            dungeon.transform
-        );
-
-        // Obstacles
-        for (int i = 0; i < 4; i++)
-        {
-            float x = i % 2 == 0 ? -5f : 5f;
-            float z = i < 2 ? -5f : 5f;
-
-            CreateBlock(
-                "Stone Pillar " + i,
-                new Vector3(x, 1.5f, z),
-                new Vector3(1.5f, 3, 1.5f),
-                wallMaterial,
-                dungeon.transform
-            );
-        }
-    }
-
     private void CreatePlayer()
     {
         GameObject playerObject = new GameObject("The Ndog Keeper");
@@ -314,39 +170,11 @@ private void Update()
         controller.center = new Vector3(0, 1f, 0);
         controller.stepOffset = 0.3f;
 
-        // Temporary character model
-        GameObject body = GameObject.CreatePrimitive(
-            PrimitiveType.Capsule
-        );
-
-        body.name = "Character Model";
-        body.transform.SetParent(player, false);
-        body.transform.localPosition = Vector3.up;
-        body.transform.localScale = new Vector3(0.8f, 1f, 0.8f);
-
-        Destroy(body.GetComponent<Collider>());
-
-        body.GetComponent<Renderer>().sharedMaterial =
-            CreateMaterial(new Color(0.15f, 0.55f, 0.9f));
-
-        // Facing direction indicator
-        GameObject direction = GameObject.CreatePrimitive(
-            PrimitiveType.Cube
-        );
-
-        direction.name = "Facing Direction";
-        direction.transform.SetParent(player, false);
-        direction.transform.localPosition =
-            new Vector3(0, 1.1f, 0.4f);
-
-        direction.transform.localScale =
-            new Vector3(0.25f, 0.25f, 0.35f);
-
-        Destroy(direction.GetComponent<Collider>());
-
-        direction.GetComponent<Renderer>().sharedMaterial =
-            CreateMaterial(Color.yellow);
+        model = playerObject.AddComponent<KeeperModel>();
+        model.Build();
     }
+
+    private KeeperModel model;
 
     private void SetupCamera()
     {
@@ -374,185 +202,153 @@ private void Update()
 
     
 
-private void HandleMovement()
-{
-    Keyboard keyboard = Keyboard.current;
-
-    float dt = Time.deltaTime;
-
-    float horizontal = 0f;
-    float vertical = 0f;
-
-    bool keyboardRun = false;
-    bool keyboardJump = false;
-    bool keyboardDodge = false;
-
-    // Keyboard input
-    if (keyboard != null)
+    private void HandleMovement()
     {
-        if (keyboard.aKey.isPressed ||
-            keyboard.leftArrowKey.isPressed)
-            horizontal -= 1f;
+        Keyboard keyboard = Keyboard.current;
 
-        if (keyboard.dKey.isPressed ||
-            keyboard.rightArrowKey.isPressed)
-            horizontal += 1f;
+        float dt = Time.deltaTime;
 
-        if (keyboard.wKey.isPressed ||
-            keyboard.upArrowKey.isPressed)
-            vertical += 1f;
+        float horizontal = 0f;
+        float vertical = 0f;
 
-        if (keyboard.sKey.isPressed ||
-            keyboard.downArrowKey.isPressed)
-            vertical -= 1f;
+        bool keyboardRun = false;
+        bool keyboardJump = false;
+        bool keyboardDodge = false;
 
-        keyboardRun =
-            keyboard.leftShiftKey.isPressed;
+        // Keyboard input
+        if (keyboard != null)
+        {
+            if (keyboard.aKey.isPressed ||
+                keyboard.leftArrowKey.isPressed)
+                horizontal -= 1f;
 
-        keyboardJump =
-            keyboard.spaceKey.wasPressedThisFrame;
+            if (keyboard.dKey.isPressed ||
+                keyboard.rightArrowKey.isPressed)
+                horizontal += 1f;
 
-        keyboardDodge =
-            keyboard.qKey.wasPressedThisFrame;
-    }
+            if (keyboard.wKey.isPressed ||
+                keyboard.upArrowKey.isPressed)
+                vertical += 1f;
 
-    // Mobile input
-    Vector2 mobileMove = MobileInput.Move;
+            if (keyboard.sKey.isPressed ||
+                keyboard.downArrowKey.isPressed)
+                vertical -= 1f;
 
-    horizontal += mobileMove.x;
-    vertical += mobileMove.y;
+            keyboardRun =
+                keyboard.leftShiftKey.isPressed;
 
-    bool mobileJump = MobileInput.ConsumeJump();
-    bool mobileDodge = MobileInput.ConsumeDodge();
+            keyboardJump =
+                keyboard.spaceKey.wasPressedThisFrame;
 
-    bool jumpPressed = keyboardJump || mobileJump;
-    bool dodgePressed = keyboardDodge || mobileDodge;
+            keyboardDodge =
+                keyboard.qKey.wasPressedThisFrame;
+        }
 
-    Vector3 moveDirection = Vector3.ClampMagnitude(
-        new Vector3(horizontal, 0f, vertical),
-        1f
-    );
+        // Mobile input
+        Vector2 mobileMove = MobileInput.Move;
 
-    // Running
-    bool isRunning =
-        keyboardRun || MobileInput.RunHeld;
+        horizontal += mobileMove.x;
+        vertical += mobileMove.y;
 
-    float speed =
-        isRunning ? runSpeed : walkSpeed;
+        bool mobileJump = MobileInput.ConsumeJump();
+        bool mobileDodge = MobileInput.ConsumeDodge();
 
-    // Ground check
-    bool isGrounded = controller.isGrounded;
+        bool jumpPressed = keyboardJump || mobileJump;
+        bool dodgePressed = keyboardDodge || mobileDodge;
 
-    if (isGrounded && verticalVelocity < 0f)
-    {
-        verticalVelocity = -2f;
-    }
-
-    // Dodge cooldown
-    cooldownTimer = Mathf.Max(
-        0f,
-        cooldownTimer - dt
-    );
-
-    // Dodge
-    if (dodgePressed &&
-        cooldownTimer <= 0f &&
-        dodgeTimer <= 0f)
-    {
-        dodgeDirection =
-            moveDirection.sqrMagnitude > 0.01f
-                ? moveDirection.normalized
-                : player.forward;
-
-        dodgeTimer = dodgeDuration;
-        cooldownTimer = dodgeCooldown;
-    }
-
-    // Jump
-    if (jumpPressed &&
-        isGrounded &&
-        dodgeTimer <= 0f)
-    {
-        verticalVelocity = Mathf.Sqrt(
-            jumpHeight * -2f * gravity
+        Vector3 moveDirection = Vector3.ClampMagnitude(
+            new Vector3(horizontal, 0f, vertical),
+            1f
         );
-    }
 
-    Vector3 velocity;
+        // Running
+        bool isRunning =
+            keyboardRun || MobileInput.RunHeld;
 
-    // Dodge movement
-    if (dodgeTimer > 0f)
-    {
-        velocity = dodgeDirection * dodgeSpeed;
+        float speed =
+            isRunning ? runSpeed : walkSpeed;
 
-        dodgeTimer = Mathf.Max(
+        // Ground check
+        bool isGrounded = controller.isGrounded;
+
+        if (isGrounded && verticalVelocity < 0f)
+        {
+            verticalVelocity = -2f;
+        }
+
+        // Dodge cooldown
+        cooldownTimer = Mathf.Max(
             0f,
-            dodgeTimer - dt
-        );
-    }
-    else
-    {
-        velocity = moveDirection * speed;
-    }
-
-    // Character rotation
-    Vector3 facingDirection = new Vector3(
-        velocity.x,
-        0f,
-        velocity.z
-    );
-
-    if (facingDirection.sqrMagnitude > 0.01f)
-    {
-        Quaternion targetRotation =
-            Quaternion.LookRotation(facingDirection);
-
-        player.rotation = Quaternion.Slerp(
-            player.rotation,
-            targetRotation,
-            Mathf.Clamp01(rotationSpeed * dt)
-        );
-    }
-
-    // Gravity
-    verticalVelocity += gravity * dt;
-
-    velocity.y = verticalVelocity;
-
-    // Final movement
-    controller.Move(velocity * dt);
-}
-
-
-    private GameObject CreateBlock(
-        string objectName,
-        Vector3 position,
-        Vector3 scale,
-        Material material,
-        Transform parent)
-    {
-        GameObject block = GameObject.CreatePrimitive(
-            PrimitiveType.Cube
+            cooldownTimer - dt
         );
 
-        block.name = objectName;
-        block.transform.SetParent(parent);
-        block.transform.position = position;
-        block.transform.localScale = scale;
+        // Dodge
+        if (dodgePressed &&
+            cooldownTimer <= 0f &&
+            dodgeTimer <= 0f)
+        {
+            dodgeDirection =
+                moveDirection.sqrMagnitude > 0.01f
+                    ? moveDirection.normalized
+                    : player.forward;
 
-        block.GetComponent<Renderer>().sharedMaterial = material;
+            dodgeTimer = dodgeDuration;
+            cooldownTimer = dodgeCooldown;
+        }
 
-        return block;
-    }
+        // Jump
+        if (jumpPressed &&
+            isGrounded &&
+            dodgeTimer <= 0f)
+        {
+            verticalVelocity = Mathf.Sqrt(
+                jumpHeight * -2f * gravity
+            );
+        }
 
-    private Material CreateMaterial(Color color)
-    {
-        Material material = new Material(
-            Shader.Find("Universal Render Pipeline/Lit")
+        Vector3 velocity;
+
+        // Dodge movement
+        if (dodgeTimer > 0f)
+        {
+            velocity = dodgeDirection * dodgeSpeed;
+
+            dodgeTimer = Mathf.Max(
+                0f,
+                dodgeTimer - dt
+            );
+        }
+        else
+        {
+            velocity = moveDirection * speed;
+        }
+
+        // Character rotation
+        Vector3 facingDirection = new Vector3(
+            velocity.x,
+            0f,
+            velocity.z
         );
 
-        material.color = color;
+        if (facingDirection.sqrMagnitude > 0.01f)
+        {
+            Quaternion targetRotation =
+                Quaternion.LookRotation(facingDirection);
 
-        return material;
+            player.rotation = Quaternion.Slerp(
+                player.rotation,
+                targetRotation,
+                Mathf.Clamp01(rotationSpeed * dt)
+            );
+        }
+
+        // Gravity
+        verticalVelocity += gravity * dt;
+
+        velocity.y = verticalVelocity;
+
+        // Final movement
+        controller.Move(velocity * dt);
+        model.Pose(facingDirection.magnitude,dodgeTimer>0,controller.isGrounded);
     }
 }

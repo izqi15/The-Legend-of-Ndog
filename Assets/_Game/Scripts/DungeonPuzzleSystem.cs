@@ -1,33 +1,22 @@
 
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 
 [DisallowMultipleComponent]
 public class DungeonPuzzleSystem : MonoBehaviour
 {
-    [Header("Puzzle Settings")]
-    [SerializeField] private bool requireAllEnemiesDefeated = true;
-
-    [Header("Fire Altar Positions - Unchanged")]
-    [SerializeField] private Vector3 altarOnePosition =
-        new Vector3(23f, 0.65f, -8f);
-
-    [SerializeField] private Vector3 altarTwoPosition =
-        new Vector3(-25f, 0.35f, -3f);
-
-    [SerializeField] private Vector3 altarThreePosition =
-        new Vector3(2f, 0.55f, -37f);
+    private ChapterOne stage;
+    private CombatSystem battle;
+    private CampJourney journey;
+    private float elapsed;
+    public IReadOnlyList<FireAltar> Torches => altars;
+    public Vector3 ExitPosition => gateRoot.position;
+    private Vector3 finalGatewayLocalPosition => new Vector3(stage.Exit.X,0,stage.Exit.Z);
 
     [Header("Final Gateway")]
     [SerializeField] private float gateWidth = 5.2f;
     [SerializeField] private float gateHeight = 4.5f;
     [SerializeField] private float gateOpenSpeed = 1.5f;
-
-    [Header("Gateway Position - Lower Right Platform")]
-    private readonly Vector3 finalGatewayLocalPosition =
-        new Vector3(37f, 0.9f, -40f);
 
     [Header("Compact Gateway Structure")]
     [SerializeField] private float corridorWidth = 7.8f;
@@ -72,6 +61,9 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
     private bool initialized;
     private bool bossDefeated;
+    private bool autoReturnTried;
+    private float bossDownAt;
+    public bool Victory => stage != null && stage.IsBoss && gateUnlocked;
     private bool gateUnlocked;
     private bool levelCompleted;
 
@@ -90,31 +82,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
     // ENEMY COUNT
     // =====================================================
 
-    private int RemainingEnemies
-    {
-        get
-        {
-            GoblinAI[] enemies =
-                FindObjectsByType<GoblinAI>();
-
-            int count = 0;
-
-            foreach (GoblinAI enemy in enemies)
-            {
-                if (enemy == null || enemy.Health == null)
-                    continue;
-
-                if (!enemy.Health.IsDead)
-                    count++;
-            }
-
-            return count;
-        }
-    }
-
-    // =====================================================
-    // ALTAR COUNT
-    // =====================================================
+    private int RemainingEnemies => battle.Remaining;
 
     private int GetActivatedCount()
     {
@@ -149,12 +117,21 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
         CreateMaterials();
 
-        // Altar positions remain unchanged.
-        CreateAltar(1, altarOnePosition);
-        CreateAltar(2, altarTwoPosition);
-        CreateAltar(3, altarThreePosition);
-
+        journey = GetComponent<CampJourney>();
+        stage = journey.Stage;
+        battle = GetComponent<CombatSystem>();
+        for (int i=0; i<stage.Altars.Length; i++)
+        {
+            ChapterOne.Point at = stage.Altars[i];
+            CreateAltar(i+1,new Vector3(at.X,0,at.Z));
+        }
         CreateGate();
+        if (stage.IsBoss) SpawnBoss();
+        initialized = true;
+    }
+
+    private void SpawnBoss()
+    {
         var boss = IgnarothBoss.Spawn(transform, gateRoot, player);
         if (boss != null)
         {
@@ -166,30 +143,27 @@ public class DungeonPuzzleSystem : MonoBehaviour
             };
         }
 
-        initialized = true;
-
-        ShowNotification(
-            "Find and activate all three Fire Altars!"
-        );
-
-        Debug.Log(
-            "[DungeonPuzzle] Initialized successfully."
-        );
-
-        Debug.Log(
-            "[DungeonPuzzle] Gateway LOCAL position: " +
-            finalGatewayLocalPosition
-        );
-
-        Debug.Log(
-            "[DungeonPuzzle] Gateway WORLD position: " +
-            gateRoot.position
-        );
+        else Debug.LogError("Cannot start the Ignaroth encounter.");
     }
 
-    // =====================================================
-    // UPDATE
-    // =====================================================
+    private void UpdateTutorial()
+    {
+        elapsed += Time.deltaTime;
+        if (stage.Number != 1 || journey.Replay || gateUnlocked) return;
+        if (RemainingEnemies > 0)
+        {
+            int step = (int)(elapsed / 4f) % 3;
+            notification = step == 0 ? "Gerakkan joystick atau WASD. Cari titik merah di peta." :
+                step == 1 ? "Hadap ke Goblin, lalu tekan ATTACK atau J." :
+                "Tekan DODGE atau Q saat musuh mengangkat senjata.";
+        }
+        else if (battle.HasLoot && (int)(elapsed/4f)%2 == 0)
+            notification = "Dekati kubus emas. Ketuk Pick up atau tekan F.";
+        else if (player.position.z < 19f)
+            notification = "Seberangi jembatan ke utara. Titik kuning menandai obor.";
+        else notification = "Hadap obor dari dekat. Tekan IGNIS atau E untuk menyulutnya.";
+        notificationTimer = .2f;
+    }
 
     private void Update()
     {
@@ -208,20 +182,15 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
         if (levelCompleted) return;
 
-        bool allAltarsActivated =
-            GetActivatedCount() >= altars.Count;
-
-        bool enemiesCleared =
-            !requireAllEnemiesDefeated ||
-            RemainingEnemies == 0;
-
-        if (!gateUnlocked &&
-            allAltarsActivated &&
-            enemiesCleared && bossDefeated)
-        {
+        UpdateTutorial();
+        if (!gateUnlocked && stage.CanExit(RemainingEnemies, ActivatedAltars, bossDefeated))
             UnlockGate();
-        }
 
+        if (Victory && !autoReturnTried && !battle.HasLoot && Time.time > bossDownAt + 1.6f)
+        {
+            autoReturnTried = true;
+            CompleteLevel();
+        }
         if (gateUnlocked && gateProgress < 1f)
         {
             AnimateGate();
@@ -284,6 +253,11 @@ public class DungeonPuzzleSystem : MonoBehaviour
         if (direction.sqrMagnitude < 0.001f)
             return;
 
+        if (RemainingEnemies > 0 && altars.Count > 0)
+        {
+            if (stage.Number > 1) ShowNotification("Kalahkan penjaga sebelum menyalakan obor.");
+            return;
+        }
         direction.Normalize();
 
         foreach (FireAltar altar in altars)
@@ -428,7 +402,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
     private void CreateGate()
     {
         gateRoot = new GameObject(
-            "FINAL GATEWAY - LOWER RIGHT PLATFORM"
+            "Gate to next stage"
         ).transform;
 
         // IMPORTANT:
@@ -439,9 +413,9 @@ public class DungeonPuzzleSystem : MonoBehaviour
         gateRoot.localPosition =
             finalGatewayLocalPosition;
 
-        // Face west, toward dungeon center.
+        // Face the incoming player.
         gateRoot.localRotation =
-            Quaternion.Euler(0f, -90f, 0f);
+            Quaternion.Euler(0f, stage.Direction == 0 ? 180f : -90f * stage.Direction, 0f);
 
         gateRoot.localScale = Vector3.one;
 
@@ -573,7 +547,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
         CreateExitTrigger();
 
         Debug.Log(
-            "[DungeonPuzzle] Gateway created on lower-right platform."
+            "[DungeonPuzzle] Gateway ready."
         );
     }
 
@@ -929,6 +903,12 @@ public class DungeonPuzzleSystem : MonoBehaviour
             return;
 
         gateUnlocked = true;
+        if (stage.IsBoss)
+        {
+            bossDownAt = Time.time;
+            if (!journey.SaveClear())
+                ShowNotification("Gagal menyimpan. Masuk gerbang untuk mencoba lagi.");
+        }
 
         runeMaterial.color =
             new Color(0.3f, 1f, 0.35f);
@@ -943,9 +923,9 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
         gateLight.intensity = 6f;
 
-        ShowNotification(
-            "THE FINAL GATEWAY HAS OPENED!"
-        );
+        if (!stage.IsBoss) ShowNotification("Gerbang terbuka. Ikuti tanda hijau di peta.");
+        else if (!journey.Replay && journey.Profile.fireCleared)
+            ShowNotification("Ignaroth tumbang! Ambil loot untuk kembali ke Camp.");
 
         Debug.Log(
             "[DungeonPuzzle] Final Gateway Unlocked!"
@@ -1009,31 +989,28 @@ public class DungeonPuzzleSystem : MonoBehaviour
         CompleteLevel();
     }
 
+    public void ReturnAfterLoot()
+    {
+        if (!Victory || battle.HasLoot || levelCompleted) return;
+        autoReturnTried = true;
+        CompleteLevel();
+    }
+
     private void CompleteLevel()
     {
         if (levelCompleted)
             return;
 
-        var journey = GetComponent<CampJourney>();
+        if (GetComponent<DungeonInventory>().IsOpen) return;
         if (journey == null || !journey.CrossGateway())
         {
             ShowNotification("Save failed. Step back and enter the gateway again.");
             return;
         }
         levelCompleted = true;
-
-        ShowNotification(
-            "CHAPTER 1 COMPLETED!"
-        );
-
-        Debug.Log(
-            "[DungeonPuzzle] CHAPTER 1 COMPLETED!"
-        );
+        playerHealth.IsInvulnerable = true;
+        GetComponent<DungeonMinimap>().enabled = false;
     }
-
-    // =====================================================
-    // GATE PART CREATOR
-    // =====================================================
 
     private GameObject GatePart(
         string partName,
@@ -1139,40 +1116,22 @@ public class DungeonPuzzleSystem : MonoBehaviour
             new Color(0.04f, 0.025f, 0.015f, 0.92f)
         );
 
-        GUI.Label(
-            new Rect(x + 12f, y + 8f, 245f, 25f),
-            "DUNGEON OBJECTIVES",
-            title
-        );
-
-        GUI.Label(
-            new Rect(x + 12f, y + 40f, 245f, 22f),
-            "Fire Altars: " +
-            GetActivatedCount() + "/" + altars.Count,
-            text
-        );
-
-        GUI.Label(
-            new Rect(x + 12f, y + 66f, 245f, 22f),
-            "Goblins Remaining: " +
-            RemainingEnemies,
-            text
-        );
-
-        GUI.Label(new Rect(x + 12f, y + 118f, 245f, 22f),
-            bossDefeated ? "Ignaroth: DEFEATED" : "Ignaroth: Guarding the gateway", text);
-
-        text.normal.textColor = gateUnlocked
-            ? Color.green
-            : new Color(1f, 0.5f, 0.2f);
-
-        GUI.Label(
-            new Rect(x + 12f, y + 92f, 245f, 22f),
-            gateUnlocked
-                ? "Final Gateway: OPEN"
-                : "Final Gateway: LOCKED",
-            text
-        );
+        GUI.Label(new Rect(x+12,y+8,250,26),"LEVEL " + stage.Number + "   /   5",title);
+        GUI.Label(new Rect(x+12,y+35,250,22),stage.Name,text);
+        string goal = stage.IsBoss ? (bossDefeated ? "Ignaroth kalah" : "Hindari cincin serangan Ignaroth") :
+            battle.FirstRoomLeft > 0 ? "Kalahkan penjaga jembatan" :
+            RemainingEnemies > 0 ? "Bersihkan ruang kedua" :
+            !gateUnlocked ? "Gunakan IGNIS (E) di dekat obor" :
+            battle.HasLoot ? "Ambil loot sebelum keluar" : "Masuki gerbang hijau";
+        GUI.Label(new Rect(x+12,y+62,250,22),goal,text);
+        string counts = "Musuh tersisa  " + RemainingEnemies;
+        if (altars.Count > 0) counts += "     Obor  " + ActivatedAltars + "/" + TotalAltars;
+        if (stage.IsBoss) counts = bossDefeated ? "Ambil loot sebelum keluar" : "DODGE / Q saat cincin membesar";
+        if (journey.Replay && gateUnlocked) counts = "Latihan tanpa hadiah";
+        GUI.Label(new Rect(x+12,y+89,250,22),counts,text);
+        text.normal.textColor = gateUnlocked ? Color.green : new Color(1,.6f,.24f);
+        GUI.Label(new Rect(x+12,y+116,250,25),"Gerbang " + stage.Heading +
+            (gateUnlocked ? " terbuka" : " terkunci"),text);
 
         if (notificationTimer > 0f)
         {
@@ -1180,7 +1139,8 @@ public class DungeonPuzzleSystem : MonoBehaviour
                 GUI.skin.label
             );
 
-            notice.fontSize = 23;
+            notice.fontSize = 17;
+            notice.wordWrap = true;
             notice.fontStyle = FontStyle.Bold;
             notice.alignment =
                 TextAnchor.MiddleCenter;
@@ -1189,7 +1149,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
                 new Color(1f, 0.8f, 0.3f);
 
             GUI.Label(
-                new Rect(0f, 190f, width, 45f),
+                new Rect(278f, 126f, width-568f, 66f),
                 notification,
                 notice
             );
@@ -1221,7 +1181,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
                     width,
                     65f
                 ),
-                "DUNGEON COMPLETE",
+                journey.Replay ? "LATIHAN SELESAI" : stage.IsBoss ? "CHAPTER 1 SELESAI" : "LEVEL " + stage.Number + " SELESAI",
                 complete
             );
 
@@ -1236,7 +1196,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
                     width,
                     35f
                 ),
-                "THE AWAKENING OF FIRE",
+                stage.IsBoss ? "Api Ignaroth padam. Ignis menuntunmu kembali ke perkemahan." : stage.Name,
                 text
             );
 
@@ -1247,7 +1207,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
                     width,
                     35f
                 ),
-                "Entering Ember Camp...",
+                stage.IsBoss || journey.Replay ? "Menuju Ember Camp..." : "Berikutnya   /   " + ChapterOne.For(stage.Number+1).Name,
                 text
             );
         }
@@ -1331,4 +1291,3 @@ public class GatewayExitTrigger : MonoBehaviour
         );
     }
 }
-

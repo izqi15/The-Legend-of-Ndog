@@ -455,9 +455,6 @@ MonoBehaviour:
   platformThickness: 3
   stoneTileSize: 1.5
   generateStoneTiles: 1
-  stairWidth: 2.8
-  stairDepth: 0.55
-  stairRiser: 0.18
   lavaSizeX: 180
   lavaSizeZ: 240
   lavaLevel: -3.7
@@ -479,12 +476,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonMinimap
   showMinimap: 1
-  textureResolution: 512
+  textureResolution: 256
   mapX: 16
   mapY: 222
   mapWidth: 220
   mapHeight: 245
-  dungeonScale: 2
+  dungeonScale: 1
   mapPadding: 3
   backgroundColor: {r: 0.85, g: 0.22, b: 0.035, a: 1}
   platformColor: {r: 0.48, g: 0.4, b: 0.32, a: 1}

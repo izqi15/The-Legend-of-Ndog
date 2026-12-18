@@ -5,18 +5,12 @@ using System.Collections.Generic;
 [DisallowMultipleComponent]
 public class FireDungeonGenerator : MonoBehaviour
 {
-    // Fixed map scale: exactly 2x.
-    private const float MAP_SCALE = 2f;
+    private const float MAP_SCALE = 1f;
 
     [Header("Platform Settings")]
     [SerializeField] private float platformThickness = 3f;
     [SerializeField] private float stoneTileSize = 1.5f;
     [SerializeField] private bool generateStoneTiles = true;
-
-    [Header("Stair Settings")]
-    [SerializeField] private float stairWidth = 2.8f;
-    [SerializeField] private float stairDepth = 0.55f;
-    [SerializeField] private float stairRiser = 0.18f;
 
     [Header("Lava Settings")]
     [SerializeField] private float lavaSizeX = 180f;
@@ -67,166 +61,35 @@ public class FireDungeonGenerator : MonoBehaviour
     // PLATFORM LAYOUT
     // X = horizontal
     // Z = vertical
-    // All horizontal coordinates use MAP_SCALE = 2.
-    // =====================================================
+    private ChapterOne stage;
+    private GameObject seal;
+    private CombatSystem battle;
+    public int SurfaceCount => platforms.Count;
+    public Vector2[] Outline(int i) => platforms[i].points;
 
     private void DefinePlatforms()
     {
+        stage = GetComponent<CampJourney>().Stage;
         platforms.Clear();
+        Room(stage.IsBoss ? ChapterOne.Arena : ChapterOne.FirstRoom, 0, stage.CenterZ, stage.HalfWidth);
+        if (stage.IsBoss) return;
+        var next = stage.NextRoom;
+        Room(ChapterOne.SecondRoom, next.X, next.Z, stage.HalfWidth);
+        Vector2 d = (new Vector2(next.X, next.Z) - new Vector2(0,6)).normalized;
+        Vector2 side = new Vector2(-d.y, d.x) * stage.BridgeHalfWidth;
+        Vector2 from = new Vector2(0,6) + d * 10;
+        Vector2 to = new Vector2(next.X,next.Z) - d * 10;
+        AddPlatform("Causeway", new[] {from-side, from+side, to+side, to-side}, 0);
+    }
 
-        // NORTH: Entrance platform
-        AddPlatform(
-            "Northern Entrance",
-            new Vector2[]
-            {
-                new Vector2(-4f, 17f),
-                new Vector2(4f, 17f),
-                new Vector2(5f, 12f),
-                new Vector2(3f, 9f),
-                new Vector2(-4f, 9f),
-                new Vector2(-6f, 13f)
-            },
-            0.8f
-        );
-
-        // CENTER: Main temple
-        AddPlatform(
-            "Central Temple",
-            new Vector2[]
-            {
-                new Vector2(-7f, 9f),
-                new Vector2(7f, 9f),
-                new Vector2(8f, 4f),
-                new Vector2(6f, 1f),
-                new Vector2(7f, -5f),
-                new Vector2(4f, -8f),
-                new Vector2(-5f, -8f),
-                new Vector2(-8f, -5f),
-                new Vector2(-8f, 4f)
-            },
-            0f
-        );
-
-        // EAST: Large chamber
-        AddPlatform(
-            "Eastern Chamber",
-            new Vector2[]
-            {
-                new Vector2(7f, 2f),
-                new Vector2(14f, 3f),
-                new Vector2(17f, 0f),
-                new Vector2(17f, -7f),
-                new Vector2(13f, -10f),
-                new Vector2(7f, -9f),
-                new Vector2(6f, -5f)
-            },
-            0.65f
-        );
-
-        // EAST: Upper room
-        AddPlatform(
-            "Eastern Upper Room",
-            new Vector2[]
-            {
-                new Vector2(12f, 11f),
-                new Vector2(18f, 11f),
-                new Vector2(19f, 6f),
-                new Vector2(17f, 4f),
-                new Vector2(12f, 5f)
-            },
-            1f
-        );
-
-        // WEST: Middle chamber
-        AddPlatform(
-            "Western Chamber",
-            new Vector2[]
-            {
-                new Vector2(-9f, 3f),
-                new Vector2(-16f, 4f),
-                new Vector2(-18f, 1f),
-                new Vector2(-17f, -5f),
-                new Vector2(-13f, -7f),
-                new Vector2(-8f, -5f)
-            },
-            0.35f
-        );
-
-        // WEST: Lower room
-        AddPlatform(
-            "Western Lower Room",
-            new Vector2[]
-            {
-                new Vector2(-14f, -7f),
-                new Vector2(-8f, -8f),
-                new Vector2(-8f, -12f),
-                new Vector2(-12f, -14f),
-                new Vector2(-17f, -12f),
-                new Vector2(-18f, -9f)
-            },
-            0.2f
-        );
-
-        // SOUTH: Lower chamber
-        AddPlatform(
-            "Southern Chamber",
-            new Vector2[]
-            {
-                new Vector2(-4f, -12f),
-                new Vector2(7f, -12f),
-                new Vector2(10f, -16f),
-                new Vector2(9f, -23f),
-                new Vector2(5f, -26f),
-                new Vector2(-3f, -25f),
-                new Vector2(-6f, -21f)
-            },
-            0.55f
-        );
-
-        // SOUTH WEST: Rocky island
-        AddPlatform(
-            "Southwestern Rocky Island",
-            new Vector2[]
-            {
-                new Vector2(-18f, -13f),
-                new Vector2(-9f, -13f),
-                new Vector2(-7f, -17f),
-                new Vector2(-8f, -23f),
-                new Vector2(-12f, -28f),
-                new Vector2(-18f, -27f),
-                new Vector2(-21f, -22f)
-            },
-            0.25f
-        );
-
-        // SOUTH EAST: Isolated platform
-        AddPlatform(
-            "Southeastern Platform",
-            new Vector2[]
-            {
-                new Vector2(9f, -15f),
-                new Vector2(17f, -15f),
-                new Vector2(19f, -19f),
-                new Vector2(18f, -25f),
-                new Vector2(14f, -28f),
-                new Vector2(9f, -25f)
-            },
-            0.9f
-        );
-
-        // WESTERN OUTER PLATFORM
-        AddPlatform(
-            "Western Outer Platform",
-            new Vector2[]
-            {
-                new Vector2(-22f, -5f),
-                new Vector2(-18f, -5f),
-                new Vector2(-17f, -11f),
-                new Vector2(-20f, -15f),
-                new Vector2(-23f, -12f)
-            },
-            0.15f
-        );
+    private void Room(string id, int x, int z, int r)
+    {
+        int cut = stage.Number == 3 ? 5 : stage.IsBoss ? 7 : 3;
+        int k = r-cut;
+        AddPlatform(id, new[] {
+            new Vector2(x-k,z+r), new Vector2(x+k,z+r), new Vector2(x+r,z+k), new Vector2(x+r,z-k),
+            new Vector2(x+k,z-r), new Vector2(x-k,z-r), new Vector2(x-r,z-k), new Vector2(x-r,z+k)
+        }, 0);
     }
 
     private void AddPlatform(
@@ -315,7 +178,7 @@ public class FireDungeonGenerator : MonoBehaviour
         SetupLighting();
 
         Debug.Log(
-            "[FireDungeon] Generation complete. Map scale: 2x."
+            "[FireDungeon] Generation complete. Chapter 1."
         );
     }
 
@@ -528,6 +391,7 @@ public class FireDungeonGenerator : MonoBehaviour
 
         if (generateStoneTiles)
             CreatePlatformTiles(data);
+        CreatePlatformEdgeDetails(data);
     }
 
     // =====================================================
@@ -947,182 +811,24 @@ public class FireDungeonGenerator : MonoBehaviour
     }
 
     // =====================================================
-    // BRIDGES AND STAIRS
-    // Each call uses exactly 5 arguments.
-    // =====================================================
-
+    // The first wave seals the path to room two.
     private void CreateBridges()
     {
-        CreateStairs(
-            "Northern Entrance Stairs",
-            new Vector2(0f, 5.5f),
-            0f,
-            new Vector2(0f, 9.5f),
-            0.8f
-        );
-
-        CreateStairs(
-            "Eastern Bridge Stairs",
-            new Vector2(5.5f, -3f),
-            0f,
-            new Vector2(8.5f, -3f),
-            0.65f
-        );
-
-        CreateStairs(
-            "Western Bridge Stairs",
-            new Vector2(-5.5f, -3f),
-            0f,
-            new Vector2(-10f, -3f),
-            0.35f
-        );
-
-        CreateStairs(
-            "Southern Grand Staircase",
-            new Vector2(2f, -7f),
-            0f,
-            new Vector2(2f, -12.5f),
-            0.55f
-        );
-
-        CreateStairs(
-            "Western Lower Staircase",
-            new Vector2(-13f, -6f),
-            0.35f,
-            new Vector2(-13f, -8f),
-            0.2f
-        );
-
-        CreateStairs(
-            "Southeast Bridge",
-            new Vector2(8f, -18f),
-            0.55f,
-            new Vector2(10f, -20f),
-            0.9f
-        );
-
-        CreateStairs(
-            "Southwestern Bridge",
-            new Vector2(-4f, -20f),
-            0.55f,
-            new Vector2(-9f, -20f),
-            0.25f
-        );
-
-        CreateStairs(
-            "Upper Eastern Access",
-            new Vector2(6f, 7f),
-            0f,
-            new Vector2(12f, 8f),
-            1f
-        );
-    }
-
-    // =====================================================
-    // STAIR GENERATOR
-    // =====================================================
-
-    private void CreateStairs(
-        string stairName,
-        Vector2 start,
-        float startHeight,
-        Vector2 end,
-        float endHeight)
-    {
-        Vector3 startWorld =
-            ScalePosition(start, startHeight);
-
-        Vector3 endWorld =
-            ScalePosition(end, endHeight);
-
-        Vector3 direction =
-            endWorld - startWorld;
-
-        direction.y = 0f;
-
-        float distance = direction.magnitude;
-
-        if (distance < 0.1f)
-            return;
-
-        direction.Normalize();
-
-        float width = stairWidth * MAP_SCALE;
-        float depth = stairDepth * MAP_SCALE;
-
-        int steps = Mathf.Max(
-            2,
-            Mathf.CeilToInt(distance / depth)
-        );
-
-        float stepDepth = distance / steps;
-
-        float totalRise = endHeight - startHeight;
-
-        for (int i = 0; i < steps; i++)
+        if (stage.IsBoss) return;
+        var mid = new Vector3(stage.NextRoom.X * .5f,0,(6+stage.NextRoom.Z)*.5f);
+        var across = stage.Direction == 0 ? Vector3.right : Vector3.forward;
+        seal = new GameObject("First wave portcullis");
+        seal.transform.SetParent(dungeon,false);
+        seal.transform.localPosition = mid;
+        var collider = seal.AddComponent<BoxCollider>();
+        float width = stage.BridgeHalfWidth * 2 + 1;
+        collider.size = new Vector3(.55f, 5, .55f) + across * width;
+        collider.center = Vector3.up * 2.5f;
+        for (int i = -stage.BridgeHalfWidth * 2; i <= stage.BridgeHalfWidth * 2; i++)
         {
-            float t = (i + 1f) / steps;
-
-            float height =
-                startHeight + totalRise * t;
-
-            Vector3 position =
-                startWorld +
-                direction * (stepDepth * (i + 0.5f));
-
-            float riser = Mathf.Max(
-                0.12f,
-                Mathf.Abs(totalRise) / steps +
-                stairRiser
-            );
-
-            position.y = height - riser * 0.5f;
-
-            GameObject step = Block(
-                stairName + " Step " + i,
-                position,
-                new Vector3(
-                    width,
-                    riser,
-                    stepDepth + 0.08f
-                ),
-                stoneVariants[
-                    i % stoneVariants.Length
-                ],
-                true
-            );
-
-            step.transform.rotation =
-                Quaternion.LookRotation(direction);
-        }
-
-        Vector3 midpoint =
-            (startWorld + endWorld) * 0.5f;
-
-        Vector3 right =
-            Vector3.Cross(
-                direction,
-                Vector3.up
-            ).normalized;
-
-        for (int side = -1; side <= 1; side += 2)
-        {
-            Vector3 sidePosition =
-                midpoint +
-                right * (width * 0.5f) * side;
-
-            Block(
-                stairName + " Side Support",
-                sidePosition + Vector3.down * 0.3f,
-                new Vector3(
-                    0.3f,
-                    0.6f,
-                    distance
-                ),
-                darkStone,
-                false
-            ).transform.rotation =
-                Quaternion.LookRotation(direction);
+            var bar = Block("Ember seal", mid + across*(i*.5f) + Vector3.up*1.6f,
+                new Vector3(.14f,3.2f,.14f), i%2 == 0 ? flameMaterial : metal,false);
+            bar.transform.SetParent(seal.transform,true);
         }
     }
 
@@ -1289,18 +995,17 @@ public class FireDungeonGenerator : MonoBehaviour
 
     private void CreateTorches()
     {
-        foreach (PlatformData platform in platforms)
+        foreach (var p in platforms)
         {
+            if (p.name == "Causeway") continue;
             Vector2 center = Vector2.zero;
-
-            foreach (Vector2 p in platform.points)
-                center += p;
-
-            center /= platform.points.Length;
-
-            CreateTorch(
-                ScalePosition(center, platform.height)
-            );
+            foreach (var v in p.points) center += v;
+            center /= p.points.Length;
+            for (int i = 0; i < p.points.Length; i += 2)
+            {
+                Vector2 v = Vector2.Lerp(p.points[i],center,.09f);
+                CreateTorch(ScalePosition(v,0));
+            }
         }
     }
 
@@ -1443,6 +1148,11 @@ public class FireDungeonGenerator : MonoBehaviour
 
     private void Update()
     {
+        if (seal != null)
+        {
+            if (battle == null) battle = GetComponent<CombatSystem>();
+            if (battle != null && battle.FirstRoomLeft == 0) { Destroy(seal); seal = null; }
+        }
         AnimateLava();
     }
 

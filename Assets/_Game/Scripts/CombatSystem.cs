@@ -1,7 +1,7 @@
 using UnityEngine.EventSystems;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
+
 using System.Collections.Generic;
 
 [DisallowMultipleComponent]
@@ -138,6 +138,7 @@ public class CombatSystem : MonoBehaviour
         int potionCount = Roll(chance) ? 1 : 0;
         int goldCount = boss ? 50 : (Roll(elite ? 85 : 55) ? Random.Range(4, 10) : 0);
         int materialCount = boss ? 5 : (Roll(elite ? 55 : 25) ? Random.Range(1, 3) : 0);
+        if (journey.Stage.Number == 1 && defeatedEnemies == 1) potionCount = 1;
         if (goldCount + materialCount + potionCount == 0) return;
 
         // Keep a drop on the actual floor even if the enemy was knocked off a ledge.
@@ -195,14 +196,16 @@ public class CombatSystem : MonoBehaviour
             "+ Loot", new Color(1f, 0.8f, 0.25f));
         Destroy(nearest.model.gameObject);
         drops.Remove(nearest);
+        var current = GetComponent<DungeonPuzzleSystem>();
+        if (current != null && current.Victory) current.ReturnAfterLoot();
     }
 
     private void GameOver(HealthSystem source)
     {
-        if (failed) return;
+        if (failed || journey.InCamp) return;
         failed = true;
-        lostRewards = "Lost this attempt    " + earned + " EXP   /   " +
-            Gold + " Gold   /   " + Materials + " Material   /   " + Potions + " Potion";
+        lostRewards = "Level " + journey.Stage.Number + "    /    " + earned +
+            " EXP dan loot percobaan ini hilang. Progres sebelumnya aman.";
         if (journey.Replay) lostRewards = "Replay failed. Your Camp save is safe.";
         retryAt = Time.unscaledTime + 4f;
         keeperTrack.Reset();
@@ -224,20 +227,7 @@ public class CombatSystem : MonoBehaviour
     {
         if (reloading) return;
         reloading = true;
-        MobileInput.Reset();
-        Time.timeScale = 1f;
-        CampJourney.NextReplay = journey.Replay;
-        Scene scene = SceneManager.GetActiveScene();
-        if (scene.buildIndex >= 0) SceneManager.LoadScene(scene.buildIndex);
-        else
-        {
-#if UNITY_EDITOR
-            UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
-                scene.path, new LoadSceneParameters(LoadSceneMode.Single));
-#else
-            SceneManager.LoadScene(scene.name);
-#endif
-        }
+        journey.Retry();
     }
 
     private void DrawGameOver(float width, float height)
@@ -265,7 +255,12 @@ public class CombatSystem : MonoBehaviour
     }
 
     private int defeatedEnemies;
-    private int goblinCount;
+    private int guardCount;
+    private int firstRoomLeft;
+    public int FirstRoomLeft => firstRoomLeft;
+    public int Remaining => journey.Stage.Guards.Length - defeatedEnemies;
+    public IReadOnlyList<DungeonEnemy> Enemies => enemies;
+    public bool HasLoot => drops.Count != 0;
 
     public void RegisterBoss(IgnarothBoss boss)
     {
@@ -346,19 +341,8 @@ public class CombatSystem : MonoBehaviour
             return;
         }
 
-        // Coordinates already include the 2x map scale.
-        SpawnGuard(dungeon, "Central Temple", -8, 6);
-        SpawnGuard(dungeon, "Central Temple", 7, -7);
-        SpawnGuard(dungeon, "Eastern Chamber", 19, -3);
-        SpawnGuard(dungeon, "Eastern Chamber", 28, -11);
-        SpawnGuard(dungeon, "Western Chamber", -21, 1);
-        SpawnGuard(dungeon, "Western Chamber", -30, -8);
-        SpawnGuard(dungeon, "Southern Chamber", -3, -30);
-        SpawnGuard(dungeon, "Southern Chamber", 10, -34);
-        SpawnGuard(dungeon, "Southern Chamber", -3, -43);
-        SpawnGuard(dungeon, "Southeastern Platform", 24, -49, true);
-
-        Debug.Log($"[Combat] Spawned {goblinCount} goblins.", this);
+        foreach (var guard in journey.Stage.Guards)
+            SpawnGuard(dungeon, guard);
         initialized = true;
     }
 
@@ -385,6 +369,7 @@ public class CombatSystem : MonoBehaviour
         Mouse mouse = Mouse.current;
         bool mobileAttack = MobileInput.ConsumeAttack();
         CollectDrops();
+        if (puzzle != null && puzzle.LevelCompleted) return;
         {
             bool keyboardAttack = keyboard != null && keyboard.jKey.wasPressedThisFrame;
             bool mouseAttack = !bag.IsOpen && !Application.isMobilePlatform && mouse != null &&
@@ -431,8 +416,11 @@ public class CombatSystem : MonoBehaviour
         }
     }
 
-    private void SpawnGuard(Transform dungeon, string room, int x, int z, bool elite = false)
+    private void SpawnGuard(Transform dungeon, ChapterOne.Guard guard)
     {
+        int x = guard.At.X, z = guard.At.Z;
+        string room = guard.Room == 1 ? ChapterOne.FirstRoom : ChapterOne.SecondRoom;
+        bool elite = guard.Kind == Foe.Orc;
         Transform platform = dungeon.Find(room);
         MeshCollider floor = platform != null ? platform.GetComponent<MeshCollider>() : null;
         Vector3 origin = dungeon.TransformPoint(new Vector3(x, 8f, z));
@@ -443,13 +431,14 @@ public class CombatSystem : MonoBehaviour
             return;
         }
 
-        GameObject obj = new GameObject(elite ? "Goblin Elite" : "Goblin");
+        GameObject obj = new GameObject(guard.Kind.ToString());
         obj.transform.position = hit.point + Vector3.up * 0.05f;
         GoblinAI enemy = obj.AddComponent<GoblinAI>();
-        enemy.InitializeGuard(player, floor, elite);
+        enemy.InitializeGuard(player, floor, guard.Kind);
 
         enemies.Add(enemy);
-        goblinCount++;
+        guardCount++;
+        if (guard.Room == 1) firstRoomLeft++;
 
         enemy.Health.OnDamaged += damage =>
         {
@@ -465,6 +454,7 @@ public class CombatSystem : MonoBehaviour
         {
             if (failed) return;
             defeatedEnemies++;
+            if (guard.Room == 1) firstRoomLeft--;
             if (journey.Replay) return;
             Reward(enemy.transform.position, enemy.expReward, false, elite);
 
@@ -493,9 +483,8 @@ public class CombatSystem : MonoBehaviour
 
         sword = new GameObject("Keeper Sword").transform;
 
-        sword.SetParent(player, false);
-        sword.localPosition =
-            new Vector3(0.65f, 1f, 0.1f);
+        sword.SetParent(player.GetComponent<KeeperModel>().SwordHand, false);
+        sword.localPosition = Vector3.zero;
 
         SwordPart(
             "Handle",
@@ -713,7 +702,7 @@ public class CombatSystem : MonoBehaviour
         GUI.Label(new Rect(35, 78, 224, 22), keeperTrack.Label, textStyle);
         textStyle.fontSize = 12;
         GUI.Label(new Rect(28, 101, 244, 21),
-            "Gold " + Gold + "    Mat " + Materials + (journey.InCamp ? "    Potion " + Potions : "    Goblins " + defeatedEnemies + "/" + goblinCount),
+            "Gold " + Gold + "    Mat " + Materials + (journey.InCamp ? "    Potion " + Potions : "    Foes " + defeatedEnemies + "/" + guardCount),
             textStyle);
         textStyle.fontSize = 14;
         if (Time.time < noticeUntil)

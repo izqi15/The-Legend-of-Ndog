@@ -136,6 +136,7 @@ public sealed class DungeonInventory : MonoBehaviour
     public bool Store(int gold, int materials, int potions)
     {
         if (!Playing || IsOpen || gold < 0 || materials < 0 || potions < 0) return false;
+        PickRequested = false;
         Gold += gold;
         Materials += materials;
         Potions += potions;
@@ -146,7 +147,7 @@ public sealed class DungeonInventory : MonoBehaviour
 
     private void Drink()
     {
-        if (!Playing || lastUse == Time.frameCount) return;
+        if (!Playing || lastUse == Time.frameCount || GetComponent<CampJourney>().InCamp) return;
         lastUse = Time.frameCount;
         if (Potions == 0) { Tell("No Potions left"); return; }
         HealthSystem dragon = ignis != null && (ignis.isActiveAndEnabled || suspended.Contains(ignis)) ? ignis.DragonHealth : null;

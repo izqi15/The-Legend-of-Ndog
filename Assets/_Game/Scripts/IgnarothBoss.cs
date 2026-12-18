@@ -29,13 +29,13 @@ public sealed class IgnarothBoss : DungeonEnemy
 
     public static IgnarothBoss Spawn(Transform manager, Transform gate, Transform hero)
     {
-        Transform ground = manager.Find("Chapter 1 - Fire Dungeon/Southeastern Platform");
+        Transform ground = manager.Find("Chapter 1 - Fire Dungeon/" + ChapterOne.Arena);
         MeshCollider floor = ground == null ? null : ground.GetComponent<MeshCollider>();
         Vector3 point = gate.position + gate.forward * 6f;
         if (floor == null || !floor.Raycast(new Ray(point + Vector3.up * 5f,
             Vector3.down), out RaycastHit hit, 10f) || hit.normal.y < 0.8f)
         {
-            Debug.LogError("[Ignaroth] Missing southeastern floor in front of gateway.", manager);
+            Debug.LogError("[Ignaroth] Missing arena floor in front of gateway.", manager);
             return null;
         }
         var root = new GameObject("Ignaroth - Warden of the First Flame");
@@ -386,7 +386,7 @@ public sealed class IgnarothBoss : DungeonEnemy
         style.fontSize = Mathf.RoundToInt(h);
         style.alignment = TextAnchor.MiddleCenter;
         style.normal.textColor = Color.white;
-        GUI.Label(new Rect(x, h, w, 2*h), "IGNAROTH   " + Mathf.CeilToInt(hp.CurrentHealth) + " / 500", style);
+        GUI.Label(new Rect(x, h, w, 2*h), "IGNAROTH   " + Mathf.CeilToInt(hp.CurrentHealth) + " / 1200", style);
         string action = state == State.Warning ? (slam ? "GROUND SLAM" : "LAVA ERUPTION")
             : (furious ? "ENRAGED" : "WARDEN OF THE FIRST FLAME");
         GUI.Label(new Rect(x, 3.7f*h, w, 1.9f*h), action, style);
@@ -402,4 +402,3 @@ public sealed class IgnarothBoss : DungeonEnemy
         Destroy(gold);
     }
 }
-

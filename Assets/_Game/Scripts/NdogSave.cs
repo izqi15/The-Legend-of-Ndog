@@ -8,8 +8,9 @@ using System.Security.Cryptography;
 [Serializable]
 public sealed class NdogProgress
 {
-    public int schema = 1;
-    public bool fireCleared;
+    public int schema = 2;
+    public int completed;
+    public bool fireCleared => completed == ChapterOne.Last;
     public int keeperLevel = 1, keeperXP, ignisLevel = 1, ignisXP;
     public int gold, materials, potions, blade, armor;
 
@@ -17,7 +18,7 @@ public sealed class NdogProgress
 
     public bool Valid()
     {
-        return schema == 1 && fireCleared &&
+        return schema == 2 && completed >= 1 && completed <= ChapterOne.Last &&
             ValidLevel(keeperLevel, keeperXP, 100, 50) &&
             ValidLevel(ignisLevel, ignisXP, 80, 40) &&
             gold >= 0 && materials >= 0 && potions >= 0 &&
@@ -50,7 +51,7 @@ public sealed class NdogSave
     public NdogSave(string scratch) { testRoot = scratch; }
 #endif
     private string PathFor(int slot) => Path.Combine(Root,
-        "ndog-fire-" + slot + ".json");
+        "ndog-chapter1-" + slot + ".json");
 
     private static string Digest(long rev, string json)
     {

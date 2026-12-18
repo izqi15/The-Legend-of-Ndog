@@ -41,17 +41,30 @@ public class GoblinAI : DungeonEnemy
     private MeshCollider guardFloor;
     private Vector3 home;
     private float patrolSide = 1f;
-    private bool isElite;
+    private Foe kind;
+    private bool isElite => kind == Foe.Orc;
+    private Transform wingL, wingR;
+    private float dive;
+    private Vector3 diveTarget;
+    private bool struck;
 
-    public void InitializeGuard(Transform target, MeshCollider floor, bool elite)
+    public void InitializeGuard(Transform target, MeshCollider floor, Foe species)
     {
         guardFloor = floor;
-        isElite = elite;
-        if (elite)
+        kind = species;
+        if (kind == Foe.CaveBat)
+        {
+            maxHealth = 40; moveSpeed = 3.8f; detectionRange = 9;
+            attackDamage = 9; attackCooldown = 2.6f; expReward = 30;
+        }
+        if (isElite)
         {
             maxHealth = 120f;
             attackDamage = 16f;
-            attackWindup = 0.6f;
+            attackWindup = .85f;
+            attackRange = 2.2f;
+            moveSpeed = 1.8f;
+            attackCooldown = 2.1f;
             expReward = 60;
         }
         Initialize(target);
@@ -97,6 +110,7 @@ public class GoblinAI : DungeonEnemy
 
         attackTimer = Mathf.Max(0, attackTimer - dt);
 
+        if (kind == Foe.CaveBat) { Fly(dt); return; }
         Vector3 movement = Vector3.zero;
 
         if (player != null &&
@@ -205,11 +219,53 @@ public class GoblinAI : DungeonEnemy
         AnimateModel(movement);
     }
 
+    // Telegraph a fixed landing point. Once the dive starts the Keeper can sidestep.
+    private void Fly(float dt)
+    {
+        float t = Time.time;
+        Vector3 goal = home + new Vector3(Mathf.Sin(t)*1.5f,0,Mathf.Cos(t)*1.5f);
+        bool chase = player != null && !playerHealth.IsDead &&
+            (player.position-home).sqrMagnitude < detectionRange*detectionRange;
+        if (dive <= 0 && chase && attackTimer <= 0)
+        {
+            diveTarget = player.position;
+            diveTarget.y = home.y;
+            dive = 1.4f;
+            struck = false;
+        }
+        float height = 1.5f + .16f*Mathf.Sin(t*4);
+        float speed = moveSpeed;
+        if (dive > 0)
+        {
+            dive = Mathf.Max(0,dive-dt);
+            goal = diveTarget;
+            height = dive > .9f ? 2.05f : Mathf.Lerp(.6f,2.05f,Mathf.Abs(dive-.18f)/.72f);
+            speed = dive > .9f ? 0 : 13;
+            if (!struck && dive < .28f && !playerHealth.IsDead &&
+                (player.position-transform.position).sqrMagnitude < 2.25f)
+            { playerHealth.TakeDamage(attackDamage); struck = true; }
+            if (dive <= 0) attackTimer = attackCooldown;
+        }
+        Vector3 diff = goal-transform.position;
+        diff.y = 0;
+        if (diff.sqrMagnitude > .001f) transform.rotation = Quaternion.LookRotation(diff);
+        Vector3 step = Vector3.ClampMagnitude(diff,speed*dt);
+        Vector3 probe = transform.position + step + transform.forward*.45f;
+        if (guardFloor.Raycast(new Ray(probe+Vector3.up*2,Vector3.down),out var hit,4) && hit.normal.y>.7f)
+            controller.Move(step + Vector3.up*(home.y-transform.position.y));
+        visual.localPosition = Vector3.up*height;
+        float flap = Mathf.Sin(t*16)*32;
+        wingL.localRotation = Quaternion.Euler(0,0,flap);
+        wingR.localRotation = Quaternion.Euler(0,0,-flap);
+    }
+
     public override void ApplyKnockback(Vector3 direction)
     {
         direction.y = 0;
 
-        knockback = direction.normalized * 4f;
+        if (kind == Foe.CaveBat) { dive = 0; attackTimer = .8f; return; }
+        if (isElite && preparingAttack) return;
+        knockback = direction.normalized * (isElite ? 1.2f : 4f);
 
         preparingAttack = false;
         attackTimer = 0.5f;
@@ -257,8 +313,42 @@ public class GoblinAI : DungeonEnemy
             new Color(1f, 0.75f, 0.08f)
         );
 
-        visual = new GameObject("Goblin Model").transform;
+        visual = new GameObject(kind + " Model").transform;
         visual.SetParent(transform, false);
+        if (kind == Foe.CaveBat)
+        {
+            skin.color = new Color(.28f,.13f,.48f);
+            armor.color = new Color(.45f,.23f,.63f);
+            visual.localPosition = Vector3.up*1.5f;
+            Part("Body",PrimitiveType.Sphere,Vector3.zero,new Vector3(.63f,.6f,.72f),skin,visual);
+            for (int side=-1;side<=1;side+=2)
+            {
+                Part("Eye",PrimitiveType.Sphere,new Vector3(.13f*side,.06f,.32f),Vector3.one*.12f,eyes,visual);
+                Part("Ear",PrimitiveType.Cube,new Vector3(.19f*side,.28f,.08f),new Vector3(.12f,.34f,.1f),skin,visual);
+                var wing = new GameObject("Wing").transform;
+                wing.SetParent(visual,false);
+                wing.localPosition = Vector3.right*side*.2f;
+                if (side<0) wingL=wing; else wingR=wing;
+                Part("Membrane",PrimitiveType.Sphere,Vector3.right*side*.47f,new Vector3(1.1f,.1f,.55f),armor,wing);
+                Part("Tip",PrimitiveType.Cube,new Vector3(.91f*side,0,.09f),new Vector3(.5f,.08f,.2f),skin,wing);
+            }
+            return;
+        }
+        if (isElite)
+        {
+            skin.color = new Color(.27f,.37f,.23f);
+            visual.localScale = new Vector3(1.55f,1.26f,1.35f);
+            controller.height = 2.1f;
+            controller.center = Vector3.up*1.05f;
+            controller.radius = .5f;
+            for (int side=-1;side<=1;side+=2)
+            {
+                Part("Tusk",PrimitiveType.Capsule,new Vector3(.19f*side,1.29f,.28f),
+                    new Vector3(.07f,.11f,.07f),steel,visual);
+                Part("Pauldron",PrimitiveType.Cube,new Vector3(.4f*side,1.12f,0),
+                    new Vector3(.36f,.26f,.55f),armor,visual);
+            }
+        }
 
         Part("Body", PrimitiveType.Capsule,
             new Vector3(0, 0.85f, 0),
@@ -313,6 +403,8 @@ public class GoblinAI : DungeonEnemy
             new Vector3(0.1f, 0.3f, 0.1f),
             armor, weapon);
 
+        if (isElite) Part("Axe head",PrimitiveType.Cube,new Vector3(.13f,.62f,0),
+            new Vector3(.54f,.32f,.21f),steel,weapon);
         Part("Blade", PrimitiveType.Cube,
             new Vector3(0, 0.45f, 0),
             new Vector3(0.23f, 0.55f, 0.08f),
@@ -387,4 +479,3 @@ public class GoblinAI : DungeonEnemy
         Destroy(eyes);
     }
 }
-

@@ -21,7 +21,7 @@ public static class NdogSaveCheck
             Require(writer.Load(out var fresh) && !fresh.fireCleared, "fresh start");
             Require(!writer.Commit(fresh), "no partial dungeon save");
             var cleared = new NdogProgress {
-                fireCleared=true, keeperLevel=4, keeperXP=35, ignisLevel=4, ignisXP=125,
+                completed=5, keeperLevel=4, keeperXP=35, ignisLevel=4, ignisXP=125,
                 gold=110, materials=12, potions=3
             };
             Require(writer.Commit(cleared), "gateway");
@@ -39,12 +39,12 @@ public static class NdogSaveCheck
             var reader = new NdogSave(temp);
             Require(reader.Load(out var upgraded) && upgraded.gold==90 && upgraded.materials==10 &&
                 upgraded.armor==1 && upgraded.potions==3, "upgrade restored");
-            File.WriteAllText(Path.Combine(temp,"ndog-fire-0.json"),"{}");
+            File.WriteAllText(Path.Combine(temp,"ndog-chapter1-0.json"),"{}");
             Require(reader.Load(out var backup) && backup.gold==110 && backup.armor==0,
                 "recover previous slot");
-            File.WriteAllText(Path.Combine(temp,"ndog-fire-1.json"),"{}");
+            File.WriteAllText(Path.Combine(temp,"ndog-chapter1-1.json"),"{}");
             Require(!reader.Load(out _) && !reader.Commit(cleared), "protect both damaged slots");
-            Debug.Log("[Ndog] Camp save tests passed. Two simulated corruption warnings are expected.");
+            Debug.Log("[Ndog] Camp save tests passed. Simulated corruption warnings are expected.");
         }
         finally
         {
