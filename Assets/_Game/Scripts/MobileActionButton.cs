@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 
 public class MobileActionButton : MonoBehaviour,
     IPointerDownHandler,
-    IPointerUpHandler
+    IPointerUpHandler, IDragHandler
 {
 
     private DragonCompanion dragonCompanion;
@@ -16,7 +16,7 @@ private Text buttonLabel;
         Jump,
         Dodge,
         Run,
-        DragonSkill
+        DragonSkill, SwitchDragon
     }
 
     public ActionType actionType;
@@ -29,13 +29,15 @@ private Text buttonLabel;
     public Color pressedColor =
         new Color(1f, 0.5f, 0.1f, 0.95f);
 
+    private bool ownsAim;
+    private float dragRadius;
     private int activePointer = int.MinValue;
 
     private void Start()
 {
     buttonLabel = GetComponentInChildren<Text>();
 
-    if (actionType == ActionType.DragonSkill)
+    if (actionType == ActionType.DragonSkill || actionType==ActionType.SwitchDragon)
     {
         dragonCompanion =
             FindAnyObjectByType<DragonCompanion>();
@@ -44,6 +46,16 @@ private Text buttonLabel;
 
 private void Update()
 {
+    if (actionType==ActionType.SwitchDragon && buttonLabel && dragonCompanion)
+    {
+        buttonLabel.fontSize=16;
+        bool ready=dragonCompanion.CanCycle;
+        float left=dragonCompanion.SwitchRemaining;
+        buttonLabel.text=!ready ? "GANTI\nLv. 6" : left>0 ? left.ToString("F1")+"s" :
+            "GANTI\n"+dragonCompanion.NextDragon.ToString().ToUpperInvariant();
+        buttonLabel.color=ready ? dragonCompanion.NextTint : new Color(.84f,.77f,.63f);
+        return;
+    }
     if (actionType != ActionType.DragonSkill ||
         dragonCompanion == null ||
         buttonLabel == null)
@@ -51,9 +63,10 @@ private void Update()
 
     float remaining = dragonCompanion.SkillRemaining;
 
-    buttonLabel.text = remaining > 0f
+    buttonLabel.text = dragonCompanion.AimingSkyfall ? "LEPAS" : remaining > 0f
         ? remaining.ToString("F1") + "s"
-        : "IGNIS";
+        : dragonCompanion.dragonName.ToUpperInvariant();
+    buttonLabel.color=dragonCompanion.Tint;
 
     if (buttonImage != null &&
         activePointer == int.MinValue)
@@ -92,10 +105,27 @@ private void Update()
                 MobileInput.RunHeld = true;
                 break;
 
+            case ActionType.SwitchDragon:
+                if (dragonCompanion) dragonCompanion.Cycle();
+                break;
             case ActionType.DragonSkill:
-                MobileInput.PressSkill();
+                if(!dragonCompanion) dragonCompanion=FindAnyObjectByType<DragonCompanion>();
+                if(dragonCompanion && dragonCompanion.Active==NdogDragon.Voltra)
+                {
+                    ownsAim=dragonCompanion.StartTouchAim();
+                    float margin=Mathf.Min(Mathf.Min(eventData.position.x,Screen.width-eventData.position.x),
+                        Mathf.Min(eventData.position.y,Screen.height-eventData.position.y));
+                    dragRadius=Mathf.Max(1f,Mathf.Min(Screen.height*.13f,margin*.9f));
+                }
+                else MobileInput.PressSkill();
                 break;
         }
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        if(!ownsAim || !dragonCompanion || activePointer!=eventData.pointerId) return;
+        dragonCompanion.DragTouchAim((eventData.position-eventData.pressPosition)/dragRadius);
     }
 
     public void OnPointerUp(PointerEventData eventData)
@@ -103,11 +133,15 @@ private void Update()
         if (eventData.pointerId != activePointer)
             return;
 
+        if(ownsAim && dragonCompanion) dragonCompanion.FinishTouchAim(false);
+        ownsAim=false;
         ResetButton();
     }
 
     private void ResetButton()
     {
+        if(ownsAim && dragonCompanion) dragonCompanion.FinishTouchAim(true);
+        ownsAim=false;
         activePointer = int.MinValue;
 
         if (buttonImage != null)
@@ -121,6 +155,8 @@ private void Update()
     {
         ResetButton();
     }
+
+    private void OnApplicationPause(bool paused) { if(paused) ResetButton(); }
 
     private void OnApplicationFocus(bool hasFocus)
     {

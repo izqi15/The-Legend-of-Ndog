@@ -61,12 +61,12 @@ public static class NdogSaveV3Check
             future.activeDragon=NdogDragon.Glacius;
             Check(!future.Valid(),"naga terkunci");
             future.hasGlacius=true;
-            Check(!future.PlayableHere && camp.Commit(future),"penyimpanan Glacius");
+            Check(future.PlayableHere && camp.Commit(future),"penyimpanan Glacius");
             future.completed=20;
             future.hasVoltra=true;
             future.activeDragon=NdogDragon.Voltra;
             Check(camp.Commit(future) && camp.Load(out var last) && last.completed==20 &&
-                last.activeDragon==NdogDragon.Voltra && !last.PlayableHere && !camp.Commit(saved),"profil lanjutan");
+                last.activeDragon==NdogDragon.Voltra && last.PlayableHere && !camp.Commit(saved),"profil lanjutan");
             Debug.Log("[Ndog] Auto Save V3 OK");
         }
         finally
@@ -76,3 +76,4 @@ public static class NdogSaveV3Check
     }
 }
 #endif
+

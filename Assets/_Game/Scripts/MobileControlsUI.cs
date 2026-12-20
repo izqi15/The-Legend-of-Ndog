@@ -439,6 +439,10 @@ public class MobileControlsUI : MonoBehaviour
             MobileActionButton.ActionType.DragonSkill
         );
 
+        if (GetComponent<DragonCompanion>())
+            CreateActionButton("GANTI",bottomRight,new Vector2(-300f,377f),
+                actionButtonSize,MobileActionButton.ActionType.SwitchDragon);
+
         // Run
         CreateActionButton(
             "RUN",

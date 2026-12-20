@@ -22,7 +22,8 @@ public sealed class NdogProgress
     // An empty profile is handled by IgnisCare until the first dungeon clear.
     public bool fireCleared => completed>=ChapterOne.Last;
     public bool HasPendingLoot => pendingGold!=0 || pendingMaterials!=0 || pendingPotions!=0;
-    public bool PlayableHere => completed<=ChapterOne.Last && activeDragon==NdogDragon.Ignis;
+    public bool PlayableHere => completed>=6 && completed<=ChapterOne.FinalLast ? hasGlacius && (completed<11 || hasVoltra) && Owns(activeDragon) :
+        completed<=ChapterOne.Last && activeDragon==NdogDragon.Ignis;
     public int IgnisEvolution => DragonCompanion.StageFor(ignisLevel);
     public NdogProgress Copy() => (NdogProgress)MemberwiseClone();
 

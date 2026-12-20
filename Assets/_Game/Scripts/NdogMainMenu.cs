@@ -351,8 +351,16 @@ public sealed class NdogMainMenu : MonoBehaviour
             play.interactable=true;
             return;
         }
-        int n = ChapterOne.Resolve(profile.completed,0);
+        int n = profile.completed>=6 ? 0 : ChapterOne.Resolve(profile.completed,0);
         status.text = n==0 ? "Ember Camp" : "Level "+n+"   /   "+ChapterOne.For(n).Name;
+        if (profile.completed==5) status.text="Ember Camp   /   The Frozen Depths tersedia";
+        if (profile.completed>=6 && profile.completed<ChapterOne.IceLast)
+            status.text="Ember Camp   /   Level "+(profile.completed+1)+" tersedia";
+        if(profile.completed>=10 && profile.completed<15)
+            status.text="The Stormbound Ruins   /   Level "+(profile.completed+1)+" tersedia";
+        if(profile.completed>=15 && profile.completed<20)
+            status.text="The Final Abyss   /   Level "+(profile.completed+1)+" tersedia";
+        if(profile.completed==20) status.text="Petualangan selesai   /   Ember Camp dan replay";
         if (profile.HasPendingLoot) status.text="Ember Camp   /   Loot Ignaroth tersedia";
         if (reader.Recovered) status.text+="  (cadangan)";
         play.interactable=true;

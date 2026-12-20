@@ -10,6 +10,7 @@ using System.Collections;
 public sealed class CampJourney : MonoBehaviour
 {
     public bool InCamp { get; private set; }
+    private bool practice, switchingPreview;
     public bool Replay { get; private set; }
     public NdogProgress Profile { get; private set; }
     public ChapterOne Stage { get; private set; }
@@ -29,7 +30,12 @@ public sealed class CampJourney : MonoBehaviour
         if (!StartPrologue || travelling) return;
         Reload(false);
     }
-    public void Retry() { if (!travelling) Reload(Replay); }
+    public void Retry()
+    {
+        if (travelling) return;
+        if (!Replay && Stage!=null && (Stage.Frozen || Stage.RuinsLayout)) { selection=Stage.Number; Reload(true); }
+        else Reload(Replay);
+    }
     private NdogSave saves;
     private CombatSystem combat;
     private DungeonInventory bag;
@@ -55,6 +61,20 @@ public sealed class CampJourney : MonoBehaviour
 #endif
         int request = requestedReplay;
         requestedReplay = 0;
+#if UNITY_EDITOR
+        if(!string.IsNullOrEmpty(previewPath) && previewPath==UnityEditor.SessionState.GetString("Ndog.Ruins.Sample",""))
+        {
+            int stageIndex=UnityEditor.SessionState.GetInt("Ndog.Ruins.Request",0);
+            if(stageIndex>=11 && stageIndex<=20) request=stageIndex;
+            UnityEditor.SessionState.EraseInt("Ndog.Ruins.Request");
+        }
+        if(!string.IsNullOrEmpty(previewPath) && previewPath==UnityEditor.SessionState.GetString("Ndog.Frozen.Sample",""))
+        {
+            int first=UnityEditor.SessionState.GetInt("Ndog.Frozen.Request",0);
+            if(first>=7 && first<=10) request=first;
+            UnityEditor.SessionState.EraseInt("Ndog.Frozen.Request");
+        }
+#endif
         bool fromGate=entering;
         entering=false;
         if (!saves.Load(out NdogProgress p))
@@ -63,21 +83,36 @@ public sealed class CampJourney : MonoBehaviour
             Debug.LogError("Both Camp save slots unreadable. Files kept at " + Application.persistentDataPath);
             return false;
         }
-        if (!p.PlayableHere)
+        bool preview=false;
+#if UNITY_EDITOR
+        preview=!string.IsNullOrEmpty(previewPath) &&
+            previewPath==UnityEditor.SessionState.GetString("Ndog.SwitchPreview","") && p.completed==11;
+#endif
+        switchingPreview=preview;
+        if (!p.PlayableHere && !preview)
         {
             damagedSave=true;
             Debug.LogWarning("[Ndog] This profile requires a later chapter. Save left untouched.");
             return false;
         }
         Profile = p;
-        int level = ChapterOne.Resolve(p.completed, request);
+        int level;
+        if (!preview && p.completed>=5)
+        {
+            level=ChapterOne.FromCamp(p.completed,request,p.HasPendingLoot);
+        }
+        else level=ChapterOne.Resolve(preview ? ChapterOne.Last : p.completed,request);
+#if UNITY_EDITOR
+        practice=preview && UnityEditor.SessionState.GetBool("Ndog.SwitchPractice",false);
+        if (practice) level=3;
+#endif
         Opening = p.completed==0 ? IgnisCare.Current() : IgnisCare.Phase.Adventure;
         StartPrologue=fromGate && Opening==IgnisCare.Phase.BeforeEgg;
         FirstCamp=Opening!=IgnisCare.Phase.Adventure && !StartPrologue;
         InCamp=FirstCamp || level==0;
-        Replay = !InCamp && level <= p.completed;
+        Replay = !practice && !InCamp && level <= p.completed;
         if (!InCamp) Stage = ChapterOne.For(level);
-        selection = Replay ? level : 1;
+        selection = Replay ? level : !preview && p.completed>=5 ? ChapterOne.CampLimit(p.completed) : 1;
         Time.timeScale = 1f;
         MobileInput.Reset();
         return true;
@@ -123,7 +158,7 @@ public sealed class CampJourney : MonoBehaviour
             var position = (RectTransform)primary.transform;
             position.anchorMin = position.anchorMax = new Vector2(.5f,0);
             position.anchoredPosition = new Vector2(0,79);
-            title.text = "FIRE DUNGEON   /   PRACTICE";
+            title.text = Stage.Name+"   /   PRACTICE";
             body.text = "No rewards. Your Camp progress is protected.";
             primaryText.text = "Return to Camp  [C]";
             secondary.gameObject.SetActive(false);
@@ -132,24 +167,46 @@ public sealed class CampJourney : MonoBehaviour
 
     // The boss counts as a clear on death. Replacing the snapshot after
     // collecting the drop cannot grant its contents twice.
+    internal bool AcceptChoice(NdogDragon id)
+    {
+        if (travelling || damagedSave || WaitingForIgnis || !combat || !combat.HasDragon(id)) return false;
+        if (!InCamp) return true; // No checkpoint in combat or replay.
+        var next=Profile.Copy();
+        next.activeDragon=id;
+        if (!saves.Commit(next)) { Tell("Pilihan gagal disimpan."); return false; }
+        Profile=next;
+        return true;
+    }
+
+    internal void DragonChanged()
+    {
+        if (InCamp) RefreshZone();
+    }
+
     public bool SaveClear()
     {
         if (travelling || InCamp || combat == null || bag.IsOpen ||
             hero == null || hero.GetComponent<HealthSystem>().IsDead) return false;
         if (!GetComponent<DungeonPuzzleSystem>().GateUnlocked) return false;
         if (Replay) return true;
-        if (Stage.Number != Profile.completed + 1 && !(Stage.IsBoss && Profile.fireCleared))
+#if UNITY_EDITOR
+        if (practice)
+        {
+            UnityEditor.SessionState.SetBool("Ndog.SwitchPractice",false);
+            return true;
+        }
+#endif
+        if (Stage.Number != Profile.completed + 1 && !(Stage.IsBoss && Stage.Number==Profile.completed))
             return false;
         var p = Profile.Copy();
         p.completed = Stage.Number;
         p.keeperLevel = combat.KeeperLevel;
         p.keeperXP = combat.KeeperExp;
-        p.ignisLevel = combat.IgnisLevel;
-        p.ignisXP = combat.IgnisExp;
+        combat.WriteDragons(p);
         p.gold = bag.Gold;
         p.materials = bag.Materials;
         p.potions = bag.Potions;
-        if (Stage.IsBoss) combat.SnapshotBossLoot(p);
+        if (Stage.Number==5) combat.SnapshotBossLoot(p);
         if (!saves.Commit(p)) return false;
         Profile = p;
         return true;
@@ -169,6 +226,13 @@ public sealed class CampJourney : MonoBehaviour
 
     private IEnumerator AfterExit()
     {
+        if(Stage.Malgrath)
+        {
+            yield return null;
+            yield return gameObject.AddComponent<AbyssEpilogue>().Play(hero);
+            Reload(false);
+            yield break;
+        }
         yield return new WaitForSecondsRealtime(Stage.IsBoss && !Replay ? 4.5f : 1.8f);
         Reload(false);
     }
@@ -339,19 +403,28 @@ public sealed class CampJourney : MonoBehaviour
             var dragon = GetComponent<DragonCompanion>();
             string next = dragon.NextEvolution == 0 ? "Tahap akhir" : "Berikutnya Lv. " + dragon.NextEvolution;
             title.text = dragon.FormName + "    /    Evolusi " + dragon.EvolutionStage + " dari 3";
-            body.text = "Lv. " + combat.IgnisLevel + "    " + combat.IgnisExpLabel + "    " + next +
-                "\nHP Maks " + dragon.IgnisMaxHP + "    Fireball " + dragon.FireballPower +
-                "    Fire Breath " + dragon.BreathPower + " (" + dragon.BreathCooldown.ToString("0.0") + "s)";
+            body.text = "Lv. " + combat.DragonLevel + "    " + combat.DragonExpLabel + "    " + next +
+                "\nHP Maks " + dragon.IgnisMaxHP + "    Serangan " + dragon.FireballPower +
+                "    "+dragon.SkillName+" " + dragon.BreathPower + " (" + dragon.BreathCooldown.ToString("0.0") + "s)";
         }
         else if (zone == 3)
         {
             title.text = "SUPPLY TENT";
-            body.text = "Potion   /   Restores up to 30 HP to Keeper and Ignis.";
+            body.text = "Potion   /   Restores up to 30 HP to Keeper and active dragon.";
             primaryText.text = "[F] Buy Potion    15 G";
         }
         else if (zone == 4)
         {
-            title.text = "CHAPTER 1    /    REPLAY";
+            if(selection>Profile.completed)
+            {
+                title.text=selection>=16 ? "CHAPTER 4   /   THE FINAL ABYSS" : selection>=11 ? "CHAPTER 3   /   THE STORMBOUND RUINS" : "CHAPTER 2   /   THE FROZEN DEPTHS";
+                body.text=Profile.HasPendingLoot ? "Ambil loot Ignaroth di api unggun dahulu." :
+                    "Lv. "+selection+"   /   "+ChapterOne.For(selection).Name;
+                primaryText.text="[F] Masuk";
+                secondaryText.text="[G] Pilih level";
+                return;
+            }
+            title.text = selection>=16 ? "CHAPTER 4   /   REPLAY" : selection>=11 ? "CHAPTER 3   /   REPLAY" : selection>=6 ? "CHAPTER 2   /   REPLAY" : "CHAPTER 1    /    REPLAY";
             body.text = "Lv. " + selection + "    " + ChapterOne.For(selection).Name +
                 "\nMode latihan tanpa hadiah. Progres Camp tetap aman.";
             primaryText.text = "[F] Mainkan";
@@ -360,7 +433,7 @@ public sealed class CampJourney : MonoBehaviour
         else
         {
             title.text = "EMBER CAMP    /    SANCTUARY";
-            body.text = "West   Forge        East   Ignis        South-west   Supplies\nNorth   Travel gate     •     Open inventory with I";
+            body.text = "West   Forge        East   Dragon        South-west   Supplies\nNorth   Travel gate     •     Open inventory with I";
         }
     }
 
@@ -404,7 +477,8 @@ public sealed class CampJourney : MonoBehaviour
         }
         if (zone == 4)
         {
-            if (alternate) { selection = selection % Profile.completed + 1; RefreshZone(); }
+            if (alternate) { selection=selection%(switchingPreview ? 5 : ChapterOne.CampLimit(Profile.completed))+1; RefreshZone(); }
+            else if (selection>Profile.completed && Profile.HasPendingLoot) Tell("Ambil loot di api unggun dulu.");
             else Reload(true);
             return;
         }

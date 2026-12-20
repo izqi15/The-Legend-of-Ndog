@@ -11,7 +11,7 @@ public sealed class ChapterIntro : MonoBehaviour
     private float originalSize;
     private Transform egg, dragon;
     private Material shell;
-    private bool running, boss;
+    private bool running, boss, ice, storm, abyss;
     private float elapsed;
     private Behaviour[] frozen;
     private Canvas[] overlays;
@@ -26,6 +26,9 @@ public sealed class ChapterIntro : MonoBehaviour
         originalSize = view.orthographicSize;
         dragon = companion;
         boss = isBoss;
+        abyss=boss && GetComponent<CampJourney>().Stage.Malgrath;
+        storm=boss && GetComponent<CampJourney>().Stage.Voltazar;
+        ice=boss && GetComponent<CampJourney>().Stage.Cryomor;
         running = true;
         frozen = new Behaviour[] { GetComponent<PrototypeSetup>(), GetComponent<CombatSystem>(),
             GetComponent<DragonCompanion>(), GetComponent<DungeonInventory>(), GetComponent<DungeonMinimap>(),
@@ -72,10 +75,20 @@ public sealed class ChapterIntro : MonoBehaviour
                 (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame) ||
                 (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
             if (elapsed > .3f && skip) break;
+            if(storm || abyss)
+            {
+                float sweep=Mathf.SmoothStep(0,1,elapsed/2.9f);
+                eye=focus+new Vector3(7f-11f*sweep,5.5f-4f*sweep,-10f);
+            }
+            if(ice)
+            {
+                float u=Mathf.SmoothStep(0,1,elapsed/2.9f);
+                eye=focus+new Vector3(Mathf.Lerp(-6,3,u),Mathf.Lerp(2,5,u),-10);
+            }
             float blend = Mathf.SmoothStep(0,1,Mathf.InverseLerp(duration-1.3f,duration,elapsed));
             view.transform.position = Vector3.Lerp(eye,originalPosition,blend);
             view.transform.rotation = Quaternion.Slerp(Quaternion.LookRotation(focus-eye),originalRotation,blend);
-            view.orthographicSize = Mathf.Lerp(boss ? 4.5f : 3.2f, originalSize,blend);
+            view.orthographicSize = Mathf.Lerp(storm || abyss ? Mathf.Lerp(4.7f,2.85f,elapsed/2.9f) : ice ? Mathf.Lerp(2.8f,4.3f,elapsed/3) : boss ? 4.5f : 3.2f, originalSize,blend);
             if (!boss)
             {
                 float heat = Mathf.Clamp01(elapsed / 2.6f);
@@ -111,12 +124,12 @@ public sealed class ChapterIntro : MonoBehaviour
         GUI.color = Color.white;
         var label = new GUIStyle(GUI.skin.label) {alignment=TextAnchor.MiddleCenter, fontSize=24,
             fontStyle=FontStyle.Bold};
-        label.normal.textColor = new Color(1,.72f,.35f);
-        GUI.Label(new Rect(0,h-145,w,42),boss ? "IGNAROTH    /    PENJAGA API" :
+        label.normal.textColor = abyss ? new Color(1,.32f,.4f) : storm ? new Color(1,.82f,.21f) : ice ? new Color(.45f,.93f,1f) : new Color(1,.72f,.35f);
+        GUI.Label(new Rect(0,h-145,w,42),abyss ? "MALGRATH    /    PENGUASA ABYSS" : storm ? "VOLTAZAR    /    PENJAGA RERUNTUHAN" : ice ? "CRYOMOR    /    PENGUASA KEDALAMAN ES" : boss ? "IGNAROTH    /    PENJAGA API" :
             elapsed < 2.6f ? "THE AWAKENING OF FIRE" : "IGNIS",label);
         label.fontSize = 19;
         label.normal.textColor = Color.white;
-        GUI.Label(new Rect(0,h-98,w,36),boss ? "Batu di bawah kakimu berpijar. Keluar dari lingkaran sebelum lava menyembur." :
+        GUI.Label(new Rect(0,h-98,w,36),abyss ? "Saat dua cincin merah muncul, dekati Malgrath atau keluar dari cincin luar." : storm ? "Hindari jalur terjangannya. Tinggalkan lingkaran emas sebelum petir menyambar!" : ice ? "Lihat retakan biru di tanah. Bergerak sebelum kristal menembus es!" : boss ? "Batu di bawah kakimu berpijar. Keluar dari lingkaran sebelum lava menyembur." :
             elapsed < 2.6f ? "Di antara bebatuan, sebuah telur bergetar saat kau mendekat." :
             "Cangkangnya pecah. Seekor naga kecil mengepakkan sayap dan mengikutimu.",label);
         label.fontSize = 14;

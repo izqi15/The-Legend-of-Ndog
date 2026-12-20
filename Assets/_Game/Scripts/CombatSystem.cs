@@ -82,7 +82,46 @@ public class CombatSystem : MonoBehaviour
     }
 
     private readonly LevelTrack keeperTrack = new LevelTrack(100, 50);
-    private readonly LevelTrack ignisTrack = new LevelTrack(80, 40);
+    private readonly LevelTrack[] tracks = {
+        new LevelTrack(80,40), new LevelTrack(80,40), new LevelTrack(80,40)
+    };
+    private LevelTrack ignisTrack => tracks[0];
+    public NdogDragon ActiveDragon { get; private set; }
+    private LevelTrack ActiveTrack => tracks[(int)ActiveDragon];
+    public int DragonLevel => ActiveTrack.Level;
+    public float DragonProgress => ActiveTrack.Fraction;
+    public string DragonExpLabel => ActiveTrack.Label;
+    private bool ice, storm;
+    public bool HasDragon(NdogDragon id) => id==NdogDragon.Ignis ? journey && !journey.WaitingForIgnis :
+        id==NdogDragon.Glacius ? ice : id==NdogDragon.Voltra && storm;
+    internal void SelectDragon(NdogDragon id) { ActiveDragon=id; }
+
+    // Called by the egg interaction before the first elemental puzzle.
+    public bool ReceiveDragonEgg(NdogDragon id)
+    {
+        if (!journey || journey.InCamp || journey.Replay || failed || playerHealth.IsDead ||
+            HasDragon(id) || !isActiveAndEnabled || Time.timeScale<=0) return false;
+        int level=journey.Stage.Number;
+        if (level==6 && id==NdogDragon.Glacius) ice=true;
+        else if (level==11 && id==NdogDragon.Voltra && ice) storm=true;
+        else return false;
+        levelNotice=id+" bergabung!  Tab / GANTI untuk berganti naga";
+        noticeUntil=Time.time+5f;
+        return true;
+    }
+
+    public void WriteDragons(NdogProgress p)
+    {
+        p.ignisLevel=ignisTrack.Level;
+        p.ignisXP=ignisTrack.XP;
+        p.activeDragon=ActiveDragon;
+        p.hasGlacius=ice;
+        p.hasVoltra=storm;
+        p.glaciusLevel=tracks[1].Level;
+        p.glaciusXP=tracks[1].XP;
+        p.voltraLevel=tracks[2].Level;
+        p.voltraXP=tracks[2].XP;
+    }
     private readonly List<Drop> drops = new List<Drop>();
     private CampJourney journey;
     private int earned;
@@ -124,12 +163,12 @@ public class CombatSystem : MonoBehaviour
         bool keeperUp = keeperTrack.Gain(xp);
         if (companion == null) companion = GetComponent<DragonCompanion>();
         bool dragonUp = companion != null && companion.isActiveAndEnabled &&
-            ignisTrack.Gain(xp);
+            ActiveTrack.Gain(xp);
         if (keeperUp || dragonUp)
         {
             levelNotice = "LEVEL UP" +
                 (keeperUp ? "    Keeper Lv. " + KeeperLevel : "") +
-                (dragonUp ? "    Ignis Lv. " + IgnisLevel : "");
+                (dragonUp ? "    "+ActiveDragon+" Lv. " + DragonLevel : "");
             noticeUntil = Time.time + 2.4f;
         }
 
@@ -141,6 +180,12 @@ public class CombatSystem : MonoBehaviour
         if (journey.Stage.Number == 1 && defeatedEnemies == 1) potionCount = 1;
         if (goldCount + materialCount + potionCount == 0) return;
 
+        if (boss && (journey.Stage.Cryomor || journey.Stage.Voltazar || journey.Stage.Malgrath))
+        {
+            // Boss death is the checkpoint. Include rewards in the same snapshot.
+            bag.Store(goldCount,materialCount,potionCount);
+            return;
+        }
         // Keep a drop on the actual floor even if the enemy was knocked off a ledge.
         if (!Physics.Raycast(position + Vector3.up * 2f, Vector3.down,
             out RaycastHit ground, 6f, Physics.DefaultRaycastLayers,
@@ -209,7 +254,7 @@ public class CombatSystem : MonoBehaviour
         if (journey.Replay) lostRewards = "Replay failed. Your Camp save is safe.";
         retryAt = Time.unscaledTime + 4f;
         keeperTrack.Reset();
-        ignisTrack.Reset();
+        foreach (var track in tracks) track.Reset();
         bag.LoseAttempt();
         earned = defeatedEnemies = 0;
         popups.Clear();
@@ -278,7 +323,7 @@ public class CombatSystem : MonoBehaviour
         }
     }
 
-    public void RegisterBoss(IgnarothBoss boss)
+    public void RegisterBoss(DungeonEnemy boss)
     {
         if (boss == null || enemies.Contains(boss)) return;
         enemies.Add(boss);
@@ -327,6 +372,11 @@ public class CombatSystem : MonoBehaviour
         NdogProgress profile = journey.Profile;
         keeperTrack.Load(profile.keeperLevel, profile.keeperXP);
         ignisTrack.Load(profile.ignisLevel, profile.ignisXP);
+        tracks[1].Load(profile.glaciusLevel,profile.glaciusXP);
+        tracks[2].Load(profile.voltraLevel,profile.voltraXP);
+        ice=profile.hasGlacius;
+        storm=profile.hasVoltra;
+        ActiveDragon=profile.activeDragon;
         playerHealth.Initialize(playerMaxHealth + 10f * profile.armor);
         bag = GetComponent<DungeonInventory>();
         if (bag == null) bag = gameObject.AddComponent<DungeonInventory>();
@@ -350,16 +400,25 @@ public class CombatSystem : MonoBehaviour
 
         if (journey.InCamp) { initialized = true; return; }
         Physics.SyncTransforms();
-        Transform dungeon = transform.Find("Chapter 1 - Fire Dungeon");
+        Transform dungeon = transform.Find(journey.Stage.RootName);
         if (dungeon == null)
         {
             Debug.LogError("CombatSystem needs FireDungeonGenerator.Generate() first.", this);
             return;
         }
 
-        foreach (var guard in journey.Stage.Guards)
-            SpawnGuard(dungeon, guard);
-        initialized = true;
+        initialized=true;
+        if (!journey.Stage.HasEgg || journey.Replay) BeginEncounter();
+    }
+
+    private bool encounterStarted;
+    internal void BeginEncounter()
+    {
+        if (!initialized || encounterStarted || journey.InCamp) return;
+        var floorRoot=transform.Find(journey.Stage.RootName);
+        if (!floorRoot) return;
+        encounterStarted=true;
+        foreach(var guard in journey.Stage.Guards) SpawnGuard(floorRoot,guard);
     }
 
     private void Update()
@@ -450,7 +509,8 @@ public class CombatSystem : MonoBehaviour
         GameObject obj = new GameObject(guard.Kind.ToString());
         obj.transform.position = hit.point + Vector3.up * 0.05f;
         GoblinAI enemy = obj.AddComponent<GoblinAI>();
-        enemy.InitializeGuard(player, floor, guard.Kind);
+        float healthScale=journey.Stage.Abyss ? 1.5f+.1f*(journey.Stage.Number-16) : 1f;
+        enemy.InitializeGuard(player, floor, guard.Kind,healthScale);
 
         enemies.Add(enemy);
         guardCount++;
@@ -718,7 +778,7 @@ public class CombatSystem : MonoBehaviour
         GUI.Label(new Rect(35, 78, 224, 22), keeperTrack.Label, textStyle);
         textStyle.fontSize = 12;
         GUI.Label(new Rect(28, 101, 244, 21),
-            "Gold " + Gold + "    Mat " + Materials + (journey.InCamp ? "    Potion " + Potions : "    Foes " + defeatedEnemies + "/" + guardCount),
+            "Gold " + Gold + "    Mat " + Materials + (journey.InCamp || journey.Stage.IsBoss ? "    Potion " + Potions : "    Foes " + defeatedEnemies + "/" + guardCount),
             textStyle);
         textStyle.fontSize = 14;
         if (Time.time < noticeUntil)
@@ -731,7 +791,7 @@ public class CombatSystem : MonoBehaviour
 
         GUI.Label(
             new Rect(width - 320, 18, 310, 30),
-            journey.InCamp ? "EMBER CAMP" : journey.Replay ? "REPLAY  /  NO REWARDS" : "CHAPTER 1 - THE AWAKENING OF FIRE",
+            journey.InCamp ? "EMBER CAMP" : journey.Replay ? "REPLAY  /  NO REWARDS" : journey.Stage.Abyss ? "CHAPTER 4 - THE FINAL ABYSS" : journey.Stage.Storm ? "CHAPTER 3 - STORMBOUND RUINS" : journey.Stage.Frozen ? "CHAPTER 2 - THE FROZEN DEPTHS" : "CHAPTER 1 - THE AWAKENING OF FIRE",
             textStyle
         );
 
@@ -746,7 +806,7 @@ public class CombatSystem : MonoBehaviour
             if (enemy == null || enemy.Health.IsDead)
                 continue;
 
-            if (enemy is IgnarothBoss) continue;
+            if (enemy is IgnarothBoss || enemy is CryomorBoss || enemy is VoltazarBoss || enemy is MalgrathBoss) continue;
             Vector3 point =
                 gameCamera.WorldToScreenPoint(
                     enemy.transform.position +

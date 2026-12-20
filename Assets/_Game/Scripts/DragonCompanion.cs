@@ -28,30 +28,30 @@ public class DragonCompanion : MonoBehaviour
     private Transform player;
     private HealthSystem playerHealth;
 
-    private Transform dragon;
+    private Transform dragon { get => current==null ? default : current.dragon; set => current.dragon=value; }
     public Transform ModelRoot => dragon;
-    private Transform visual;
-    private Transform leftWing;
-    private Transform rightWing;
-    private Transform tail;
-    private Transform mouth;
+    private Transform visual { get => current==null ? default : current.visual; set => current.visual=value; }
+    private Transform leftWing { get => current==null ? default : current.leftWing; set => current.leftWing=value; }
+    private Transform rightWing { get => current==null ? default : current.rightWing; set => current.rightWing=value; }
+    private Transform tail { get => current==null ? default : current.tail; set => current.tail=value; }
+    private Transform mouth { get => current==null ? default : current.mouth; set => current.mouth=value; }
 
-    private Material bodyMaterial;
-    private Material bellyMaterial;
-    private Material wingMaterial;
-    private Material hornMaterial;
-    private Material eyeMaterial;
-    private Material fireMaterial;
+    private Material bodyMaterial { get => current==null ? default : current.bodyMaterial; set => current.bodyMaterial=value; }
+    private Material bellyMaterial { get => current==null ? default : current.bellyMaterial; set => current.bellyMaterial=value; }
+    private Material wingMaterial { get => current==null ? default : current.wingMaterial; set => current.wingMaterial=value; }
+    private Material hornMaterial { get => current==null ? default : current.hornMaterial; set => current.hornMaterial=value; }
+    private Material eyeMaterial { get => current==null ? default : current.eyeMaterial; set => current.eyeMaterial=value; }
+    private Material fireMaterial { get => current==null ? default : current.fireMaterial; set => current.fireMaterial=value; }
 
-    private float attackTimer;
-    private float skillTimer;
+    private float attackTimer { get => current==null ? default : current.attackTimer; set => current.attackTimer=value; }
+    private float skillTimer { get => current==null ? default : current.skillTimer; set => current.skillTimer=value; }
     private float scanTimer;
     private float breathTimer;
 
     private DungeonEnemy currentTarget;
     private bool initialized;
-    public HealthSystem DragonHealth { get; private set; }
-    private float recovery;
+    public HealthSystem DragonHealth { get => current==null ? default : current.DragonHealth; private set => current.DragonHealth=value; }
+    private float recovery { get => current==null ? default : current.recovery; set => current.recovery=value; }
     // GDD 4.1.2.9. The level in NdogSave is the single source of truth.
     public const int YoungLevel = 4;
     public const int AncientLevel = 6;
@@ -61,9 +61,9 @@ public class DragonCompanion : MonoBehaviour
         return level >= AncientLevel ? 3 : level >= YoungLevel ? 2 : 1;
     }
 
-    public int EvolutionStage { get; private set; }
-    public string FormName => EvolutionStage == 3 ? "Ancient Ignis" :
-        EvolutionStage == 2 ? "Young Ignis" : "Baby Ignis";
+    public int EvolutionStage { get => current==null ? default : current.EvolutionStage; private set => current.EvolutionStage=value; }
+    public string FormName => EvolutionStage == 3 ? "Ancient "+dragonName :
+        EvolutionStage == 2 ? "Young "+dragonName : "Baby "+dragonName;
     public int NextEvolution => EvolutionStage == 1 ? YoungLevel :
         EvolutionStage == 2 ? AncientLevel : 0;
     public float IgnisMaxHP => EvolutionStage == 3 ? 120f : EvolutionStage == 2 ? 100f : 80f;
@@ -74,11 +74,543 @@ public class DragonCompanion : MonoBehaviour
     public float BreathCooldown => Mathf.Max(.1f, skillCooldown - .5f * (EvolutionStage - 1));
     private float ShotDelay => Mathf.Max(.1f,fireballCooldown - .2f * (EvolutionStage - 1));
     private float Size => EvolutionStage == 3 ? 1.28f : EvolutionStage == 2 ? 1.14f : 1f;
-    private Light glow;
+    private Light glow { get => current==null ? default : current.glow; set => current.glow=value; }
     private Mesh crestMesh;
-    private Transform crown, tailFire;
+    private Transform crown { get => current==null ? default : current.crown; set => current.crown=value; }
+    private Transform tailFire { get => current==null ? default : current.tailFire; set => current.tailFire=value; }
     private float banner;
     private bool pendingFlash;
+
+    private sealed class Rig
+    {
+        public Transform dragon;
+        public Transform visual;
+        public Transform leftWing;
+        public Transform rightWing;
+        public Transform tail;
+        public Transform mouth;
+        public Transform crown;
+        public Transform tailFire;
+        public Material bodyMaterial;
+        public Material bellyMaterial;
+        public Material wingMaterial;
+        public Material hornMaterial;
+        public Material eyeMaterial;
+        public Material fireMaterial;
+        public Light glow;
+        public float attackTimer;
+        public float skillTimer;
+        public float recovery;
+        public int EvolutionStage;
+        public HealthSystem DragonHealth;
+    }
+    [Header("Dragon switching")]
+    [Min(.1f)] public float switchCooldown = 5f;
+    private readonly Rig[] team = new Rig[3];
+    private Rig current;
+    private CampJourney route;
+    private DungeonInventory inventory;
+    private float switchLeft;
+    private int generation;
+    public float SwitchRemaining => switchLeft;
+    public NdogDragon Active => progression ? progression.ActiveDragon : NdogDragon.Ignis;
+    public string SkillName => Active==NdogDragon.Ignis ? "Fire Breath" :
+        Active==NdogDragon.Glacius ? "Frost Wave" : "Skyfall";
+    public Color Tint => Palette(Active);
+    public Color NextTint => Palette(NextDragon);
+    public bool CanCycle => initialized && progression && progression.HasDragon(NdogDragon.Glacius);
+    private static Color Palette(NdogDragon id) => id==NdogDragon.Glacius ?
+        new Color(.47f,.93f,1f) : id==NdogDragon.Voltra ? new Color(1f,.94f,.25f) :
+        new Color(1f,.7f,.28f);
+    public NdogDragon NextDragon
+    {
+        get
+        {
+            if (!initialized || !progression) return Active;
+            for (int i=1;i<3;i++)
+            {
+                var id=(NdogDragon)(((int)Active+i)%3);
+                if (progression.HasDragon(id)) return id;
+            }
+            return Active;
+        }
+    }
+
+    public bool Cycle() => TrySwitch(NextDragon);
+
+    public bool TrySwitch(NdogDragon id)
+    {
+        if (!initialized || !isActiveAndEnabled || !progression || !route || !route.enabled ||
+            !playerHealth || playerHealth.IsDead || Time.timeScale<=0 ||
+            (inventory && inventory.IsOpen) || id==Active || switchLeft>0 || stormAge>=0 ||
+            !progression.HasDragon(id)) return false;
+        var puzzle=GetComponent<DungeonPuzzleSystem>();
+        if (puzzle && puzzle.LevelCompleted) return false;
+        if (!route.AcceptChoice(id)) return false;
+        var position=dragon.position;
+        var rotation=dragon.rotation;
+        CancelAim();
+        EndStorm();
+        dragon.gameObject.SetActive(false);
+        generation++;
+        progression.SelectDragon(id);
+        ActivateRig();
+        dragon.SetPositionAndRotation(position,rotation);
+        switchLeft=Mathf.Max(.1f,switchCooldown);
+        currentTarget=null;
+        scanTimer=breathTimer=banner=0;
+        pendingFlash=false;
+        MobileInput.ConsumeSkill();
+        route.DragonChanged();
+        return true;
+    }
+
+    // Only called after the final save. The other dragons are visual actors.
+    internal Transform[] EndingCast()
+    {
+        CancelAim();
+        EndStorm();
+        var saved=Active;
+        var cast=new Transform[3];
+        for(int i=0;i<3;i++)
+        {
+            progression.SelectDragon((NdogDragon)i);
+            ActivateRig();
+            visual.gameObject.SetActive(true);
+            cast[i]=dragon;
+        }
+        progression.SelectDragon(saved);
+        ActivateRig();
+        visual.gameObject.SetActive(true);
+        return cast;
+    }
+
+    internal void EndingWings(float t)
+    {
+        for(int i=0;i<team.Length;i++)
+        {
+            var rig=team[i];
+            if(rig==null) continue;
+            float flap=20*Mathf.Sin(t*6+i);
+            rig.leftWing.localRotation=Quaternion.Euler(0,0,flap);
+            rig.rightWing.localRotation=Quaternion.Euler(0,0,-flap);
+        }
+    }
+
+    private void ActivateRig()
+    {
+        int index=(int)Active;
+        dragonName=Active.ToString();
+        current=team[index];
+        if (current==null)
+        {
+            current=team[index]=new Rig();
+            CreateMaterials();
+            CreateDragon();
+            dragon.name=dragonName+" - Companion";
+            DragonHealth=dragon.gameObject.AddComponent<HealthSystem>();
+            var owner=current;
+            DragonHealth.OnDeath+=hp=>
+            {
+                owner.recovery=10f;
+                owner.visual.gameObject.SetActive(false);
+                if (owner==current) { generation++; currentTarget=null; }
+            };
+            SyncEvolution(true);
+            if (Active==NdogDragon.Glacius)
+            {
+                for (int i=-2;i<=2;i++)
+                    Crest(visual,new Vector3(i*.11f,.48f,.38f),.07f,.39f-.06f*Mathf.Abs(i),-i*18f,fireMaterial);
+            }
+            if (Active==NdogDragon.Voltra)
+            {
+                for(int side=-1;side<=1;side+=2)
+                {
+                    var wing=side<0?leftWing:rightWing;
+                    for(int i=0;i<3;i++)
+                        Part("Spark",PrimitiveType.Cube,new Vector3(side*(.49f+.14f*i),.1f,-.16f*i),
+                             new Vector3(.25f,.055f,.07f),fireMaterial,wing).transform.localRotation=
+                             Quaternion.Euler(0,side*(i==1?-36f:48f),0);
+                }
+            }
+        }
+        dragon.gameObject.SetActive(true);
+        visual.gameObject.SetActive(!DragonHealth.IsDead);
+    }
+
+    private void ElementColors()
+    {
+        if (Active==NdogDragon.Ignis) return;
+        bool frost=Active==NdogDragon.Glacius;
+        bodyMaterial.color=frost ? new Color(.18f,.72f,.98f) : new Color(1,.66f,.045f);
+        bellyMaterial.color=frost ? Color.white : new Color(1,.95f,.53f);
+        wingMaterial.color=frost ? new Color(.08f,.35f,.78f) : new Color(.22f,.14f,.4f);
+        hornMaterial.color=frost ? Color.white : new Color(1,.89f,.25f);
+        fireMaterial.color=glow.color=Tint;
+        fireMaterial.SetColor("_EmissionColor",Tint*2.4f);
+    }
+
+    private void TickBench(float dt)
+    {
+        switchLeft=Mathf.Max(0,switchLeft-dt);
+        foreach (var r in team)
+        {
+            if (r==null || r==current) continue;
+            r.skillTimer=Mathf.Max(0,r.skillTimer-dt);
+            r.attackTimer=Mathf.Max(0,r.attackTimer-dt);
+            if (!r.DragonHealth.IsDead) continue;
+            r.recovery=Mathf.Max(0,r.recovery-dt);
+            if (r.recovery<=0) r.DragonHealth.Initialize(r.DragonHealth.MaxHealth);
+        }
+    }
+
+    // Element receivers in future dungeons can subscribe without accepting a fire cast.
+    public event System.Action<NdogDragon,Vector3,Vector3,float,float> ElementCast;
+    [Header("Voltra / Skyfall")]
+    [Min(1f)] public float stormRange = 8f;
+    [Min(.5f)] public float stormRadius = 3.2f;
+    [Range(.2f,.85f)] public float chargeTime = .43f;
+
+    private Transform stormFX;
+    private Material lightningCore, lightningGold;
+    private Light strikeLight;
+    private LineRenderer[] strokes;
+    private Vector3 strikePoint, castOrigin, castFacing;
+    private float stormAge=-1f, storedPower, windup, radius;
+    private int stormCast;
+    private bool struck, echoed;
+    private const float EchoDelay=.24f;
+
+    private void PrepareStorm()
+    {
+        if (stormFX) return;
+        stormFX=new GameObject("Voltra | Skyfall").transform;
+        stormFX.SetParent(transform,false);
+        lightningCore=new Material(fireMaterial);
+        lightningGold=new Material(fireMaterial);
+        lightningCore.color=new Color(1f,1f,.94f);
+        lightningGold.color=new Color(1f,.55f,.025f);
+        lightningCore.SetColor("_EmissionColor",new Color(5f,5f,3.5f));
+        lightningGold.SetColor("_EmissionColor",new Color(2.8f,1.1f,.04f));
+        strokes=new LineRenderer[22];
+        for(int i=0;i<strokes.Length;i++)
+        {
+            var line=new GameObject("Discharge "+i).AddComponent<LineRenderer>();
+            line.transform.SetParent(stormFX,false);
+            line.useWorldSpace=true;
+            line.sharedMaterial=(i==10 || i==12 || i==15 || i==18 || i==20)
+                ? lightningGold : lightningCore;
+            line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            line.receiveShadows=false;
+            line.numCornerVertices=1;
+            line.enabled=false;
+            strokes[i]=line;
+        }
+        strikeLight=stormFX.gameObject.AddComponent<Light>();
+        strikeLight.type=LightType.Point;
+        strikeLight.shadows=LightShadows.None;
+        strikeLight.range=6;
+        strikeLight.color=new Color(1f,.78f,.25f);
+    }
+
+    private bool aiming, touchAim, releaseAim, manualAim;
+    private Vector2 mouseStart, dragAim;
+    private float heldAge;
+    private readonly RaycastHit[] groundHits = new RaycastHit[32];
+    public bool AimingSkyfall => aiming;
+
+    private bool AimAllowed()
+    {
+        if (!initialized || !isActiveAndEnabled || !player || !playerHealth ||
+            playerHealth.IsDead || !progression || Active!=NdogDragon.Voltra ||
+            !DragonHealth || DragonHealth.IsDead || Time.timeScale<=0 ||
+            (inventory && inventory.IsOpen) || skillTimer>0 || stormAge>=0) return false;
+        var puzzle=GetComponent<DungeonPuzzleSystem>();
+        return !puzzle || !puzzle.LevelCompleted;
+    }
+
+    public bool StartTouchAim() => StartAim(true);
+    public void DragTouchAim(Vector2 delta)
+    {
+        if(!aiming || !touchAim || releaseAim) return;
+        manualAim=true;
+        dragAim=Vector2.ClampMagnitude(delta,1f);
+    }
+    public void FinishTouchAim(bool cancel)
+    {
+        if(!aiming || !touchAim) return;
+        if(cancel) CancelAim();
+        else releaseAim=true;
+    }
+
+    private bool StartAim(bool touch)
+    {
+        if(aiming || !AimAllowed()) return false;
+        PrepareStorm();
+        stormFX.gameObject.SetActive(true);
+        strikeLight.intensity=0;
+        foreach(var line in strokes) line.enabled=false;
+        mouseStart=Mouse.current!=null ? Mouse.current.position.ReadValue() : Vector2.zero;
+        touchAim=touch;
+        manualAim=releaseAim=false;
+        heldAge=0;
+        aiming=true;
+        radius=Mathf.Max(.5f,stormRadius);
+        windup=Mathf.Clamp(chargeTime,.2f,.85f);
+        AimAtKeeper();
+        return true;
+    }
+
+    private void CancelAim()
+    {
+        if(!aiming) return;
+        aiming=releaseAim=manualAim=touchAim=false;
+        EndStorm();
+    }
+    private void OnDisable() => CancelAim();
+    private void OnApplicationFocus(bool focused) { if(!focused) CancelAim(); }
+    private void OnApplicationPause(bool paused) { if(paused) CancelAim(); }
+
+    private void AimAtKeeper()
+    {
+        Vector3 origin=player.position;
+        castOrigin=origin;
+        castFacing=Vector3.ProjectOnPlane(player.forward,Vector3.up).normalized;
+        float reach=Mathf.Max(1,stormRange);
+        Vector3 offset=Vector3.zero;
+        if(!touchAim && Mouse.current!=null)
+        {
+            Vector2 cursor=Mouse.current.position.ReadValue();
+            if((cursor-mouseStart).sqrMagnitude>36f) manualAim=true;
+            if(manualAim && Camera.main)
+            {
+                Ray ray=Camera.main.ScreenPointToRay(cursor);
+                if(new Plane(Vector3.up,origin).Raycast(ray,out float distanceToFloor))
+                    offset=Vector3.ClampMagnitude(ray.GetPoint(distanceToFloor)-origin,reach);
+            }
+        }
+        else if(touchAim && manualAim)
+        {
+            var cam=Camera.main;
+            Vector3 right=cam ? Vector3.ProjectOnPlane(cam.transform.right,Vector3.up).normalized : Vector3.right;
+            offset=(right*dragAim.x+Vector3.Cross(right,Vector3.up)*dragAim.y)*reach;
+        }
+        if(manualAim)
+        {
+            offset.y=0;
+            if(offset.sqrMagnitude>.001f) castFacing=offset.normalized;
+            strikePoint=origin+offset;
+        }
+        else
+        {
+            // Same assisted targeting as a quick tap.
+            float best=float.PositiveInfinity;
+            strikePoint=origin+castFacing*Mathf.Min(4.5f,reach);
+            foreach(var foe in progression.Enemies)
+            {
+                if (!IsValidTarget(foe)) continue;
+                Vector3 delta=foe.transform.position-origin;
+                if(Mathf.Abs(delta.y)>2.5f) continue;
+                delta.y=0;
+                float distance=delta.magnitude;
+                if(distance>reach) continue;
+                float score=distance+(1-Vector3.Dot(delta.normalized,castFacing))*reach*.75f;
+                if(score>=best) continue;
+                best=score;
+                strikePoint=foe.transform.position;
+            }
+        }
+        var ruins=GetComponent<StormboundRuins>();
+        if(ruins && ruins.CanAim(origin,castFacing,reach,skillAngle) &&
+           (!manualAim || Vector3.ProjectOnPlane(strikePoint-ruins.Target,Vector3.up).sqrMagnitude<=1.9f*1.9f))
+            strikePoint=ruins.Target;
+        Vector3 groundProbe=strikePoint;
+        groundProbe.y=origin.y+2f;
+        float groundY=origin.y;
+        float nearest=float.MaxValue;
+        int hits=Physics.RaycastNonAlloc(groundProbe,Vector3.down,groundHits,5f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
+        for(int i=0;i<hits;i++)
+        {
+            var hit=groundHits[i];
+            if (hit.normal.y<.7f || hit.collider.GetComponentInParent<HealthSystem>()) continue;
+            float d=Mathf.Abs(hit.point.y-origin.y);
+            if (d<nearest) { nearest=d; groundY=hit.point.y; }
+        }
+        strikePoint.y=groundY+.09f;
+    }
+
+    private void TickAim()
+    {
+        if(!AimAllowed()) { CancelAim(); return; }
+        if(!touchAim)
+        {
+            var keys=Keyboard.current;
+            if(keys==null) { CancelAim(); return; }
+            if(keys.eKey.wasReleasedThisFrame) releaseAim=true;
+            else if(!keys.eKey.isPressed) { CancelAim(); return; }
+        }
+        if(releaseAim)
+        {
+            // Lock the last visible preview. Do not pick another enemy on release.
+            aiming=touchAim=manualAim=releaseAim=false;
+            skillTimer=BreathCooldown;
+            storedPower=BreathPower;
+            stormCast=generation;
+            struck=echoed=false;
+            stormAge=windup;
+            breathTimer=EchoDelay+.30f;
+            attackTimer=Mathf.Max(attackTimer,breathTimer);
+            return;
+        }
+        heldAge+=Time.deltaTime;
+        AimAtKeeper();
+        float pulse=.5f+.5f*Mathf.Sin(heldAge*7f);
+        Ring(10,radius,.065f+.025f*pulse);
+        Ring(11,.22f+.06f*pulse,.043f);
+        for(int i=0;i<4;i++)
+        {
+            Vector3 axis=Quaternion.Euler(0,90*i,0)*Vector3.forward;
+            Bolt(12+i,strikePoint+axis*(radius*.79f),strikePoint+axis*radius,.07f,0,i,1);
+        }
+        BodyCharge(Mathf.FloorToInt(heldAge*24f),Mathf.Clamp01(heldAge/windup));
+        strikeLight.transform.position=visual.position+Vector3.up*.65f;
+        strikeLight.intensity=1.2f+pulse;
+    }
+
+    private void StormHit(bool echo)
+    {
+        // A single hit per enemy per pulse. The delayed pulse is an area check.
+        var list=progression.Enemies;
+        for(int i=list.Count-1;i>=0;i--)
+        {
+            var foe=list[i];
+            if(!IsValidTarget(foe)) continue;
+            var delta=foe.transform.position-strikePoint;
+            if(Mathf.Abs(delta.y)>2.6f) continue;
+            delta.y=0;
+            float u=delta.magnitude/radius;
+            if(u>1f) continue;
+            float strength=echo ? .38f : u<=.46f ? 1f : .58f;
+            foe.Health.TakeDamage(storedPower*strength);
+        }
+    }
+
+    // Stable noise keeps cosmetic flashes independent from the game's loot RNG.
+    private static float Spark(int seed)
+    {
+        float n=Mathf.Sin(seed*7.217f)*471.83f;
+        return 2f*(n-Mathf.Floor(n))-1f;
+    }
+
+    private void Bolt(int index,Vector3 from,Vector3 to,float width,float scatter,int seed,int count=8)
+    {
+        var l=strokes[index];
+        l.enabled=true;
+        l.positionCount=count;
+        l.startWidth=width;
+        l.endWidth=width*.57f;
+        for(int i=0;i<count;i++)
+        {
+            float u=i/(count-1f);
+            int k=seed+i*19;
+            var jitter=new Vector3(Spark(k),Spark(k+1)*.55f,Spark(k+2));
+            l.SetPosition(i,Vector3.Lerp(from,to,u)+jitter*(scatter*Mathf.Sin(u*Mathf.PI)));
+        }
+    }
+
+    private void Ring(int index,float size,float width)
+    {
+        var l=strokes[index];
+        l.enabled=true;
+        l.positionCount=49;
+        l.startWidth=l.endWidth=width;
+        for(int i=0;i<=48;i++)
+        {
+            float a=i*Mathf.PI/24;
+            l.SetPosition(i,strikePoint+new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*size);
+        }
+    }
+
+    private void BodyCharge(int frame,float charge)
+        {
+            // Attached to the animated anatomy. Nothing connects the mouth to the target.
+            for(int side=0;side<2;side++)
+            {
+                int s=side*2-1, n=side*5;
+                var wing=side==0?leftWing:rightWing;
+                Vector3 horn=visual.TransformPoint(.19f*s,.82f,.4f);
+                Vector3 back=visual.TransformPoint(.25f*s,.28f,.05f);
+                Vector3 tip=wing.TransformPoint(1.05f*s,.1f,-.10f);
+                Vector3 edge=wing.TransformPoint(.85f*s,.04f,-.65f);
+                Vector3 hip=visual.TransformPoint(.23f*s,.15f,-.34f);
+                float w=.018f+.03f*charge;
+                int k=frame*47+side*129;
+                Bolt(n,horn,back,w,.087f,k);
+                Bolt(n+1,back,tip,w,.102f,k+6);
+                Bolt(n+2,tip,edge,w,.086f,k+11);
+                Bolt(n+3,edge,hip,w,.104f,k+29);
+                Bolt(n+4,hip,tailFire.position,w,.115f,k+36);
+            }
+        }
+
+    private void LateUpdate()
+    {
+        if(aiming) TickAim();
+        if(stormAge<0) return;
+        var puzzle=GetComponent<DungeonPuzzleSystem>();
+        if(stormCast!=generation || Active!=NdogDragon.Voltra || !playerHealth ||
+            playerHealth.IsDead || DragonHealth.IsDead || (puzzle && puzzle.LevelCompleted))
+        { EndStorm(); return; }
+        if(Time.timeScale<=0) return;
+        if(struck) stormAge+=Time.deltaTime;
+        float t=stormAge-windup;
+        foreach(var line in strokes) line.enabled=false;
+        int frame=Mathf.FloorToInt(stormAge*24f);
+        float charge=Mathf.Clamp01(stormAge/windup);
+        if(t<.13f) BodyCharge(frame,charge);
+        if(!struck)
+        {
+            struck=true;
+            ElementCast?.Invoke(NdogDragon.Voltra,castOrigin,castFacing,stormRange,skillAngle);
+            var ruins=GetComponent<StormboundRuins>();
+            if(ruins) ruins.LightningHit(strikePoint,castOrigin,castFacing,stormRange,skillAngle);
+            StormHit(false);
+        }
+        if(t>=EchoDelay && !echoed) { echoed=true; StormHit(true); }
+        float pulse=echoed ? t-EchoDelay : t;
+        if(pulse>.34f) { EndStorm(); return; }
+        float flash=Mathf.Clamp01(1-pulse/.20f)*(echoed ? .67f:1f);
+        strikeLight.transform.position=strikePoint+Vector3.up*1.5f;
+        strikeLight.intensity=flash*9;
+        float f=Mathf.Clamp01(pulse/.34f);
+        Ring(10,radius*Mathf.Sqrt(f),.125f*(1-f));
+        if (flash<=0) return;
+        Vector3 sky=strikePoint+new Vector3(echoed?-.8f:.5f,10f,.45f);
+        int key=frame*51;
+        Bolt(12,sky,strikePoint,.43f*flash,.48f,key,19);
+        Vector3 lift=Camera.main ? -Camera.main.transform.forward*.024f : Vector3.up*.018f;
+        Bolt(13,sky+lift,strikePoint+lift,.24f*flash,.48f,key,19);
+
+        for(int j=0;j<3;j++)
+        {
+            Vector3 start=strokes[12].GetPosition(8+j*3);
+            float a=2.0944f*j+stormCast;
+            Vector3 end=strikePoint+new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*(1.4f+.3f*j);
+            Bolt(14+j,start,end,.11f*flash,.29f,key+j+22);
+        }
+        for(int j=0;j<5;j++)
+        {
+            float a=j*1.25664f+(echoed ? .6f:0);
+            Vector3 end=strikePoint+new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*radius;
+            Bolt(17+j,strikePoint,end,.09f*flash,.22f,key+3*j);
+        }
+    }
+
+    private void EndStorm()
+    {
+        stormAge=-1;
+        if(stormFX) stormFX.gameObject.SetActive(false);
+    }
 
     private void SyncEvolution(bool loading)
     {
@@ -108,6 +640,7 @@ public class DragonCompanion : MonoBehaviour
         }
         glow.intensity = 1.5f + .3f*(next-1);
         glow.range = 3f + .4f*(next-1);
+        ElementColors();
         pendingFlash = !loading && next > old;
     }
 
@@ -189,13 +722,16 @@ public class DragonCompanion : MonoBehaviour
     private IEnumerator EvolutionBurst()
     {
         // Keep gameplay running. Use scaled time so Pause also pauses the burst.
+        Rig source=current;
+        int cast=generation;
+        float originalSize=Size;
         const int count=12;
         var motes=new Transform[count];
         for (int i=0;i<count;i++)
             motes[i]=CreateFireOrb(dragon.position,.06f).transform;
         float elapsed=0f;
         float baseLight=1.5f+.3f*(EvolutionStage-1);
-        while (elapsed<1.3f && !DragonHealth.IsDead && !playerHealth.IsDead)
+        while (cast==generation && elapsed<1.3f && !DragonHealth.IsDead && !playerHealth.IsDead)
         {
             float u=elapsed/1.3f;
             float pulse=Mathf.Sin(u*Mathf.PI);
@@ -213,8 +749,8 @@ public class DragonCompanion : MonoBehaviour
             elapsed+=Time.deltaTime;
         }
         foreach (var mote in motes) if (mote) Destroy(mote.gameObject);
-        visual.localScale=Vector3.one*Size;
-        glow.intensity=baseLight;
+        source.visual.localScale=Vector3.one*originalSize;
+        source.glow.intensity=baseLight;
     }
 
 
@@ -223,17 +759,11 @@ public class DragonCompanion : MonoBehaviour
         if (!isActiveAndEnabled || !initialized || DragonHealth.IsDead || playerHealth.IsDead) return;
         Vector3 delta = dragon.position - center;
         delta.y = 0f;
-        if (delta.sqrMagnitude <= radius * radius && DragonHealth.TakeDamage(18f)
-            && DragonHealth.IsDead)
-        {
-            recovery = 10f;
-            currentTarget = null;
-            visual.gameObject.SetActive(false);
-        }
+        if (delta.sqrMagnitude <= radius * radius) DragonHealth.TakeDamage(18f);
     }
 
     private CombatSystem progression;
-    private int CurrentLevel => progression == null ? 1 : progression.IgnisLevel;
+    private int CurrentLevel => progression == null ? 1 : progression.DragonLevel;
 
     public void Initialize(Transform target)
     {
@@ -244,10 +774,9 @@ public class DragonCompanion : MonoBehaviour
         player = target;
         playerHealth = player.GetComponent<HealthSystem>();
 
-        CreateMaterials();
-        CreateDragon();
-        DragonHealth = dragon.gameObject.AddComponent<HealthSystem>();
-        SyncEvolution(true);
+        route=GetComponent<CampJourney>();
+        inventory=GetComponent<DungeonInventory>();
+        ActivateRig();
 
         initialized = true;
     }
@@ -266,7 +795,17 @@ if (puzzle != null && puzzle.LevelCompleted)
         if (playerHealth != null && playerHealth.IsDead)
             return;
 
+        if (Time.timeScale<=0) return;
         float dt = Time.deltaTime;
+        TickBench(dt);
+        var keys=Keyboard.current;
+        if (keys!=null && CanCycle)
+        {
+            if(keys.tabKey.wasPressedThisFrame) Cycle();
+            else if(keys.digit1Key.wasPressedThisFrame) TrySwitch(NdogDragon.Ignis);
+            else if(keys.digit2Key.wasPressedThisFrame) TrySwitch(NdogDragon.Glacius);
+            else if(keys.digit3Key.wasPressedThisFrame) TrySwitch(NdogDragon.Voltra);
+        }
         SyncEvolution(false);
         banner = Mathf.Max(0f,banner-dt);
         if (pendingFlash && !DragonHealth.IsDead)
@@ -312,14 +851,18 @@ bool keyboardSkill =
 
 bool mobileSkill = MobileInput.ConsumeSkill();
 
-if ((keyboardSkill || mobileSkill) &&
+if ((keyboardSkill || mobileSkill) && stormAge<0 &&
     skillTimer <= 0f)
 {
-    FireBreath();
+    if(Active==NdogDragon.Voltra)
+    {
+        if(keyboardSkill) StartAim(false);
+    }
+    else FireBreath();
 }
 
         // Serangan otomatis.
-        if (IsValidTarget(currentTarget) &&
+        if (!aiming && IsValidTarget(currentTarget) &&
             attackTimer <= 0f &&
             breathTimer <= 0f)
         {
@@ -462,9 +1005,10 @@ if ((keyboardSkill || mobileSkill) &&
             .35f * Size
         );
 
+        int cast=generation;
         float lifetime = 3f;
 
-        while (lifetime > 0f && IsValidTarget(target))
+        while (!(Active==NdogDragon.Voltra && stormAge>=0) && cast==generation && !DragonHealth.IsDead && lifetime > 0f && IsValidTarget(target))
         {
             if (playerHealth != null && playerHealth.IsDead)
                 break;
@@ -519,7 +1063,10 @@ if ((keyboardSkill || mobileSkill) &&
         DungeonPuzzleSystem puzzle =
     GetComponent<DungeonPuzzleSystem>();
 
-if (puzzle != null)
+        float reach=skillRange+(Active==NdogDragon.Ignis ? 0f : 2f);
+
+        ElementCast?.Invoke(Active,origin,direction,reach,skillAngle);
+if (puzzle != null && Active==NdogDragon.Ignis)
 {
     puzzle.ActivateAltarsInCone(
         origin,
@@ -545,7 +1092,7 @@ if (puzzle != null)
 
             offset.y = 0f;
 
-            if (offset.magnitude > skillRange)
+            if (offset.magnitude > reach)
                 continue;
 
             if (Vector3.Angle(direction, offset) >
@@ -555,7 +1102,10 @@ if (puzzle != null)
             if (enemy.Health.TakeDamage(castPower))
             {
                 if (!enemy.Health.IsDead)
+                {
+                    if(Active==NdogDragon.Glacius) enemy.Chill(fireMaterial);
                     enemy.ApplyKnockback(offset);
+                }
 
                 StartCoroutine(
                     ImpactEffect(
@@ -573,10 +1123,11 @@ if (puzzle != null)
 
     private IEnumerator FireBreathEffect(Vector3 direction)
     {
+        int cast=generation;
         Vector3 start = mouth.position;
 
         // Efek semburan api berbentuk cone.
-        for (int i = 0; i < 24; i++)
+        for (int i = 0; cast==generation && i < 24; i++)
         {
             float angle = Random.Range(
                 -skillAngle * 0.5f,
@@ -658,9 +1209,9 @@ if (puzzle != null)
         float size)
     {
         GameObject orb =
-            GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            GameObject.CreatePrimitive(Active==NdogDragon.Glacius ? PrimitiveType.Cube : PrimitiveType.Sphere);
 
-        orb.name = "Ignis Fire Effect";
+        orb.name = dragonName+" Effect";
         orb.transform.SetParent(transform, true);
         orb.transform.position = position;
         orb.transform.localScale = Vector3.one * size;
@@ -985,15 +1536,14 @@ private void OnGUI()
     // Title.
     GUIStyle title = new GUIStyle(GUI.skin.label);
 
-    title.fontSize = 14;
+    title.fontSize = 12;
     title.fontStyle = FontStyle.Bold;
 
-    title.normal.textColor =
-        new Color(1f, 0.65f, 0.2f);
+    title.normal.textColor = Tint;
 
     GUI.Label(
         new Rect(x + 12f, y + 1f, 235f, 21f),
-        "IGNIS "+EvolutionStage+"/3   Lv."+CurrentLevel+"   FIRE BREATH",
+        dragonName.ToUpperInvariant()+" "+EvolutionStage+"/3   Lv."+CurrentLevel+"   "+SkillName.ToUpperInvariant(),
         title
     );
 
@@ -1009,13 +1559,22 @@ private void OnGUI()
         GUI.color = new Color(0.11f, 0.09f, 0.18f);
         GUI.DrawTexture(xp, Texture2D.whiteTexture);
         GUI.color = new Color(0.47f, 0.23f, 0.78f);
-        GUI.DrawTexture(new Rect(xp.x, xp.y, xp.width * progression.IgnisProgress, xp.height),
+        GUI.DrawTexture(new Rect(xp.x, xp.y, xp.width * progression.DragonProgress, xp.height),
             Texture2D.whiteTexture);
         GUI.color = Color.white;
-        GUI.Label(new Rect(xp.x + 6f, xp.y - 2f, 225f, 21f), progression.IgnisExpLabel, text);
+        GUI.Label(new Rect(xp.x + 6f, xp.y - 2f, 225f, 21f), progression.DragonExpLabel, text);
+        if (CanCycle)
+        {
+            text.alignment=TextAnchor.MiddleRight;
+            text.normal.textColor=NextTint;
+            string info=switchLeft>0 ? "TAB  "+switchLeft.ToString("F1")+"s" : "TAB  "+NextDragon;
+            GUI.Label(new Rect(xp.x+113f,xp.y-2f,118f,21f),info,text);
+            text.alignment=TextAnchor.MiddleLeft;
+            text.normal.textColor=Color.white;
+        }
     }
 
-    string status = skillTimer <= 0f
+    string status = aiming ? "BIDIK" : skillTimer <= 0f
         ? "READY"
         : "COOLDOWN  " + skillTimer.ToString("F1") + "s";
 
@@ -1047,7 +1606,7 @@ private void OnGUI()
 
     // Active bar.
     GUI.color = SkillRemaining <= 0f
-        ? new Color(1f, 0.75f, 0.2f)
+        ? Tint
         : new Color(1f, 0.38f, 0.04f);
 
     GUI.DrawTexture(
@@ -1080,22 +1639,23 @@ private void OnGUI()
 
     private void OnDestroy()
     {
-        if (leftWing != null)
-            Destroy(leftWing.GetComponent<MeshFilter>().sharedMesh);
-
-        if (rightWing != null)
-            Destroy(rightWing.GetComponent<MeshFilter>().sharedMesh);
-
-        if (dragon != null)
-            Destroy(dragon.gameObject);
-
+        if (stormFX) Destroy(stormFX.gameObject);
+        if (lightningCore) Destroy(lightningCore);
+        if (lightningGold) Destroy(lightningGold);
+        foreach (var r in team)
+        {
+            if (r==null) continue;
+            if (r.leftWing) Destroy(r.leftWing.GetComponent<MeshFilter>().sharedMesh);
+            if (r.rightWing) Destroy(r.rightWing.GetComponent<MeshFilter>().sharedMesh);
+            if (r.dragon) Destroy(r.dragon.gameObject);
+            Destroy(r.bodyMaterial);
+            Destroy(r.bellyMaterial);
+            Destroy(r.wingMaterial);
+            Destroy(r.hornMaterial);
+            Destroy(r.eyeMaterial);
+            Destroy(r.fireMaterial);
+        }
         if (crestMesh) Destroy(crestMesh);
-        Destroy(bodyMaterial);
-        Destroy(bellyMaterial);
-        Destroy(wingMaterial);
-        Destroy(hornMaterial);
-        Destroy(eyeMaterial);
-        Destroy(fireMaterial);
     }
 
     public float SkillRemaining => Mathf.Max(skillTimer, recovery);

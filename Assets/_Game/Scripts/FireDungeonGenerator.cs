@@ -80,6 +80,16 @@ public class FireDungeonGenerator : MonoBehaviour
         Vector2 from = new Vector2(0,6) + d * 10;
         Vector2 to = new Vector2(next.X,next.Z) - d * 10;
         AddPlatform("Causeway", new[] {from-side, from+side, to+side, to-side}, 0);
+        if(stage.Triple)
+        {
+            var room=stage.Spire;
+            Room(ChapterOne.ThirdRoom,room.X,room.Z,10);
+            Vector2 axis=Vector2.right*stage.Turn;
+            Vector2 width=Vector2.up*2;
+            Vector2 a=new Vector2(0,room.Z)+axis*10;
+            Vector2 b=new Vector2(room.X,room.Z)-axis*10;
+            AddPlatform("Lightning span",new[]{a-width,a+width,b+width,b-width},0);
+        }
     }
 
     private void Room(string id, int x, int z, int r)
@@ -139,7 +149,7 @@ public class FireDungeonGenerator : MonoBehaviour
         DefinePlatforms();
 
         Transform existing =
-            transform.Find("Chapter 1 - Fire Dungeon");
+            transform.Find(stage.RootName);
 
         if (existing != null)
         {
@@ -152,7 +162,7 @@ public class FireDungeonGenerator : MonoBehaviour
         }
 
         dungeon = new GameObject(
-            "Chapter 1 - Fire Dungeon"
+            stage.RootName
         ).transform;
 
         dungeon.SetParent(transform, false);
@@ -165,10 +175,64 @@ public class FireDungeonGenerator : MonoBehaviour
         lavaRoot.SetParent(dungeon, false);
 
         CreateMaterials();
-        CreateLava();
+        if(stage.Frozen)
+        {
+            stone.color=new Color(.17f,.38f,.53f);
+            darkStone.color=new Color(.13f,.28f,.43f);
+            for(int i=0;i<stoneVariants.Length;i++)
+                stoneVariants[i].color=Color.Lerp(new Color(.28f,.52f,.68f),new Color(.56f,.79f,.88f),i*.25f);
+            if(stage.Number==9 || stage.Cryomor)
+            {
+                darkStone.color=new Color(.09f,.11f,.27f);
+                for(int i=0;i<stoneVariants.Length;i++)
+                    stoneVariants[i].color=Color.Lerp(new Color(.12f,.21f,.38f),new Color(.3f,.43f,.61f),i*.25f);
+            }
+            flameMaterial.color=Color.cyan;
+            flameMaterial.SetColor("_EmissionColor",new Color(.2f,1.3f,1.8f));
+        }
+        else if(stage.Abyss)
+        {
+            stone.color=new Color(.12f,.08f,.15f);
+            darkStone.color=new Color(.17f,.1f,.18f);
+            metal.color=new Color(.46f,.15f,.21f);
+            for(int i=0;i<stoneVariants.Length;i++)
+                stoneVariants[i].color=Color.Lerp(new Color(.17f,.14f,.23f),new Color(.32f,.25f,.34f),i*.25f);
+            flameMaterial.color=new Color(1,.12f,.32f);
+            flameMaterial.SetColor("_EmissionColor",new Color(2,.08f,.43f));
+        }
+        else if(stage.RuinsLayout)
+        {
+            stone.color=new Color(.18f,.16f,.27f);
+            darkStone.color=new Color(.26f,.21f,.36f);
+            metal.color=new Color(.33f,.19f,.08f);
+            for(int i=0;i<stoneVariants.Length;i++)
+                stoneVariants[i].color=Color.Lerp(new Color(.255f,.23f,.35f), new Color(.38f,.365f,.47f),i*.25f);
+            flameMaterial.color=new Color(1,.72f,.09f);
+            flameMaterial.SetColor("_EmissionColor",new Color(2,1.16f,.12f));
+        }
+        else CreateLava();
         CreatePlatforms();
         CreateBridges();
 
+        if(stage.Frozen)
+        {
+            SetupLighting();
+            RenderSettings.ambientLight=new Color(.47f,.62f,.79f);
+            foreach(var sun in FindObjectsByType<Light>())
+                if(sun.type==LightType.Directional) sun.color=new Color(.75f,.91f,1f);
+            gameObject.AddComponent<FrozenDepths>().Build(dungeon);
+            return;
+        }
+        if(stage.RuinsLayout)
+        {
+            SetupLighting();
+            RenderSettings.ambientLight=new Color(.48f,.43f,.63f);
+            foreach(var sun in FindObjectsByType<Light>())
+                if(sun.type==LightType.Directional) sun.color=new Color(.84f,.8f,1);
+            if(stage.Abyss) RenderSettings.ambientLight=new Color(.42f,.33f,.49f);
+            gameObject.AddComponent<StormboundRuins>().Build(dungeon,stage);
+            return;
+        }
         CreateLavaEmbers();
         CreateBasaltRocks();
 
@@ -1151,9 +1215,9 @@ public class FireDungeonGenerator : MonoBehaviour
         if (seal != null)
         {
             if (battle == null) battle = GetComponent<CombatSystem>();
-            if (battle != null && battle.FirstRoomLeft == 0) { Destroy(seal); seal = null; }
+            if (battle != null && battle.FirstRoomLeft == 0 && (!stage.HasEgg || battle.Remaining==0)) { Destroy(seal); seal = null; }
         }
-        AnimateLava();
+        if(stage!=null && !stage.Frozen && !stage.RuinsLayout) AnimateLava();
     }
 
     // =====================================================

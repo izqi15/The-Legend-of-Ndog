@@ -156,7 +156,7 @@ public sealed class DungeonInventory : MonoBehaviour
         if (a + b <= 0f) { Tell("No healing needed"); return; }
         Potions--;
         Refresh();
-        Tell("Keeper +" + Mathf.CeilToInt(a) + " HP    Ignis +" + Mathf.CeilToInt(b) + " HP");
+        Tell("Keeper +" + Mathf.CeilToInt(a) + " HP    "+(ignis ? ignis.dragonName : "Naga")+" +" + Mathf.CeilToInt(b) + " HP");
     }
 
     private static float Restore(HealthSystem hp)
@@ -309,6 +309,8 @@ public sealed class DungeonInventory : MonoBehaviour
         for(int i=hiddenStart;i<hiddenEnd;i++) board.GetChild(i).gameObject.SetActive(false);
     }
 
+    private GameObject elementBadge;
+    private Text elementName, elementMark, elementType;
     private void BuildBag(Transform root)
     {
         combat = GetComponent<CombatSystem>();
@@ -340,6 +342,10 @@ public sealed class DungeonInventory : MonoBehaviour
             hiddenEnd=board.childCount;
         }
 
+        elementBadge=Box(board,"Element portrait",Mid,-447,145,222,260,Ink).gameObject;
+        elementMark=Caption("",153,133,190,100,65,Amber);
+        elementName=Caption("",153,209,212,32,20,Ivory);
+        elementType=Caption("",153,242,212,30,15,Amber);
         string[] titles = { "All items", "Currency", "Materials", "Potions" };
         for (int i=0;i<4;i++)
         {
@@ -441,11 +447,23 @@ public sealed class DungeonInventory : MonoBehaviour
         board.localScale=Vector3.one*fit;
         heroIcon.rectTransform.localScale=Vector3.one*(.88f+.12f*Mathf.Sin(a*Mathf.PI*.5f));
         heroIcon.rectTransform.anchoredPosition=new Vector2(394,139+3*Mathf.Sin(Time.unscaledTime*2.4f));
+        bool other=ignis && combat && combat.ActiveDragon!=NdogDragon.Ignis;
+        elementBadge.SetActive(other);
+        elementName.gameObject.SetActive(other);
+        elementMark.gameObject.SetActive(other);
+        elementType.gameObject.SetActive(other);
+        if (other)
+        {
+            elementMark.text=ignis.dragonName.Substring(0,1);
+            elementMark.color=elementType.color=ignis.Tint;
+            elementName.text=ignis.dragonName.ToUpperInvariant();
+            elementType.text=ignis.SkillName;
+        }
         var dragon=ignis!=null ? ignis.DragonHealth : null;
         if(combat!=null)
         {
             keeperLevel.text="Lv. "+combat.KeeperLevel;
-            dragonHP.text=dragon==null ? "" : "Lv. "+combat.IgnisLevel+"   HP "+Stat(dragon);
+            dragonHP.text=dragon==null ? "" : "Lv. "+combat.DragonLevel+"   HP "+Stat(dragon);
         }
         healthText.text="HP  "+Stat(keeper);
         bool needs=keeper!=null && !keeper.IsDead && keeper.CurrentHealth<keeper.MaxHealth ||
@@ -474,6 +492,9 @@ public sealed class DungeonInventory : MonoBehaviour
         Suspend(GetComponent<PrototypeSetup>());
         Suspend(GetComponent<DungeonMinimap>());
         Suspend(FindAnyObjectByType<IgnarothBoss>());
+        Suspend(FindAnyObjectByType<CryomorBoss>());
+        Suspend(FindAnyObjectByType<VoltazarBoss>());
+        Suspend(FindAnyObjectByType<MalgrathBoss>());
     }
 
     private void ResumeWorld()

@@ -100,7 +100,7 @@ public class PrototypeSetup : MonoBehaviour
         if (!journey.InCamp)
         {
             ComponentOrAdd<DungeonPuzzleSystem>().Initialize(player);
-            ComponentOrAdd<DungeonMinimap>().Initialize(player, transform.Find("Chapter 1 - Fire Dungeon"));
+            ComponentOrAdd<DungeonMinimap>().Initialize(player, transform.Find(journey.Stage.RootName));
         }
         ComponentOrAdd<MobileControlsUI>().Initialize();
         if (journey.WaitingForIgnis)
@@ -115,7 +115,7 @@ public class PrototypeSetup : MonoBehaviour
             gameCamera.clearFlags = CameraClearFlags.SolidColor;
             gameCamera.backgroundColor = new Color(.05f,.1f,.17f);
         }
-        else if (!journey.Replay && journey.Stage.IsBoss)
+        else if (journey.Stage.IsBoss && (!journey.Replay || journey.Stage.Cryomor || journey.Stage.Voltazar || journey.Stage.Malgrath))
             gameObject.AddComponent<ChapterIntro>().Play(gameCamera,companion.ModelRoot,journey.Stage.IsBoss);
         var pause = new GameObject("Ndog Pause Menu", typeof(RectTransform));
         pause.AddComponent<NdogMainMenu>().InstallPause(this,playerHealth);
@@ -188,7 +188,7 @@ public class PrototypeSetup : MonoBehaviour
             );
 
             Debug.Log(
-                "[Player] The Ndog Keeper fell into lava and died!"
+                "[Player] The Ndog Keeper fell into the abyss and died!"
             );
 
             return;

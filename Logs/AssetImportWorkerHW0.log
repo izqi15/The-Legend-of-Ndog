@@ -39835,3 +39835,828 @@ Importing 'GUID: 7267e2c993ef04244b6d6632dd1dad59 - Path: Assets/_Game/Scripts/I
 Imported 'GUID: 7267e2c993ef04244b6d6632dd1dad59' -> (Import Result ID: 'e3abc6ff382155a55005405d9e509327') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2bc8ca6d61a8e5ec8cbf659d59f3964d DependenciesID=2ea5d2ccc04ae4ad257b80701e649eb4 StaticDependenciesID=3a24efd08ef001bcd9c1425682325770 
 Number of updated asset objects reloaded before import = 0
 Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+Thread 0x16f383000 may have been prematurely finalized
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.609 seconds
+Domain Reload Profiling: 1312ms
+	BeginReloadAssembly (201ms)
+		DisableScriptedObjects (10ms)
+		CreateAndSetChildDomain (38ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (48ms)
+	LoadAllAssembliesAndSetupDomain (434ms)
+		LoadAssemblies (205ms)
+		TypeCache.Refresh (15ms)
+		AnalyzeDomain (79ms)
+			BuildScriptInfoCaches (76ms)
+	FinalizeReload (610ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (85ms)
+			ProcessInitializeOnLoadAttributes (141ms)
+			ProcessInitializeOnLoadMethodAttributes (30ms)
+		AwakeInstancesAfterBackupRestoration (13ms)
+	Serialization: 90ms
+		Read: 60ms, 281317 bytes
+		Write: 30ms, 282091 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 56 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4751 unused Assets / (9.2 MB). Loaded Objects now: 5795.
+Memory consumption went from 0.68 GB to 0.67 GB.
+Total: 8.270917 ms (FindLiveObjects: 0.568959 ms CreateObjectMapping: 0.117208 ms MarkObjects: 5.191166 ms  DeleteObjects: 2.264166 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:28:56.577724Z
+  Time since last request: 961.47706895800002 seconds.
+  importAddress: GUID: c0082db33aefc4c64b09b584438b2eab - Path: Assets/_Game/Scripts/MobileControlsUI.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: c0082db33aefc4c64b09b584438b2eab - Path: Assets/_Game/Scripts/MobileControlsUI.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: c0082db33aefc4c64b09b584438b2eab' -> (Import Result ID: '66fff23f2bacd6530a3c301e1c1959f2') in 0.069 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d9bf6d560bbb889999bb153808b23969 DependenciesID=2f3b74b092853923d9f7d775c70e1d82 StaticDependenciesID=9acdb6da7f6abe1f2bb86d035bc1267b 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:28:56.660919Z
+  Time since last request: 0.000039958 seconds.
+  importAddress: GUID: fcace873867f845be9554367c7899719 - Path: Assets/_Game/Scripts/DungeonInventory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: fcace873867f845be9554367c7899719 - Path: Assets/_Game/Scripts/DungeonInventory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: fcace873867f845be9554367c7899719' -> (Import Result ID: '669a81dbf6070b47eaaa29ed99d025ec') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=47f80dc3a5d0ef056b3853879cc778e0 DependenciesID=0434b65e03b6ecc63c9d4d97241ebe65 StaticDependenciesID=0f6d614bfc9bc5b1f71763bc174a1bc3 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:28:56.67568Z
+  Time since last request: 0.000389125 seconds.
+  importAddress: GUID: 0dfdf83892a3f42afae35b815204e67d - Path: Assets/_Game/Scripts/MobileActionButton.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 0dfdf83892a3f42afae35b815204e67d - Path: Assets/_Game/Scripts/MobileActionButton.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 0dfdf83892a3f42afae35b815204e67d' -> (Import Result ID: 'ec977dd74fbee7ef4824666a2ad0ee03') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0bf68aad9a04ef33b3da7a9330fe73c0 DependenciesID=eb47b476376c57d6267ec30ec6c47069 StaticDependenciesID=58f287df2286c46a4b3b12d0c9e0fd8d 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:28:56.689466Z
+  Time since last request: 0.000607833 seconds.
+  importAddress: GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: b5b3cc999d1104217877bf87257c4ae1' -> (Import Result ID: 'd9a135dd8a709d658d7f858acb139725') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=78a59b09dc6a782b970361bdfd9ff036 DependenciesID=ab2fb121cbf067fcb9e1e60ef9ceffd0 StaticDependenciesID=10db43806fb4d2154fecdcfc1eebb099 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:28:56.704978Z
+  Time since last request: 0.000622791 seconds.
+  importAddress: GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 672e0552744a5380bf6986cc432d8343' -> (Import Result ID: 'c88ec0562fd9e0e4d7b20909cfae5c4f') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a93fca8a8371eaba222a5242a0cac906 DependenciesID=288733db0e5edcf89108f209e182d449 StaticDependenciesID=0b9d3e8b8ee0a7ec1ad8483a1cea3d94 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:28:56.719931Z
+  Time since last request: 0.000584041 seconds.
+  importAddress: GUID: 72f618c2086e9473babb3f27684fb924 - Path: Assets/_Game/Scripts/DragonCompanion.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 72f618c2086e9473babb3f27684fb924 - Path: Assets/_Game/Scripts/DragonCompanion.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 72f618c2086e9473babb3f27684fb924' -> (Import Result ID: '69767b3c64b4dab81e0013fd34567b46') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=05299fbc9bac6a2f8488fcc75182b63f DependenciesID=ef08c537e2448fcb700cbf96b02dc5c2 StaticDependenciesID=2b5c850cb76a8172a41df8d16d0d8689 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+Thread 0x16f383000 may have been prematurely finalized
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.629 seconds
+Domain Reload Profiling: 1359ms
+	BeginReloadAssembly (234ms)
+		DisableScriptedObjects (13ms)
+		CreateAndSetChildDomain (42ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (52ms)
+	LoadAllAssembliesAndSetupDomain (425ms)
+		LoadAssemblies (200ms)
+		TypeCache.Refresh (13ms)
+		AnalyzeDomain (96ms)
+			BuildScriptInfoCaches (88ms)
+	FinalizeReload (630ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (83ms)
+			ProcessInitializeOnLoadAttributes (153ms)
+			ProcessInitializeOnLoadMethodAttributes (33ms)
+		AwakeInstancesAfterBackupRestoration (16ms)
+	Serialization: 100ms
+		Read: 62ms, 281321 bytes
+		Write: 37ms, 282095 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 56 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4747 unused Assets / (9.2 MB). Loaded Objects now: 5793.
+Memory consumption went from 0.69 GB to 0.69 GB.
+Total: 9.314625 ms (FindLiveObjects: 0.520583 ms CreateObjectMapping: 0.120625 ms MarkObjects: 5.553167 ms  DeleteObjects: 2.986458 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.518016Z
+  Time since last request: 874.80767620899996 seconds.
+  importAddress: GUID: bd0529dd6ef3642cb87666370789b014 - Path: Assets/_Game/Scripts/DungeonMinimap.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: bd0529dd6ef3642cb87666370789b014 - Path: Assets/_Game/Scripts/DungeonMinimap.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: bd0529dd6ef3642cb87666370789b014' -> (Import Result ID: '7c77ca20b8c07a9128127b2726a999a9') in 0.064 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3deb7c41e3ace9562c43343749057a35 DependenciesID=75051a4b57ffed1cc14cb204653b9cc8 StaticDependenciesID=b9cd665e6d89e37853baa987ecb5a705 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.595496Z
+  Time since last request: 0.000054416 seconds.
+  importAddress: GUID: 8fbf7f657730b420b9e495af0136c88e - Path: Assets/_Game/Scripts/FrozenDepths.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 8fbf7f657730b420b9e495af0136c88e - Path: Assets/_Game/Scripts/FrozenDepths.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 8fbf7f657730b420b9e495af0136c88e' -> (Import Result ID: '57fcf8055eeb13c02f49f9ae1de498b4') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=67722bd6c37b801d92f55d36a3e39dd4 DependenciesID=53319a575ab05f160e6d67a9204d830c StaticDependenciesID=be8e66851a5dbb18cdac55c03795e731 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.609621Z
+  Time since last request: 0.000755584 seconds.
+  importAddress: GUID: 98805838eb6b5482da5af3bd4b5f37ec - Path: Assets/_Game/Scripts/PrototypeSetup.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 98805838eb6b5482da5af3bd4b5f37ec - Path: Assets/_Game/Scripts/PrototypeSetup.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 98805838eb6b5482da5af3bd4b5f37ec' -> (Import Result ID: 'a1cc651480f19f06511acec970b61a1c') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=17ba66abea26fe82a7c49aa30679c724 DependenciesID=218f7a5232af765090384f2ad1659c34 StaticDependenciesID=846f192ea46e07f759ca1b94fcdad32b 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.624082Z
+  Time since last request: 0.000823375 seconds.
+  importAddress: GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: b5b3cc999d1104217877bf87257c4ae1' -> (Import Result ID: 'eca69bbe83ac86e5acb3af3a0e117df1') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d2bde23f8079fe6b14b064981584fe5e DependenciesID=6642a86650e210c908c1f37f2c552bbc StaticDependenciesID=d76e1e80c38bf070128ab06ebbafface 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.638581Z
+  Time since last request: 0.000490833 seconds.
+  importAddress: GUID: c50d6f99ed185baabe41bd470e24be01 - Path: Assets/_Game/Scripts/NdogSave.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: c50d6f99ed185baabe41bd470e24be01 - Path: Assets/_Game/Scripts/NdogSave.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: c50d6f99ed185baabe41bd470e24be01' -> (Import Result ID: '9c5a7b9317ab633f03313d55e0cd60fd') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=fc1d806e0f6ee72f56d2346d1d836d87 DependenciesID=05f1ac718962af47b1aac16c87e0022f StaticDependenciesID=e417153eee62881c054e78d1e246dcab 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.653457Z
+  Time since last request: 0.000737292 seconds.
+  importAddress: GUID: a20fc38ec81d8f7ccf984a2a85a23761 - Path: Assets/_Game/Scripts/ChapterOne.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a20fc38ec81d8f7ccf984a2a85a23761 - Path: Assets/_Game/Scripts/ChapterOne.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a20fc38ec81d8f7ccf984a2a85a23761' -> (Import Result ID: '2bf7fbbb101e80482cf2c640ebd07b7b') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=18d16721a5dc094a7c58863e0942c421 DependenciesID=7602279ea8ad2dd57fbe826d2e7041f9 StaticDependenciesID=ae1cbf78541303afe363a447ad561749 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.668469Z
+  Time since last request: 0.000741 seconds.
+  importAddress: GUID: e299e4fe32d614d8480a851e0b6f58d8 - Path: Assets/_Game/Scripts/Editor/NdogSaveV3Check.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: e299e4fe32d614d8480a851e0b6f58d8 - Path: Assets/_Game/Scripts/Editor/NdogSaveV3Check.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: e299e4fe32d614d8480a851e0b6f58d8' -> (Import Result ID: 'ebd2213b7cc523afc56d00d5c11ebe36') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4b9c7148596cb72a8e8cfc693e1ddfd5 DependenciesID=2728d5f15d341e4a1ce5d00ad20accb3 StaticDependenciesID=35e29a9950b61eff91c83a995ec68cdd 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.682122Z
+  Time since last request: 0.00026425 seconds.
+  importAddress: GUID: f2a73cc1f221f4d3a825d72830296283 - Path: Assets/_Game/Scripts/DungeonPuzzleSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: f2a73cc1f221f4d3a825d72830296283 - Path: Assets/_Game/Scripts/DungeonPuzzleSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: f2a73cc1f221f4d3a825d72830296283' -> (Import Result ID: 'a2e7909c79c77065918d5b6d8e146a4a') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ac67d2a5c7b6f0ea34c8a3acf01a6ef3 DependenciesID=eb8d567c753427fe474efa021cc6aa2b StaticDependenciesID=4beafefeb45df0cb04ddb8153bdb135e 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.695778Z
+  Time since last request: 0.000560792 seconds.
+  importAddress: GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 672e0552744a5380bf6986cc432d8343' -> (Import Result ID: '34b878d9cf35dd084a903b04730ac492') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=bf868f377237c1e184e79bf7cbc2c9ea DependenciesID=b6721eea096e8df6c26542707d8b6240 StaticDependenciesID=2b43339261d4e6a56cdbdf03b0263121 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.710197Z
+  Time since last request: 0.00042275 seconds.
+  importAddress: GUID: c610682f354e14e4391f6c8c0361f404 - Path: Assets/_Game/Scripts/Editor/FrozenDepthsPreview.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: c610682f354e14e4391f6c8c0361f404 - Path: Assets/_Game/Scripts/Editor/FrozenDepthsPreview.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: c610682f354e14e4391f6c8c0361f404' -> (Import Result ID: '17911d707119ea3b6424b5396db46d15') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=69d2e63cc6a482aa82cf331c27ddf2bb DependenciesID=79f7ea8b15d1e0096ffd9403c56ca531 StaticDependenciesID=6e68bcaf6d7706680dad1a4931b69c36 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+Thread 0x16f383000 may have been prematurely finalized
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 3.24 ms, found 2 plugins.
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.634 seconds
+Domain Reload Profiling: 1409ms
+	BeginReloadAssembly (217ms)
+		DisableScriptedObjects (12ms)
+		CreateAndSetChildDomain (38ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (49ms)
+	LoadAllAssembliesAndSetupDomain (489ms)
+		LoadAssemblies (250ms)
+		TypeCache.Refresh (13ms)
+		AnalyzeDomain (101ms)
+			BuildScriptInfoCaches (96ms)
+	FinalizeReload (635ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (79ms)
+			ProcessInitializeOnLoadAttributes (158ms)
+			ProcessInitializeOnLoadMethodAttributes (34ms)
+		AwakeInstancesAfterBackupRestoration (15ms)
+	Serialization: 95ms
+		Read: 60ms, 281325 bytes
+		Write: 34ms, 282099 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 56 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4749 unused Assets / (9.2 MB). Loaded Objects now: 5797.
+Memory consumption went from 0.71 GB to 0.70 GB.
+Total: 10.207667 ms (FindLiveObjects: 0.582166 ms CreateObjectMapping: 0.122292 ms MarkObjects: 5.891958 ms  DeleteObjects: 3.477834 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.161885Z
+  Time since last request: 1574.45873279200009 seconds.
+  importAddress: GUID: bd0529dd6ef3642cb87666370789b014 - Path: Assets/_Game/Scripts/DungeonMinimap.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: bd0529dd6ef3642cb87666370789b014 - Path: Assets/_Game/Scripts/DungeonMinimap.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: bd0529dd6ef3642cb87666370789b014' -> (Import Result ID: '43c113bde3f7078f956810aeb908aa0e') in 0.069 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9d09a2621cc6e6352f73205c1e52235b DependenciesID=1e5ed879b47ca40c90e1f0c72e5bc39f StaticDependenciesID=d2cec359c53b44db08ebbc6448f73b79 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.244457Z
+  Time since last request: 0.00006675 seconds.
+  importAddress: GUID: 4cdf652c1df2449828eb12d52526e7a3 - Path: Assets/_Game/Scripts/Editor/FrozenChapterCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 4cdf652c1df2449828eb12d52526e7a3 - Path: Assets/_Game/Scripts/Editor/FrozenChapterCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 4cdf652c1df2449828eb12d52526e7a3' -> (Import Result ID: '5937f0805e5f5f787f5d2a3ef84a9eb0') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d9e3707cbfef3ebf289d1d386399a08e DependenciesID=5fbcdb020987ebe6b97d8c9f5dae5c3f StaticDependenciesID=575e27968f54abbcee8b3856d4196c9e 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.259002Z
+  Time since last request: 0.000631875 seconds.
+  importAddress: GUID: 58c50abf7a76800f676273436a3dd75b - Path: Assets/_Game/Scripts/ChapterIntro.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 58c50abf7a76800f676273436a3dd75b - Path: Assets/_Game/Scripts/ChapterIntro.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 58c50abf7a76800f676273436a3dd75b' -> (Import Result ID: 'bdc545b1538f10055857dd02320f2a94') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=42f909691de38147cef9084959e49208 DependenciesID=86e51f5247f2f4c01ce04758d0f28f9f StaticDependenciesID=a9306fabc68d5649a35851d0e0256456 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.274833Z
+  Time since last request: 0.000977042 seconds.
+  importAddress: GUID: fcace873867f845be9554367c7899719 - Path: Assets/_Game/Scripts/DungeonInventory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: fcace873867f845be9554367c7899719 - Path: Assets/_Game/Scripts/DungeonInventory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: fcace873867f845be9554367c7899719' -> (Import Result ID: '8ba65540cc8d5bc512c0880e2be2347b') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1c8a0c6944ff6b01c3d38ac81df3def6 DependenciesID=248d4b7d8a3b1e13a190aafdd37c7b8d StaticDependenciesID=8d73ec8a600fcc9feff9a527b17812ec 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.289905Z
+  Time since last request: 0.000548334 seconds.
+  importAddress: GUID: 8fbf7f657730b420b9e495af0136c88e - Path: Assets/_Game/Scripts/FrozenDepths.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 8fbf7f657730b420b9e495af0136c88e - Path: Assets/_Game/Scripts/FrozenDepths.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 8fbf7f657730b420b9e495af0136c88e' -> (Import Result ID: 'a913255b384fc6e1ce32845cd85c0582') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4c03dc362d5c5d30ee6660aab33aa805 DependenciesID=0f2130dc46507d52448f2d052e419a27 StaticDependenciesID=c3923e1a538c494b62fea37aff96ac71 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.304531Z
+  Time since last request: 0.000613125 seconds.
+  importAddress: GUID: a8c5c3053678f44978bf12a23362d796 - Path: Assets/_Game/Scripts/NdogMainMenu.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a8c5c3053678f44978bf12a23362d796 - Path: Assets/_Game/Scripts/NdogMainMenu.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a8c5c3053678f44978bf12a23362d796' -> (Import Result ID: '79c33454a6446c6bfe908670a861dc48') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=74c6b02534acfe06d394e96a9a37669e DependenciesID=9ccd304337eefd1cb930194a3ae947ac StaticDependenciesID=15371f8fa2c33357602bfbebd87c8e12 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.31854Z
+  Time since last request: 0.000619208 seconds.
+  importAddress: GUID: 98805838eb6b5482da5af3bd4b5f37ec - Path: Assets/_Game/Scripts/PrototypeSetup.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 98805838eb6b5482da5af3bd4b5f37ec - Path: Assets/_Game/Scripts/PrototypeSetup.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 98805838eb6b5482da5af3bd4b5f37ec' -> (Import Result ID: 'd6af238e0e9212712bb103cdddcf3a88') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=433523c377a0270e688316328a9fc8a9 DependenciesID=ae410c7ba0f11ac1a36ad5661aff6828 StaticDependenciesID=8dab92eb91ce515e3be0d613f61202ac 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.333167Z
+  Time since last request: 0.000480875 seconds.
+  importAddress: GUID: c50d6f99ed185baabe41bd470e24be01 - Path: Assets/_Game/Scripts/NdogSave.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: c50d6f99ed185baabe41bd470e24be01 - Path: Assets/_Game/Scripts/NdogSave.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: c50d6f99ed185baabe41bd470e24be01' -> (Import Result ID: 'bf554393a56a513066cff126c8e12474') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9907fc7e686ae7eeb1ebc00c535bf160 DependenciesID=3009d71c6b1b56687ebc42ad1e02517c StaticDependenciesID=a74943df35748c157b731a4f389a27da 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.346698Z
+  Time since last request: 0.000510041 seconds.
+  importAddress: GUID: a20fc38ec81d8f7ccf984a2a85a23761 - Path: Assets/_Game/Scripts/ChapterOne.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a20fc38ec81d8f7ccf984a2a85a23761 - Path: Assets/_Game/Scripts/ChapterOne.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a20fc38ec81d8f7ccf984a2a85a23761' -> (Import Result ID: '872f3a28d3f3177ba7624abea9b4d5d4') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=dc0adaa00d2caa882fa24601465dc8c9 DependenciesID=ece0b81126a2cb00eb7c744cadbf8293 StaticDependenciesID=79785ef894667497beb662e334a3cfe8 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.361517Z
+  Time since last request: 0.000600833 seconds.
+  importAddress: GUID: f2a73cc1f221f4d3a825d72830296283 - Path: Assets/_Game/Scripts/DungeonPuzzleSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: f2a73cc1f221f4d3a825d72830296283 - Path: Assets/_Game/Scripts/DungeonPuzzleSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: f2a73cc1f221f4d3a825d72830296283' -> (Import Result ID: '021ad7e3de4b0a3a8450268eda230b02') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e9735bb4cc2030d122b50071baa6176f DependenciesID=6b7915317b8d12692357efef5fd068a3 StaticDependenciesID=83f5def850ebacac5d045b5b321d259e 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.375479Z
+  Time since last request: 0.000505666 seconds.
+  importAddress: GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 672e0552744a5380bf6986cc432d8343' -> (Import Result ID: 'e286fdaf291a4a9a9fb403ba60db288a') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5ffb4816d6724e4f87e28daf94613c96 DependenciesID=1ff5b1a147fb7a0496204c291701a49d StaticDependenciesID=538951ee9fc6c469d3997ad6a34b1681 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.390162Z
+  Time since last request: 0.000843458 seconds.
+  importAddress: GUID: a3450cb6109d045adbaa37bbb24f502f - Path: Assets/_Game/Scripts/FireDungeonGenerator.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a3450cb6109d045adbaa37bbb24f502f - Path: Assets/_Game/Scripts/FireDungeonGenerator.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a3450cb6109d045adbaa37bbb24f502f' -> (Import Result ID: '0e56d04334c543402a03555d81b9adca') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e601d383f040b4d5397593c5c710ab9c DependenciesID=d253e46b3afe380d0c513944461dae73 StaticDependenciesID=11117ed7d75a12a150e05f7c63c3c9ca 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.404771Z
+  Time since last request: 0.000933959 seconds.
+  importAddress: GUID: 6f6b0982d1e8547a8be36ea0086afcc3 - Path: Assets/_Game/Scripts/CryomorBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 6f6b0982d1e8547a8be36ea0086afcc3 - Path: Assets/_Game/Scripts/CryomorBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 6f6b0982d1e8547a8be36ea0086afcc3' -> (Import Result ID: '87fbf21fd90044af487d9e52f0d725ec') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8180c85698c39d5b768ceb2614aaf5d0 DependenciesID=043c0657cccef201e3ac23b97d70c852 StaticDependenciesID=ae430bb71e61c87cc0f6e9509e268e29 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.419014Z
+  Time since last request: 0.000677042 seconds.
+  importAddress: GUID: c610682f354e14e4391f6c8c0361f404 - Path: Assets/_Game/Scripts/Editor/FrozenDepthsPreview.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: c610682f354e14e4391f6c8c0361f404 - Path: Assets/_Game/Scripts/Editor/FrozenDepthsPreview.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: c610682f354e14e4391f6c8c0361f404' -> (Import Result ID: 'cc2a739459c71df84effcab0d981a568') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1feb64a1a3bdd848349addfb00b7d05c DependenciesID=671428b49de3c5d5ec5d00a915d23d8c StaticDependenciesID=363572987bc8c2948e66f1d1b55ffacd 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+Thread 0x16f383000 may have been prematurely finalized
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.732 seconds
+Domain Reload Profiling: 1636ms
+	BeginReloadAssembly (266ms)
+		DisableScriptedObjects (18ms)
+		CreateAndSetChildDomain (47ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (61ms)
+	LoadAllAssembliesAndSetupDomain (552ms)
+		LoadAssemblies (256ms)
+		TypeCache.Refresh (15ms)
+		AnalyzeDomain (127ms)
+			BuildScriptInfoCaches (123ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (732ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (99ms)
+			ProcessInitializeOnLoadAttributes (186ms)
+			ProcessInitializeOnLoadMethodAttributes (40ms)
+		AwakeInstancesAfterBackupRestoration (17ms)
+	Serialization: 117ms
+		Read: 74ms, 281329 bytes
+		Write: 43ms, 282103 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 56 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4752 unused Assets / (9.2 MB). Loaded Objects now: 5802.
+Memory consumption went from 0.72 GB to 0.71 GB.
+Total: 10.128583 ms (FindLiveObjects: 0.601458 ms CreateObjectMapping: 0.144667 ms MarkObjects: 6.656292 ms  DeleteObjects: 2.565542 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.15459Z
+  Time since last request: 1260.74317895900003 seconds.
+  importAddress: GUID: bd0529dd6ef3642cb87666370789b014 - Path: Assets/_Game/Scripts/DungeonMinimap.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: bd0529dd6ef3642cb87666370789b014 - Path: Assets/_Game/Scripts/DungeonMinimap.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: bd0529dd6ef3642cb87666370789b014' -> (Import Result ID: '0ef50ed2ee61da7ffc1a311296157486') in 0.088 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=69beb164f5a25fe0b7c9488e07c56a44 DependenciesID=30bb91b4389d428ccdf7ecdada42f6bb StaticDependenciesID=4f00cff27bf95e98375644c74fd014c8 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.260008Z
+  Time since last request: 0.000175625 seconds.
+  importAddress: GUID: 4cdf652c1df2449828eb12d52526e7a3 - Path: Assets/_Game/Scripts/Editor/FrozenChapterCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 4cdf652c1df2449828eb12d52526e7a3 - Path: Assets/_Game/Scripts/Editor/FrozenChapterCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 4cdf652c1df2449828eb12d52526e7a3' -> (Import Result ID: '63cc60afd091a8e16b410c02610a655f') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1ae81b29552125bc6aab46ca8bf0ef9f DependenciesID=9fd4d9ea84ebedcca115b2f39e735296 StaticDependenciesID=99cbdbe33c14c34aacb1a6e753402154 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.277297Z
+  Time since last request: 0.000749667 seconds.
+  importAddress: GUID: bb2bed2fe38c34fd7af2758adf8e3a85 - Path: Assets/_Game/Scripts/VoltazarBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: bb2bed2fe38c34fd7af2758adf8e3a85 - Path: Assets/_Game/Scripts/VoltazarBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: bb2bed2fe38c34fd7af2758adf8e3a85' -> (Import Result ID: '7d637be10f632fa88e63f31b26190f0c') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=934c624f435b803f114ac3e48c10c314 DependenciesID=eca39a7b0444fdc4a5310b2f210ae37d StaticDependenciesID=2c55333cf312f862cd8fa0603cef1a68 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.296019Z
+  Time since last request: 0.00073725 seconds.
+  importAddress: GUID: 58c50abf7a76800f676273436a3dd75b - Path: Assets/_Game/Scripts/ChapterIntro.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 58c50abf7a76800f676273436a3dd75b - Path: Assets/_Game/Scripts/ChapterIntro.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 58c50abf7a76800f676273436a3dd75b' -> (Import Result ID: 'bf4113df72582c3d5d153f924ae110a3') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2643f3a8529f27f25e61103b4df53fff DependenciesID=358b4be50a05cbd18ae694f61496ee21 StaticDependenciesID=e9e806ea44fc19a40e2ea143a38847cd 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.313585Z
+  Time since last request: 0.000535167 seconds.
+  importAddress: GUID: fcace873867f845be9554367c7899719 - Path: Assets/_Game/Scripts/DungeonInventory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: fcace873867f845be9554367c7899719 - Path: Assets/_Game/Scripts/DungeonInventory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: fcace873867f845be9554367c7899719' -> (Import Result ID: 'fb315952d5a98d68d38160629a6ac891') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ad2a86c9deaded7c37d6d28c3602801e DependenciesID=42b48c42d5e3bc39f833a6985b851356 StaticDependenciesID=ce60f0aa9320f431f43493557d4770ae 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.330929Z
+  Time since last request: 0.000895459 seconds.
+  importAddress: GUID: 7dace4c73af4a414b823f110c513e2f0 - Path: Assets/_Game/Scripts/Editor/StormChapterCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 7dace4c73af4a414b823f110c513e2f0 - Path: Assets/_Game/Scripts/Editor/StormChapterCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 7dace4c73af4a414b823f110c513e2f0' -> (Import Result ID: '4d35d5c0e6a7cfab5262aede9c843799') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e09f651ec6902272ea3d899ac67e0dc6 DependenciesID=41ec26a8bd542833dda4e2e820b1b616 StaticDependenciesID=b2a0afe012c8138788201c266234a632 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.347867Z
+  Time since last request: 0.0004425 seconds.
+  importAddress: GUID: 98805838eb6b5482da5af3bd4b5f37ec - Path: Assets/_Game/Scripts/PrototypeSetup.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 98805838eb6b5482da5af3bd4b5f37ec - Path: Assets/_Game/Scripts/PrototypeSetup.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 98805838eb6b5482da5af3bd4b5f37ec' -> (Import Result ID: 'a833270c99df39bae099bf3c60dae7f2') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=46e576a6c23dbe41d90af299eedb7e07 DependenciesID=063abd664a097ca3b7f23bafbc1f7ce6 StaticDependenciesID=87ddee5d6270a1a0375ccc95d295816b 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.3655Z
+  Time since last request: 0.000839917 seconds.
+  importAddress: GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: b5b3cc999d1104217877bf87257c4ae1' -> (Import Result ID: '09552a4c542f00ea27f81db99a054f78') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5d1583ee422105461b607c4c276c0a63 DependenciesID=138d1f758e82c919dc5cd2df780a58a5 StaticDependenciesID=b431de554b803f81e75fae67f8cb2c11 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.382852Z
+  Time since last request: 0.000613833 seconds.
+  importAddress: GUID: c50d6f99ed185baabe41bd470e24be01 - Path: Assets/_Game/Scripts/NdogSave.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: c50d6f99ed185baabe41bd470e24be01 - Path: Assets/_Game/Scripts/NdogSave.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: c50d6f99ed185baabe41bd470e24be01' -> (Import Result ID: 'ee5d5184a28124de8770fe6554e58124') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=347b629946c1410c41484d24c2c89d25 DependenciesID=d1067f7d5ec03d21f2fe25595ad54fda StaticDependenciesID=25355c25f9e4a1a477328cd9c325bfcb 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.400806Z
+  Time since last request: 0.00093725 seconds.
+  importAddress: GUID: a20fc38ec81d8f7ccf984a2a85a23761 - Path: Assets/_Game/Scripts/ChapterOne.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a20fc38ec81d8f7ccf984a2a85a23761 - Path: Assets/_Game/Scripts/ChapterOne.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a20fc38ec81d8f7ccf984a2a85a23761' -> (Import Result ID: '438b0c8e17dcb94e7bbed4ce6c4cb454') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=20b1a311d6c0cbeb85f2052c4ef4e82c DependenciesID=49fb3b3223d394dbec362a71994893e5 StaticDependenciesID=8d6c26f343930ef02e47c7ddf0430636 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.418216Z
+  Time since last request: 0.000675125 seconds.
+  importAddress: GUID: 0bc61d49961eb4bd4bca3bdcc4958f22 - Path: Assets/_Game/Scripts/StormboundRuins.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 0bc61d49961eb4bd4bca3bdcc4958f22 - Path: Assets/_Game/Scripts/StormboundRuins.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 0bc61d49961eb4bd4bca3bdcc4958f22' -> (Import Result ID: '62c58d5eb6c7a4ba19b22dfdfb784809') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1f5ae6da4d5d93691957bee61e667dec DependenciesID=819369c72522cf3793e52af739cd99c7 StaticDependenciesID=a591730160fb31a81252dcb882b84300 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.435202Z
+  Time since last request: 0.000415667 seconds.
+  importAddress: GUID: f2a73cc1f221f4d3a825d72830296283 - Path: Assets/_Game/Scripts/DungeonPuzzleSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: f2a73cc1f221f4d3a825d72830296283 - Path: Assets/_Game/Scripts/DungeonPuzzleSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: f2a73cc1f221f4d3a825d72830296283' -> (Import Result ID: '303b423df47fbf0f54c2d47a487c1cfb') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=331cda167cebe8a2b10bb9da34c522c0 DependenciesID=5f4e4e5595f5ff13ec2bdf4654b69cc3 StaticDependenciesID=5ca90a5867074f43e42730955d697413 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.452284Z
+  Time since last request: 0.000596042 seconds.
+  importAddress: GUID: a3450cb6109d045adbaa37bbb24f502f - Path: Assets/_Game/Scripts/FireDungeonGenerator.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a3450cb6109d045adbaa37bbb24f502f - Path: Assets/_Game/Scripts/FireDungeonGenerator.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a3450cb6109d045adbaa37bbb24f502f' -> (Import Result ID: 'b05556b723004e719c41dfe6511a883f') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=24b72c3854dbfae4ace6b751c887227c DependenciesID=e870f31c613de30d1fbbb2a64cc01bb6 StaticDependenciesID=1c34e42d4cb0bdb3dc3941d0a163ef5d 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+Thread 0x16f383000 may have been prematurely finalized
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.705 seconds
+Domain Reload Profiling: 1585ms
+	BeginReloadAssembly (238ms)
+		DisableScriptedObjects (13ms)
+		CreateAndSetChildDomain (41ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (15ms)
+	initialDomainReloadingComplete (58ms)
+	LoadAllAssembliesAndSetupDomain (560ms)
+		LoadAssemblies (276ms)
+		TypeCache.Refresh (16ms)
+		AnalyzeDomain (95ms)
+			BuildScriptInfoCaches (92ms)
+	FinalizeReload (706ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (92ms)
+			ProcessInitializeOnLoadAttributes (182ms)
+			ProcessInitializeOnLoadMethodAttributes (37ms)
+		AwakeInstancesAfterBackupRestoration (17ms)
+	Serialization: 104ms
+		Read: 70ms, 281333 bytes
+		Write: 34ms, 282107 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 56 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4752 unused Assets / (9.2 MB). Loaded Objects now: 5804.
+Memory consumption went from 0.73 GB to 0.72 GB.
+Total: 12.058667 ms (FindLiveObjects: 0.628375 ms CreateObjectMapping: 0.145250 ms MarkObjects: 7.714750 ms  DeleteObjects: 3.410500 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:46:18.846952Z
+  Time since last request: 931.37110845799998 seconds.
+  importAddress: GUID: 0dfdf83892a3f42afae35b815204e67d - Path: Assets/_Game/Scripts/MobileActionButton.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 0dfdf83892a3f42afae35b815204e67d - Path: Assets/_Game/Scripts/MobileActionButton.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 0dfdf83892a3f42afae35b815204e67d' -> (Import Result ID: '595c94d0ab54126ab80be55587bcd352') in 0.080 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e7672c5fc4e2566109fa7279bd795350 DependenciesID=259b7ffb4b5da386a122a432e013fec1 StaticDependenciesID=aa3c1c0e68882c18a8c8926fee29184d 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+Thread 0x16f383000 may have been prematurely finalized
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.835 seconds
+Domain Reload Profiling: 2432ms
+	BeginReloadAssembly (769ms)
+		DisableScriptedObjects (12ms)
+		CreateAndSetChildDomain (518ms)
+	RebuildCommonClasses (12ms)
+	RebuildNativeTypeToScriptingClass (19ms)
+	initialDomainReloadingComplete (104ms)
+	LoadAllAssembliesAndSetupDomain (692ms)
+		LoadAssemblies (314ms)
+		TypeCache.Refresh (37ms)
+		AnalyzeDomain (135ms)
+			BuildScriptInfoCaches (130ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (836ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (121ms)
+			ProcessInitializeOnLoadAttributes (209ms)
+			ProcessInitializeOnLoadMethodAttributes (42ms)
+		AwakeInstancesAfterBackupRestoration (19ms)
+	Serialization: 140ms
+		Read: 80ms, 281337 bytes
+		Write: 59ms, 282111 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 56 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4757 unused Assets / (8.3 MB). Loaded Objects now: 5811.
+Memory consumption went from 0.75 GB to 0.74 GB.
+Total: 13.567875 ms (FindLiveObjects: 0.997417 ms CreateObjectMapping: 0.249125 ms MarkObjects: 8.532375 ms  DeleteObjects: 3.526250 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.225339Z
+  Time since last request: 1109.26319087499996 seconds.
+  importAddress: GUID: bd0529dd6ef3642cb87666370789b014 - Path: Assets/_Game/Scripts/DungeonMinimap.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: bd0529dd6ef3642cb87666370789b014 - Path: Assets/_Game/Scripts/DungeonMinimap.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: bd0529dd6ef3642cb87666370789b014' -> (Import Result ID: '0566a739662e5a35781f6cc19e4326fe') in 0.086 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=90a293436b4cff81a051b61d6dd36b75 DependenciesID=2bdbbcff8ab8519bf889c5935578b464 StaticDependenciesID=ee8766be6036ec4dfd892b9213459ecb 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.330454Z
+  Time since last request: 0.000393542 seconds.
+  importAddress: GUID: 58c50abf7a76800f676273436a3dd75b - Path: Assets/_Game/Scripts/ChapterIntro.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 58c50abf7a76800f676273436a3dd75b - Path: Assets/_Game/Scripts/ChapterIntro.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 58c50abf7a76800f676273436a3dd75b' -> (Import Result ID: '0057970fea65900dc3392d8eb853db9d') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a0199d680bac583dff015c1e15e732a9 DependenciesID=e3bd1bab83fb36da21d971a142d99527 StaticDependenciesID=c9e39e2761d30fa195d157ec413092bb 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.349094Z
+  Time since last request: 0.000847334 seconds.
+  importAddress: GUID: fcace873867f845be9554367c7899719 - Path: Assets/_Game/Scripts/DungeonInventory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: fcace873867f845be9554367c7899719 - Path: Assets/_Game/Scripts/DungeonInventory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: fcace873867f845be9554367c7899719' -> (Import Result ID: '2fff06ff0677fa51841087371ac1ec8a') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ac89899f18fd3c9bdbf054ff86eeeaac DependenciesID=01e2fcd2c04b6a188a6541e73e093be8 StaticDependenciesID=0ea8ed435d33f8c1311c87f933cdff7d 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.367851Z
+  Time since last request: 0.001180709 seconds.
+  importAddress: GUID: 33298ac2b889545de99981efa4acd22c - Path: Assets/_Game/Scripts/FrostTintOwner.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 33298ac2b889545de99981efa4acd22c - Path: Assets/_Game/Scripts/FrostTintOwner.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 33298ac2b889545de99981efa4acd22c' -> (Import Result ID: '15eb1c953e18eeb4e1e3275669a7db71') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=533a4e908d910e91e492003aef8171f4 DependenciesID=5b110df1570481bf2469384e2ef0f274 StaticDependenciesID=1c04d72c66277442bc81acd01172219d 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.386095Z
+  Time since last request: 0.000788125 seconds.
+  importAddress: GUID: 9376fdac187814a8e9b85d9bee33d9c6 - Path: Assets/_Game/Scripts/AbyssEpilogue.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 9376fdac187814a8e9b85d9bee33d9c6 - Path: Assets/_Game/Scripts/AbyssEpilogue.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 9376fdac187814a8e9b85d9bee33d9c6' -> (Import Result ID: 'a5c7e7e1f3a8ddd8945e0a4139b19669') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ba19a1b64cf5a812de67267e3848da10 DependenciesID=7e57ae8513518af1459ce2883369ff6e StaticDependenciesID=cbb2bb7a0dfb3f64cc3eb9c53f2d4c1e 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.406905Z
+  Time since last request: 0.001332 seconds.
+  importAddress: GUID: 7dace4c73af4a414b823f110c513e2f0 - Path: Assets/_Game/Scripts/Editor/StormChapterCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 7dace4c73af4a414b823f110c513e2f0 - Path: Assets/_Game/Scripts/Editor/StormChapterCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 7dace4c73af4a414b823f110c513e2f0' -> (Import Result ID: '1529245ae0db42afb6d1dc84c5257a51') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4574f1c3ae53d40faa0d5d15cd0a5947 DependenciesID=51e5b715ca6d49c95bbad9115174ae5a StaticDependenciesID=c16e7d88d17cfd5b5aab42ca93cac552 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.425903Z
+  Time since last request: 0.001514916 seconds.
+  importAddress: GUID: a8c5c3053678f44978bf12a23362d796 - Path: Assets/_Game/Scripts/NdogMainMenu.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a8c5c3053678f44978bf12a23362d796 - Path: Assets/_Game/Scripts/NdogMainMenu.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a8c5c3053678f44978bf12a23362d796' -> (Import Result ID: 'b3b638e04fc0ce77cb531698eb246233') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7aec9146bf63f82e80bd6da0425021fc DependenciesID=00e1417bff7a9a46c13790d833d51f63 StaticDependenciesID=f81e1c9cff6b3b5f182fbe90afa4e780 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.446328Z
+  Time since last request: 0.000788458 seconds.
+  importAddress: GUID: 98805838eb6b5482da5af3bd4b5f37ec - Path: Assets/_Game/Scripts/PrototypeSetup.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 98805838eb6b5482da5af3bd4b5f37ec - Path: Assets/_Game/Scripts/PrototypeSetup.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 98805838eb6b5482da5af3bd4b5f37ec' -> (Import Result ID: '1538a7aa3376c86dac0eec6d6cce246d') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3e57732647056d4559eb696f29d4bb52 DependenciesID=7f4b2c2ce861b87da7269040e0ea3012 StaticDependenciesID=5fefde3b05dbcd91a9e4f4c43023e280 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.466717Z
+  Time since last request: 0.000325417 seconds.
+  importAddress: GUID: 3a33f60f5c8f34182a080cc1d3139a87 - Path: Assets/_Game/Scripts/GoblinAI.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 3a33f60f5c8f34182a080cc1d3139a87 - Path: Assets/_Game/Scripts/GoblinAI.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 3a33f60f5c8f34182a080cc1d3139a87' -> (Import Result ID: 'b35e8a9550748e903474302c2e1cdd3f') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0d180cbaa0222aeedb71f182e2e298f7 DependenciesID=6741785ce3fde54567c6d4e17483f8e8 StaticDependenciesID=810347b883504b0b09dd22334e77d86b 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.487525Z
+  Time since last request: 0.001051667 seconds.
+  importAddress: GUID: a20fc38ec81d8f7ccf984a2a85a23761 - Path: Assets/_Game/Scripts/ChapterOne.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a20fc38ec81d8f7ccf984a2a85a23761 - Path: Assets/_Game/Scripts/ChapterOne.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a20fc38ec81d8f7ccf984a2a85a23761' -> (Import Result ID: '63e6e93b1d595175bc0612adc9473496') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0ad65b12ba59285e9e77b31ad65a6e5b DependenciesID=c6571d221698cf391d7fe061c156f765 StaticDependenciesID=480bb5cf0e2625460c5c423db951328c 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.509874Z
+  Time since last request: 0.00208775 seconds.
+  importAddress: GUID: e299e4fe32d614d8480a851e0b6f58d8 - Path: Assets/_Game/Scripts/Editor/NdogSaveV3Check.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: e299e4fe32d614d8480a851e0b6f58d8 - Path: Assets/_Game/Scripts/Editor/NdogSaveV3Check.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: e299e4fe32d614d8480a851e0b6f58d8' -> (Import Result ID: '43d7fb643212eb17dc270550f17b0164') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=cb233b8cdb09b3f9d502dff82dc2ae7c DependenciesID=a2704fb22f233196a8e64efc781d0e2b StaticDependenciesID=269123a4a3b6b8659496645722875a73 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.529283Z
+  Time since last request: 0.001516791 seconds.
+  importAddress: GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 672e0552744a5380bf6986cc432d8343' -> (Import Result ID: '81ad10cf5a7c3101941db8346ea06641') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=86bb6929311fd3030724b90a7f4cbde3 DependenciesID=f25c924484b471d4a808d27e955587a9 StaticDependenciesID=beca8c81a6c2b1c55d48b7612e13ec1a 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.547725Z
+  Time since last request: 0.001005208 seconds.
+  importAddress: GUID: a3450cb6109d045adbaa37bbb24f502f - Path: Assets/_Game/Scripts/FireDungeonGenerator.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a3450cb6109d045adbaa37bbb24f502f - Path: Assets/_Game/Scripts/FireDungeonGenerator.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a3450cb6109d045adbaa37bbb24f502f' -> (Import Result ID: '0f0e0aff9a24f40fb7930b292e8584e6') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=cad2afab81638e96f690ee6d98e71f87 DependenciesID=f678b54f8f6a9cc095421d928f9e6aa3 StaticDependenciesID=501da91e53f99251a59d5631bc2e0d97 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.568525Z
+  Time since last request: 0.001121583 seconds.
+  importAddress: GUID: 15a5aba9301b9424b9f2d383d55ed577 - Path: Assets/_Game/Scripts/AbyssScenery.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 15a5aba9301b9424b9f2d383d55ed577 - Path: Assets/_Game/Scripts/AbyssScenery.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 15a5aba9301b9424b9f2d383d55ed577' -> (Import Result ID: '3e42bc8db17028395198d1b48734f909') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8917c517c48f37cc0a851b2c6325ac7c DependenciesID=df9a38db588e41e24beeba442cbdd3bc StaticDependenciesID=e945af402acd1d85333d71c54cce80a7 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.592886Z
+  Time since last request: 0.001351625 seconds.
+  importAddress: GUID: 7267e2c993ef04244b6d6632dd1dad59 - Path: Assets/_Game/Scripts/IgnarothBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 7267e2c993ef04244b6d6632dd1dad59 - Path: Assets/_Game/Scripts/IgnarothBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 7267e2c993ef04244b6d6632dd1dad59' -> (Import Result ID: '595f9f02f7e0f7261c7c7d09f22bf566') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=93b7ff8ea7d2afc5d1c4aa73e01f19ba DependenciesID=e00c21ff008f0b528255ad39c9e8f889 StaticDependenciesID=ac15d16e7c44163d7e53d115d60c084b 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.613084Z
+  Time since last request: 0.000747916 seconds.
+  importAddress: GUID: 90e28af14241e4cc991472892659a3d0 - Path: Assets/_Game/Scripts/Editor/AbyssChapterCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 90e28af14241e4cc991472892659a3d0 - Path: Assets/_Game/Scripts/Editor/AbyssChapterCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 90e28af14241e4cc991472892659a3d0' -> (Import Result ID: 'b205cb1bedd50568ba336adf93011a36') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=11f3fdc90954fc60d4e54ba1c2b2ddf5 DependenciesID=2bf4dc8e565ca8db1331200caa13464f StaticDependenciesID=fb3c5e91d3fe5ac5bf09b58d323a52de 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0

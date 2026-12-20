@@ -53,6 +53,7 @@
     <Analyzer Include="/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/TargetingPacks/netstandard2.1/analyzers/dotnet/roslyn4.4/cs/System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets/_Game/Scripts/StormboundRuins.cs" />
     <Compile Include="Assets/_Game/Scripts/VirtualJoystick.cs" />
     <Compile Include="Assets/_Game/Scripts/EmberCampAudio.cs" />
     <Compile Include="Assets/_Game/Scripts/ChapterIntro.cs" />
@@ -70,15 +71,22 @@
     <Compile Include="Assets/_Game/Scripts/DungeonMinimap.cs" />
     <Compile Include="Assets/TutorialInfo/Readme.cs" />
     <Compile Include="Assets/_Game/Scripts/DungeonEnemy.cs" />
+    <Compile Include="Assets/_Game/Scripts/VoltazarBoss.cs" />
     <Compile Include="Assets/_Game/Scripts/CampJourney.cs" />
     <Compile Include="Assets/_Game/Scripts/NdogSave.cs" />
     <Compile Include="Assets/_Game/Scripts/IgnisCare.cs" />
     <Compile Include="Assets/_Game/Scripts/DungeonInventory.cs" />
     <Compile Include="Assets/_Game/Scripts/FireDungeonGenerator.cs" />
+    <Compile Include="Assets/_Game/Scripts/AbyssEpilogue.cs" />
     <Compile Include="Assets/_Game/Scripts/HealthSystem.cs" />
     <Compile Include="Assets/_Game/Scripts/ChapterOne.cs" />
+    <Compile Include="Assets/_Game/Scripts/CryomorBoss.cs" />
+    <Compile Include="Assets/_Game/Scripts/FrostTintOwner.cs" />
     <Compile Include="Assets/_Game/Scripts/IgnarothBoss.cs" />
+    <Compile Include="Assets/_Game/Scripts/AbyssScenery.cs" />
     <Compile Include="Assets/_Game/Scripts/EmberCamp.cs" />
+    <Compile Include="Assets/_Game/Scripts/FrozenDepths.cs" />
+    <Compile Include="Assets/_Game/Scripts/MalgrathBoss.cs" />
     <Compile Include="Assets/_Game/Scripts/FireAltar.cs" />
   </ItemGroup>
   <ItemGroup>

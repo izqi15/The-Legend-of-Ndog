@@ -25807,3 +25807,454 @@ Memory consumption went from 0.60 GB to 0.60 GB.
 Total: 8.118958 ms (FindLiveObjects: 0.564750 ms CreateObjectMapping: 0.148625 ms MarkObjects: 6.387291 ms  DeleteObjects: 0.897375 ms)
 
 Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+Thread 0x173bb7000 may have been prematurely finalized
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.601 seconds
+Domain Reload Profiling: 1307ms
+	BeginReloadAssembly (226ms)
+		DisableScriptedObjects (10ms)
+		CreateAndSetChildDomain (38ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (55ms)
+	LoadAllAssembliesAndSetupDomain (405ms)
+		LoadAssemblies (192ms)
+		TypeCache.Refresh (13ms)
+		AnalyzeDomain (73ms)
+			BuildScriptInfoCaches (70ms)
+	FinalizeReload (601ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			BeforeProcessingInitializeOnLoad (78ms)
+			ProcessInitializeOnLoadAttributes (159ms)
+			ProcessInitializeOnLoadMethodAttributes (33ms)
+		AwakeInstancesAfterBackupRestoration (15ms)
+	Serialization: 90ms
+		Read: 59ms, 281317 bytes
+		Write: 31ms, 282091 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 18 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4713 unused Assets / (5.4 MB). Loaded Objects now: 5825.
+Memory consumption went from 0.61 GB to 0.61 GB.
+Total: 8.145708 ms (FindLiveObjects: 0.541458 ms CreateObjectMapping: 0.373750 ms MarkObjects: 5.629625 ms  DeleteObjects: 1.484750 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:28:56.70499Z
+  Time since last request: 2167.95127616599984 seconds.
+  importAddress: GUID: ddca3c04d21394fd38f09c211a25c726 - Path: Assets/_Game/Scripts/Editor/DragonSwitchPreview.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: ddca3c04d21394fd38f09c211a25c726 - Path: Assets/_Game/Scripts/Editor/DragonSwitchPreview.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: ddca3c04d21394fd38f09c211a25c726' -> (Import Result ID: '5dad5c195a94549c736deb4cb1123212') in 0.066 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=cbf11b3b500502c75fe3c22172e6c184 DependenciesID=4e879ac5857c3d40c09649d2969e0d67 StaticDependenciesID=65e0a59c7668bf2d0e16144c7c9e157f 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+Thread 0x173bb7000 may have been prematurely finalized
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.605 seconds
+Domain Reload Profiling: 1340ms
+	BeginReloadAssembly (229ms)
+		DisableScriptedObjects (11ms)
+		CreateAndSetChildDomain (41ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (51ms)
+	LoadAllAssembliesAndSetupDomain (435ms)
+		LoadAssemblies (215ms)
+		TypeCache.Refresh (14ms)
+		AnalyzeDomain (84ms)
+			BuildScriptInfoCaches (81ms)
+	FinalizeReload (606ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (78ms)
+			ProcessInitializeOnLoadAttributes (150ms)
+			ProcessInitializeOnLoadMethodAttributes (31ms)
+		AwakeInstancesAfterBackupRestoration (13ms)
+	Serialization: 98ms
+		Read: 63ms, 281321 bytes
+		Write: 34ms, 282095 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 18 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4709 unused Assets / (5.6 MB). Loaded Objects now: 5823.
+Memory consumption went from 0.62 GB to 0.62 GB.
+Total: 8.329000 ms (FindLiveObjects: 0.529375 ms CreateObjectMapping: 0.142708 ms MarkObjects: 6.486875 ms  DeleteObjects: 1.044250 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.597214Z
+  Time since last request: 874.834865917 seconds.
+  importAddress: GUID: a8c5c3053678f44978bf12a23362d796 - Path: Assets/_Game/Scripts/NdogMainMenu.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a8c5c3053678f44978bf12a23362d796 - Path: Assets/_Game/Scripts/NdogMainMenu.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a8c5c3053678f44978bf12a23362d796' -> (Import Result ID: 'b5c61ea3decc052c84e5c39178941650') in 0.083 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ef11c2c98df0028085e3e79c01930d58 DependenciesID=f3fe9c8a7f87a194a3fedb864215c62c StaticDependenciesID=eb8d7c92d5361e12762f6bcf3c80dcf2 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.696343Z
+  Time since last request: 0.000132542 seconds.
+  importAddress: GUID: a3450cb6109d045adbaa37bbb24f502f - Path: Assets/_Game/Scripts/FireDungeonGenerator.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a3450cb6109d045adbaa37bbb24f502f - Path: Assets/_Game/Scripts/FireDungeonGenerator.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a3450cb6109d045adbaa37bbb24f502f' -> (Import Result ID: '268b043de933c6b6f07bde622059a362') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9a429a1b5ad39a64ba3af3a243fd3118 DependenciesID=e163a30c621d92801798aeefef0362b8 StaticDependenciesID=4495dc0950b91fd959bb6641af07ea72 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T12:43:31.711438Z
+  Time since last request: 0.00053775 seconds.
+  importAddress: GUID: 72f618c2086e9473babb3f27684fb924 - Path: Assets/_Game/Scripts/DragonCompanion.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 72f618c2086e9473babb3f27684fb924 - Path: Assets/_Game/Scripts/DragonCompanion.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 72f618c2086e9473babb3f27684fb924' -> (Import Result ID: 'a5078777dff11d8a6da4b2d6c537dceb') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ab49fa3096dedadc54c4cf71ec801352 DependenciesID=ec5228ebb22f7a2e8468382d35943777 StaticDependenciesID=22d23603094d99a95561c5bf889681b8 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+Thread 0x173bb7000 may have been prematurely finalized
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.592 seconds
+Domain Reload Profiling: 1403ms
+	BeginReloadAssembly (229ms)
+		DisableScriptedObjects (11ms)
+		CreateAndSetChildDomain (42ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (52ms)
+	LoadAllAssembliesAndSetupDomain (511ms)
+		LoadAssemblies (258ms)
+		TypeCache.Refresh (14ms)
+		AnalyzeDomain (96ms)
+			BuildScriptInfoCaches (93ms)
+	FinalizeReload (593ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			BeforeProcessingInitializeOnLoad (75ms)
+			ProcessInitializeOnLoadAttributes (141ms)
+			ProcessInitializeOnLoadMethodAttributes (33ms)
+		AwakeInstancesAfterBackupRestoration (15ms)
+	Serialization: 92ms
+		Read: 60ms, 281325 bytes
+		Write: 31ms, 282099 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 18 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4711 unused Assets / (4.8 MB). Loaded Objects now: 5827.
+Memory consumption went from 0.63 GB to 0.63 GB.
+Total: 7.871625 ms (FindLiveObjects: 0.517000 ms CreateObjectMapping: 0.121500 ms MarkObjects: 5.922583 ms  DeleteObjects: 1.189542 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:09:46.33031Z
+  Time since last request: 1574.62416616700011 seconds.
+  importAddress: GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: b5b3cc999d1104217877bf87257c4ae1' -> (Import Result ID: '4549b0c974871d2a2d5de61fa16dbf93') in 0.077 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b966365a95c9fad01728056e10a5b55b DependenciesID=ece6e9526185d722173be9a3bd6755f0 StaticDependenciesID=21ab08c95b9e60c526667debb4299d2f 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+Thread 0x173bb7000 may have been prematurely finalized
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.765 seconds
+Domain Reload Profiling: 1652ms
+	BeginReloadAssembly (264ms)
+		DisableScriptedObjects (14ms)
+		CreateAndSetChildDomain (48ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (59ms)
+	LoadAllAssembliesAndSetupDomain (541ms)
+		LoadAssemblies (262ms)
+		TypeCache.Refresh (15ms)
+		AnalyzeDomain (111ms)
+			BuildScriptInfoCaches (102ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (766ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			BeforeProcessingInitializeOnLoad (99ms)
+			ProcessInitializeOnLoadAttributes (187ms)
+			ProcessInitializeOnLoadMethodAttributes (44ms)
+		AwakeInstancesAfterBackupRestoration (18ms)
+	Serialization: 113ms
+		Read: 73ms, 281329 bytes
+		Write: 39ms, 282103 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 18 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4714 unused Assets / (5.0 MB). Loaded Objects now: 5832.
+Memory consumption went from 0.64 GB to 0.64 GB.
+Total: 9.674791 ms (FindLiveObjects: 0.645875 ms CreateObjectMapping: 0.321625 ms MarkObjects: 6.807750 ms  DeleteObjects: 1.755458 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.339471Z
+  Time since last request: 1260.93957004200001 seconds.
+  importAddress: GUID: a8c5c3053678f44978bf12a23362d796 - Path: Assets/_Game/Scripts/NdogMainMenu.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: a8c5c3053678f44978bf12a23362d796 - Path: Assets/_Game/Scripts/NdogMainMenu.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: a8c5c3053678f44978bf12a23362d796' -> (Import Result ID: 'df3834503a8e6dd80f11dbf0d1ed7396') in 0.092 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5314e611988aa43752652ed6699b2d47 DependenciesID=d4133a6709a0c14ae645493d9043b6d1 StaticDependenciesID=31601690b6c6ee21946c268f31f7b8ee 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.450777Z
+  Time since last request: 0.000039292 seconds.
+  importAddress: GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 672e0552744a5380bf6986cc432d8343' -> (Import Result ID: '89a5aed9ff514fd24526f2600fdc723b') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5fdd33cb8dc1883c4b0242f2992a33be DependenciesID=48bf5acb61d2e513d369633a0fb5835b StaticDependenciesID=5a20190300c9f7066a12a00f1adfc010 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:30:47.469674Z
+  Time since last request: 0.000454041 seconds.
+  importAddress: GUID: 72f618c2086e9473babb3f27684fb924 - Path: Assets/_Game/Scripts/DragonCompanion.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 72f618c2086e9473babb3f27684fb924 - Path: Assets/_Game/Scripts/DragonCompanion.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 72f618c2086e9473babb3f27684fb924' -> (Import Result ID: '540e692de06712e461b6d3948be1dd2c') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a66c50c22b62e00560d84cfc18c92bbc DependenciesID=f71038166ec52c1ea5a89d0c014eac07 StaticDependenciesID=8cbd193e77cd86b4bdcb9b0b3a321b47 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+Thread 0x173bb7000 may have been prematurely finalized
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.683 seconds
+Domain Reload Profiling: 1562ms
+	BeginReloadAssembly (241ms)
+		DisableScriptedObjects (13ms)
+		CreateAndSetChildDomain (42ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (63ms)
+	LoadAllAssembliesAndSetupDomain (551ms)
+		LoadAssemblies (269ms)
+		TypeCache.Refresh (16ms)
+		AnalyzeDomain (98ms)
+			BuildScriptInfoCaches (94ms)
+	FinalizeReload (684ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			BeforeProcessingInitializeOnLoad (92ms)
+			ProcessInitializeOnLoadAttributes (172ms)
+			ProcessInitializeOnLoadMethodAttributes (37ms)
+		AwakeInstancesAfterBackupRestoration (16ms)
+	Serialization: 104ms
+		Read: 70ms, 281333 bytes
+		Write: 33ms, 282107 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 18 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4714 unused Assets / (4.7 MB). Loaded Objects now: 5834.
+Memory consumption went from 0.66 GB to 0.65 GB.
+Total: 8.301834 ms (FindLiveObjects: 0.638458 ms CreateObjectMapping: 0.139584 ms MarkObjects: 6.511583 ms  DeleteObjects: 0.870292 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T13:46:18.928499Z
+  Time since last request: 931.43558312499999 seconds.
+  importAddress: GUID: 72f618c2086e9473babb3f27684fb924 - Path: Assets/_Game/Scripts/DragonCompanion.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 72f618c2086e9473babb3f27684fb924 - Path: Assets/_Game/Scripts/DragonCompanion.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 72f618c2086e9473babb3f27684fb924' -> (Import Result ID: '2d6c372c17aa9c9f617760349525f109') in 0.083 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=10fbe45bf63b69a9fd4a79f84c81f9bf DependenciesID=90ba18ecde341f3ff99bd05830f4ece8 StaticDependenciesID=c795f6ee7a59a01fb9a062304542bcff 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Prepare
+AcceleratorClientConnectionCallback - disconnected - :0
+Thread 0x173bb7000 may have been prematurely finalized
+[Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.840 seconds
+Domain Reload Profiling: 2396ms
+	BeginReloadAssembly (740ms)
+		DisableScriptedObjects (13ms)
+		CreateAndSetChildDomain (495ms)
+	RebuildCommonClasses (9ms)
+	RebuildNativeTypeToScriptingClass (17ms)
+	initialDomainReloadingComplete (66ms)
+	LoadAllAssembliesAndSetupDomain (724ms)
+		LoadAssemblies (363ms)
+		TypeCache.Refresh (40ms)
+		AnalyzeDomain (124ms)
+			BuildScriptInfoCaches (117ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (840ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			BeforeProcessingInitializeOnLoad (112ms)
+			ProcessInitializeOnLoadAttributes (203ms)
+			ProcessInitializeOnLoadMethodAttributes (53ms)
+		AwakeInstancesAfterBackupRestoration (23ms)
+	Serialization: 135ms
+		Read: 81ms, 281337 bytes
+		Write: 54ms, 282111 bytes
+WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Unloading 18 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4719 unused Assets / (3.2 MB). Loaded Objects now: 5841.
+Memory consumption went from 0.67 GB to 0.66 GB.
+Total: 11.010792 ms (FindLiveObjects: 0.684792 ms CreateObjectMapping: 0.156250 ms MarkObjects: 7.708667 ms  DeleteObjects: 2.309083 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.320841Z
+  Time since last request: 1109.273552333 seconds.
+  importAddress: GUID: bb2bed2fe38c34fd7af2758adf8e3a85 - Path: Assets/_Game/Scripts/VoltazarBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: bb2bed2fe38c34fd7af2758adf8e3a85 - Path: Assets/_Game/Scripts/VoltazarBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: bb2bed2fe38c34fd7af2758adf8e3a85' -> (Import Result ID: 'c0d8229654d0520f56b36cfd70f5cdef') in 0.100 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5e735d2726a263b3333b433432ef0f88 DependenciesID=78dc3f49186e1a3fc83c7df028d234ee StaticDependenciesID=ca4a3e5083479dbd43ff0cdeaf07125e 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.44184Z
+  Time since last request: 0.000332333 seconds.
+  importAddress: GUID: 64c6c54b8ae354227b7801e7700cc660 - Path: Assets/_Game/Scripts/MalgrathBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 64c6c54b8ae354227b7801e7700cc660 - Path: Assets/_Game/Scripts/MalgrathBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 64c6c54b8ae354227b7801e7700cc660' -> (Import Result ID: '56e8080112c53e91a563836b3547a85a') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=65495d1fc431531d451fee34c3016178 DependenciesID=d3af79afb31be5fd4a4b77805425b8b7 StaticDependenciesID=cd72a358d0d7f3202fa40cac152238e5 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.461818Z
+  Time since last request: 0.000597333 seconds.
+  importAddress: GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: b5b3cc999d1104217877bf87257c4ae1' -> (Import Result ID: 'c4150da48b1c5bd3db185c69a7d7f86a') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=532d188283ef12b8dcc2844959946550 DependenciesID=7e76d2c2487456374d910226a4f2aa72 StaticDependenciesID=10aa103220f0d70f91732a62ec84b978 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.482026Z
+  Time since last request: 0.001140625 seconds.
+  importAddress: GUID: c50d6f99ed185baabe41bd470e24be01 - Path: Assets/_Game/Scripts/NdogSave.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: c50d6f99ed185baabe41bd470e24be01 - Path: Assets/_Game/Scripts/NdogSave.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: c50d6f99ed185baabe41bd470e24be01' -> (Import Result ID: 'a530f3917494722c65d0eb156f8adc5c') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=89042e81b3e234b00cb0526753597a4f DependenciesID=561d75a73fe1f57f0a05ccc047e4f95f StaticDependenciesID=2315512a7e2312c943cca62e860693ef 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.502257Z
+  Time since last request: 0.001141875 seconds.
+  importAddress: GUID: 0bc61d49961eb4bd4bca3bdcc4958f22 - Path: Assets/_Game/Scripts/StormboundRuins.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 0bc61d49961eb4bd4bca3bdcc4958f22 - Path: Assets/_Game/Scripts/StormboundRuins.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 0bc61d49961eb4bd4bca3bdcc4958f22' -> (Import Result ID: 'e7cc9fadb3c1a4fe4fa02c3a51ea8532') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e4cea260562fdbe8b64b298f09a4568a DependenciesID=a28d5eaab9d8abd5d2e428a52c417980 StaticDependenciesID=6a456bc4b77669164abea0e96f1a519e 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.52843Z
+  Time since last request: 0.000898959 seconds.
+  importAddress: GUID: f2a73cc1f221f4d3a825d72830296283 - Path: Assets/_Game/Scripts/DungeonPuzzleSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: f2a73cc1f221f4d3a825d72830296283 - Path: Assets/_Game/Scripts/DungeonPuzzleSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: f2a73cc1f221f4d3a825d72830296283' -> (Import Result ID: '1cf5da3b8a841b07b2cd5c79ace21a1f') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ac21a9cddd3d85f3444ea6e5d3953d8c DependenciesID=17d6c33add6a3b74fd40452ecc2e60ad StaticDependenciesID=d3ebe2dc011332ea6c552818ef7920ff 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.550753Z
+  Time since last request: 0.000728958 seconds.
+  importAddress: GUID: 6f6b0982d1e8547a8be36ea0086afcc3 - Path: Assets/_Game/Scripts/CryomorBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 6f6b0982d1e8547a8be36ea0086afcc3 - Path: Assets/_Game/Scripts/CryomorBoss.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 6f6b0982d1e8547a8be36ea0086afcc3' -> (Import Result ID: 'dd4a042194475c9b477c60367794e803') in 0.003 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6ea99f59cf81c38d436ddf2f1cc84fdb DependenciesID=4e2ea69cabf37fba80e84fce361730af StaticDependenciesID=a0842af766dc0dda8ca6832c39cc707b 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.572665Z
+  Time since last request: 0.001262958 seconds.
+  importAddress: GUID: 7e8e89431ff5e4463a1117ed14b8f0df - Path: Assets/_Game/Scripts/DungeonEnemy.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 7e8e89431ff5e4463a1117ed14b8f0df - Path: Assets/_Game/Scripts/DungeonEnemy.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 7e8e89431ff5e4463a1117ed14b8f0df' -> (Import Result ID: '5f16f027bdebca21cdf335f409587a6b') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7bff75ad7b0598d6345495ecd608e671 DependenciesID=e0d206e000e0e90dd645bb9c9f958081 StaticDependenciesID=4e32072586ada47c8522a7d9159fdc2a 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0
+========================================================================
+Received Import Request.
+  Time of request: 2026-12-20T14:04:48.593665Z
+  Time since last request: 0.000606916 seconds.
+  importAddress: GUID: 72f618c2086e9473babb3f27684fb924 - Path: Assets/_Game/Scripts/DragonCompanion.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
+Importing 'GUID: 72f618c2086e9473babb3f27684fb924 - Path: Assets/_Game/Scripts/DragonCompanion.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
+Imported 'GUID: 72f618c2086e9473babb3f27684fb924' -> (Import Result ID: '53cb8171aff1c95c10904cc0aad684ee') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9b46d5f0dbc90bbb1f8cff70287d939d DependenciesID=a9b09ac745348bfb54c821fe59fb543c StaticDependenciesID=c5b733d29fdbb3fd73447f7c3aec6332 
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 0

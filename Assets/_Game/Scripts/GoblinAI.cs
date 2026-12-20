@@ -48,7 +48,7 @@ public class GoblinAI : DungeonEnemy
     private Vector3 diveTarget;
     private bool struck;
 
-    public void InitializeGuard(Transform target, MeshCollider floor, Foe species)
+    public void InitializeGuard(Transform target, MeshCollider floor, Foe species, float healthScale=1f)
     {
         guardFloor = floor;
         kind = species;
@@ -67,6 +67,7 @@ public class GoblinAI : DungeonEnemy
             attackCooldown = 2.1f;
             expReward = 60;
         }
+        maxHealth*=Mathf.Max(1f,healthScale);
         Initialize(target);
     }
 
@@ -154,7 +155,7 @@ public class GoblinAI : DungeonEnemy
                 else if (distance > attackRange)
                 {
                     movement =
-                        direction.normalized * moveSpeed;
+                        direction.normalized * moveSpeed * MoveFactor;
                 }
                 else if (attackTimer <= 0f)
                 {
@@ -171,7 +172,7 @@ public class GoblinAI : DungeonEnemy
                     patrolSide *= -1f;
                 else
                 {
-                    movement = route.normalized * (moveSpeed * 0.42f);
+                    movement = route.normalized * (moveSpeed * 0.42f * MoveFactor);
                     transform.rotation = Quaternion.Slerp(transform.rotation,
                         Quaternion.LookRotation(route), 1f - Mathf.Exp(-6f * dt));
                 }
@@ -249,7 +250,7 @@ public class GoblinAI : DungeonEnemy
         Vector3 diff = goal-transform.position;
         diff.y = 0;
         if (diff.sqrMagnitude > .001f) transform.rotation = Quaternion.LookRotation(diff);
-        Vector3 step = Vector3.ClampMagnitude(diff,speed*dt);
+        Vector3 step = Vector3.ClampMagnitude(diff,speed*MoveFactor*dt);
         Vector3 probe = transform.position + step + transform.forward*.45f;
         if (guardFloor.Raycast(new Ray(probe+Vector3.up*2,Vector3.down),out var hit,4) && hit.normal.y>.7f)
             controller.Move(step + Vector3.up*(home.y-transform.position.y));

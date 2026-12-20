@@ -75,6 +75,21 @@ public class DungeonMinimap : MonoBehaviour
         layout = GetComponent<FireDungeonGenerator>();
         puzzle = GetComponent<DungeonPuzzleSystem>();
         battle = GetComponent<CombatSystem>();
+        if(GetComponent<CampJourney>().Stage.Frozen)
+        {
+            platformColor=new Color(.32f,.59f,.76f);
+            bridgeColor=new Color(.76f,.93f,1f);
+        }
+        if(GetComponent<CampJourney>().Stage.Storm)
+        {
+            platformColor=new Color(.47f,.39f,.62f);
+            bridgeColor=new Color(.95f,.71f,.29f);
+        }
+        if(GetComponent<CampJourney>().Stage.Abyss)
+        {
+            platformColor=new Color(.43f,.33f,.52f);
+            bridgeColor=new Color(1,.38f,.45f);
+        }
         dungeonScale = 1;
         Vector2 min = Vector2.zero, max = Vector2.zero;
         for (int i=0; i<layout.SurfaceCount; i++)
@@ -168,7 +183,7 @@ public class DungeonMinimap : MonoBehaviour
         mapTexture.SetPixels(pixels);
 
         for (int i=0; i<layout.SurfaceCount; i++)
-            FillPolygon(layout.Outline(i), i == 2 ? bridgeColor : platformColor);
+            FillPolygon(layout.Outline(i), (i == 2 || i == 4) ? bridgeColor : platformColor);
 
         mapTexture.Apply(false, false);
     }
@@ -421,13 +436,17 @@ public class DungeonMinimap : MonoBehaviour
             if (foe != null && !foe.Health.IsDead) Mark(mapRect,foe.transform.position,Color.red,7);
         foreach (var a in puzzle.Torches)
             if (!a.IsActivated) Mark(mapRect,a.transform.position,Color.yellow,8);
+        var storm=GetComponent<StormboundRuins>();
+        if(storm && storm.MarkTarget) Mark(mapRect,storm.Target,storm.Marker,10);
+        var ice=GetComponent<FrozenDepths>();
+        if(ice && ice.HasObjective) Mark(mapRect,ice.Objective,ice.Marker,10);
         Mark(mapRect,puzzle.ExitPosition,puzzle.GateUnlocked ? Color.green : Color.white,9);
         Vector3 at = player.position;
         Mark(mapRect,at,Color.black,12);
         Mark(mapRect,at,playerColor,9);
         Mark(mapRect,at+player.forward*(span*.045f),playerColor,4);
         GUI.Label(new Rect(x+5,y+mapHeight-23,mapWidth-10,18),
-            "Merah  Musuh    Kuning  Obor",footerStyle);
+            storm ? "Merah  Musuh    Emas  Petir" : ice ? "Merah  Musuh    Biru  Es" : "Merah  Musuh    Kuning  Obor",footerStyle);
 
         GUI.matrix = oldMatrix;
         GUI.color = oldColor;

@@ -6,6 +6,8 @@ using System.Collections.Generic;
 public class DungeonPuzzleSystem : MonoBehaviour
 {
     private ChapterOne stage;
+    private FrozenDepths ice;
+    private StormboundRuins storm;
     private CombatSystem battle;
     private CampJourney journey;
     private float elapsed;
@@ -119,7 +121,27 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
         journey = GetComponent<CampJourney>();
         stage = journey.Stage;
+        if(stage.Frozen)
+        {
+            ice=GetComponent<FrozenDepths>();
+            ice.Bind(target);
+            stoneMaterial.color=new Color(.28f,.46f,.64f);
+            corridorMaterial.color=new Color(.14f,.25f,.42f);
+            floorMaterial.color=new Color(.42f,.66f,.81f);
+            runeMaterial.color=Color.cyan;
+            runeMaterial.SetColor("_EmissionColor",new Color(.17f,1.4f,1.75f));
+        }
         battle = GetComponent<CombatSystem>();
+        if(stage.RuinsLayout)
+        {
+            storm=GetComponent<StormboundRuins>();
+            storm.Bind(target);
+            stoneMaterial.color=new Color(.31f,.24f,.43f);
+            corridorMaterial.color=new Color(.19f,.13f,.32f);
+            metalMaterial.color=new Color(.38f,.25f,.09f);
+            runeMaterial.color=new Color(1,.72f,.1f);
+            runeMaterial.SetColor("_EmissionColor",new Color(2,1.2f,.08f));
+        }
         for (int i=0; i<stage.Altars.Length; i++)
         {
             ChapterOne.Point at = stage.Altars[i];
@@ -132,18 +154,23 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
     private void SpawnBoss()
     {
-        var boss = IgnarothBoss.Spawn(transform, gateRoot, player);
+        DungeonEnemy boss;
+        if(stage.Malgrath) boss=MalgrathBoss.Spawn(transform,player);
+        else if(stage.Voltazar) boss=VoltazarBoss.Spawn(transform,player);
+        else if(stage.Cryomor) boss=CryomorBoss.Spawn(transform,player);
+        else boss=IgnarothBoss.Spawn(transform,gateRoot,player);
         if (boss != null)
         {
             GetComponent<CombatSystem>().RegisterBoss(boss);
             boss.Health.OnDeath += _ =>
             {
                 bossDefeated = true;
-                ShowNotification(GetComponent<CampJourney>().Replay ? "IGNAROTH DEFEATED!" : "IGNAROTH DEFEATED!  +200 EXP");
+                ShowNotification(stage.Name+" kalah!"+(journey.Replay ? "" : "  +200 EXP"));
+                if((stage.Cryomor || stage.Voltazar || stage.Malgrath) && !playerHealth.IsDead) UnlockGate();
             };
         }
 
-        else Debug.LogError("Cannot start the Ignaroth encounter.");
+        else Debug.LogError("Cannot start "+stage.Name);
     }
 
     private void UpdateTutorial()
@@ -183,7 +210,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
         if (levelCompleted) return;
 
         UpdateTutorial();
-        if (!gateUnlocked && stage.CanExit(RemainingEnemies, ActivatedAltars, bossDefeated))
+        if (!gateUnlocked && (!stage.Frozen || ice.Solved) && (!stage.RuinsLayout || storm.Solved) && stage.CanExit(RemainingEnemies, ActivatedAltars, bossDefeated))
             UnlockGate();
 
         if (Victory && !autoReturnTried && !battle.HasLoot && Time.time > bossDownAt + 1.6f)
@@ -415,7 +442,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
         // Face the incoming player.
         gateRoot.localRotation =
-            Quaternion.Euler(0f, stage.Direction == 0 ? 180f : -90f * stage.Direction, 0f);
+            Quaternion.Euler(0f, stage.ExitDirection == 0 ? 180f : -90f * stage.ExitDirection, 0f);
 
         gateRoot.localScale = Vector3.one;
 
@@ -539,7 +566,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
             lightObject.AddComponent<Light>();
 
         gateLight.type = LightType.Point;
-        gateLight.color = new Color(1f, 0.2f, 0.025f);
+        gateLight.color = stage.Abyss ? new Color(1,.09f,.27f) : stage.RuinsLayout ? new Color(.66f,.43f,1) : stage.Frozen ? Color.cyan : new Color(1f, 0.2f, 0.025f);
         gateLight.intensity = 3f;
         gateLight.range = 8f;
         gateLight.shadows = LightShadows.None;
@@ -777,7 +804,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
         fireLight.type = LightType.Point;
 
         fireLight.color =
-            new Color(1f, 0.24f, 0.025f);
+            stage.Abyss ? new Color(1,.09f,.27f) : stage.RuinsLayout ? new Color(.66f,.43f,1) : stage.Frozen ? Color.cyan : new Color(1f, 0.24f, 0.025f);
 
         fireLight.intensity = fireIntensity;
         fireLight.range = fireRange;
@@ -924,6 +951,9 @@ public class DungeonPuzzleSystem : MonoBehaviour
         gateLight.intensity = 6f;
 
         if (!stage.IsBoss) ShowNotification("Gerbang terbuka. Ikuti tanda hijau di peta.");
+        else if(stage.Malgrath) { if(journey.Replay || journey.Profile.completed==20) ShowNotification("Malgrath tumbang."); }
+        else if(stage.Voltazar) { if(journey.Replay || journey.Profile.completed==15) ShowNotification("Voltazar tumbang. Kembali ke Camp."); }
+        else if (stage.Cryomor) { if(journey.Replay || journey.Profile.completed==10) ShowNotification("Cryomor tumbang. Kembali ke Camp."); }
         else if (!journey.Replay && journey.Profile.fireCleared)
             ShowNotification("Ignaroth tumbang! Ambil loot untuk kembali ke Camp.");
 
@@ -1069,6 +1099,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
     private void OnGUI()
     {
+        if(levelCompleted && stage.Malgrath) return;
         if (!initialized)
             return;
 
@@ -1116,17 +1147,22 @@ public class DungeonPuzzleSystem : MonoBehaviour
             new Color(0.04f, 0.025f, 0.015f, 0.92f)
         );
 
-        GUI.Label(new Rect(x+12,y+8,250,26),"LEVEL " + stage.Number + "   /   5",title);
+        GUI.Label(new Rect(x+12,y+8,250,26),stage.Abyss ? "THE FINAL ABYSS   /   "+stage.Number : stage.RuinsLayout ? "STORMBOUND RUINS   /   "+stage.Number : stage.Frozen ? "THE FROZEN DEPTHS   /   "+stage.Number : "LEVEL " + stage.Number + "   /   5",title);
         GUI.Label(new Rect(x+12,y+35,250,22),stage.Name,text);
-        string goal = stage.IsBoss ? (bossDefeated ? "Ignaroth kalah" : "Hindari cincin serangan Ignaroth") :
+        string goal = stage.RuinsLayout ? storm.Goal : stage.Frozen ? ice.Goal : stage.IsBoss ? (bossDefeated ? "Ignaroth kalah" : "Hindari cincin serangan Ignaroth") :
             battle.FirstRoomLeft > 0 ? "Kalahkan penjaga jembatan" :
             RemainingEnemies > 0 ? "Bersihkan ruang kedua" :
             !gateUnlocked ? "Gunakan IGNIS (E) di dekat obor" :
             battle.HasLoot ? "Ambil loot sebelum keluar" : "Masuki gerbang hijau";
         GUI.Label(new Rect(x+12,y+62,250,22),goal,text);
         string counts = "Musuh tersisa  " + RemainingEnemies;
+        if(stage.RuinsLayout) counts=storm.Detail;
+        if (stage.Frozen) counts=ice.Detail;
         if (altars.Count > 0) counts += "     Obor  " + ActivatedAltars + "/" + TotalAltars;
-        if (stage.IsBoss) counts = bossDefeated ? "Ambil loot sebelum keluar" : "DODGE / Q saat cincin membesar";
+        if(stage.Malgrath) counts=bossDefeated ? "Abyss tersegel" : "Hindari tanda merah";
+        else if(stage.Voltazar) counts=bossDefeated ? "Chapter 3 selesai" : "Q / DODGE untuk menghindar";
+        else if (stage.Cryomor) counts = bossDefeated ? "Chapter 2 selesai" : "Q / DODGE untuk menghindar";
+        else if (stage.IsBoss) counts = bossDefeated ? "Ambil loot sebelum keluar" : "DODGE / Q saat cincin membesar";
         if (journey.Replay && gateUnlocked) counts = "Latihan tanpa hadiah";
         GUI.Label(new Rect(x+12,y+89,250,22),counts,text);
         text.normal.textColor = gateUnlocked ? Color.green : new Color(1,.6f,.24f);
@@ -1181,7 +1217,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
                     width,
                     65f
                 ),
-                journey.Replay ? "LATIHAN SELESAI" : stage.IsBoss ? "CHAPTER 1 SELESAI" : "LEVEL " + stage.Number + " SELESAI",
+                journey.Replay ? "LATIHAN SELESAI" : stage.Voltazar ? "CHAPTER 3 SELESAI" : stage.Cryomor ? "CHAPTER 2 SELESAI" : stage.IsBoss ? "CHAPTER 1 SELESAI" : "LEVEL " + stage.Number + " SELESAI",
                 complete
             );
 
@@ -1196,7 +1232,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
                     width,
                     35f
                 ),
-                stage.IsBoss ? "Api Ignaroth padam. Ignis menuntunmu kembali ke perkemahan." : stage.Name,
+                stage.Voltazar ? "Voltazar tumbang. Langit di atas reruntuhan kembali tenang." : stage.Cryomor ? "Cryomor tumbang. Badai di kedalaman es mereda." : stage.IsBoss ? "Api Ignaroth padam. Ignis menuntunmu kembali ke perkemahan." : stage.Name,
                 text
             );
 
@@ -1207,7 +1243,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
                     width,
                     35f
                 ),
-                stage.IsBoss || journey.Replay ? "Menuju Ember Camp..." : "Berikutnya   /   " + ChapterOne.For(stage.Number+1).Name,
+                stage.IsBoss || stage.Frozen || stage.RuinsLayout || journey.Replay ? "Menuju Ember Camp..." : "Berikutnya   /   " + ChapterOne.For(stage.Number+1).Name,
                 text
             );
         }
