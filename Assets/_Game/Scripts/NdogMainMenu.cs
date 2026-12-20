@@ -361,7 +361,7 @@ public sealed class NdogMainMenu : MonoBehaviour
         if(profile.completed>=15 && profile.completed<20)
             status.text="The Final Abyss   /   Level "+(profile.completed+1)+" tersedia";
         if(profile.completed==20) status.text="Petualangan selesai   /   Ember Camp dan replay";
-        if (profile.HasPendingLoot) status.text="Ember Camp   /   Loot Ignaroth tersedia";
+        if (profile.HasPendingLoot) status.text="Ember Camp   /   Loot "+ChapterOne.For(profile.completed).Name+" tersedia";
         if (reader.Recovered) status.text+="  (cadangan)";
         play.interactable=true;
     }

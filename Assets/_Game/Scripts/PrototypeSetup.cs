@@ -327,12 +327,12 @@ public class PrototypeSetup : MonoBehaviour
 
         // Mobile input
         Vector2 mobileMove = MobileInput.Move;
-        // Change response at partial deflection, keeping full travel at full speed.
-        if (mobileMove.sqrMagnitude > 0f && stickResponse != 1f)
-            mobileMove = mobileMove.normalized * Mathf.Pow(mobileMove.magnitude, 1f / stickResponse);
-
-        horizontal += mobileMove.x;
-        vertical += mobileMove.y;
+        bool usingStick=horizontal==0 && vertical==0;
+        if(usingStick)
+        {
+            horizontal=mobileMove.x;
+            vertical=mobileMove.y;
+        }
 
         bool mobileJump = MobileInput.ConsumeJump();
         bool mobileDodge = MobileInput.ConsumeDodge();
@@ -345,12 +345,12 @@ public class PrototypeSetup : MonoBehaviour
             1f
         );
 
-        // Running
-        bool isRunning =
-            keyboardRun || MobileInput.RunHeld;
-
-        float speed =
-            isRunning ? runSpeed : walkSpeed;
+        float speed=keyboardRun || MobileInput.RunHeld ? runSpeed : walkSpeed;
+        if(usingStick && !keyboardRun && !MobileInput.RunHeld)
+        {
+            speed=VirtualJoystick.Speed(mobileMove.magnitude,stickResponse,walkSpeed,runSpeed);
+            moveDirection=moveDirection.normalized;
+        }
 
         // Ground check
         bool isGrounded = controller.isGrounded;

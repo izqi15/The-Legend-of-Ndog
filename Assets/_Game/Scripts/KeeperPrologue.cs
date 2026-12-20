@@ -252,9 +252,7 @@ public sealed class KeeperPrologue : MonoBehaviour
 
     private Vector2 InputDirection()
     {
-        Vector2 direction=MobileInput.Move;
-        if (direction.sqrMagnitude>.0001f)
-            direction=direction.normalized*Mathf.Pow(direction.magnitude,1f/NdogMainMenu.Sensitivity);
+        Vector2 direction=Vector2.zero;
         var k=Keyboard.current;
         if (k!=null)
         {
@@ -263,7 +261,9 @@ public sealed class KeeperPrologue : MonoBehaviour
             if (k.aKey.isPressed || k.leftArrowKey.isPressed) direction.x--;
             if (k.dKey.isPressed || k.rightArrowKey.isPressed) direction.x++;
         }
-        return Vector2.ClampMagnitude(direction,1f);
+        if(direction.sqrMagnitude>0) return direction.normalized;
+        Vector2 stick=MobileInput.Move;
+        return stick.normalized*VirtualJoystick.Speed(stick.magnitude,NdogMainMenu.Sensitivity,1f,1.55f);
     }
 
     static float GroundDistance(Vector3 a,Vector3 b)
@@ -701,3 +701,4 @@ public sealed class KeeperPrologue : MonoBehaviour
         }
     }
 }
+

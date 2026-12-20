@@ -443,14 +443,6 @@ public class MobileControlsUI : MonoBehaviour
             CreateActionButton("GANTI",bottomRight,new Vector2(-300f,377f),
                 actionButtonSize,MobileActionButton.ActionType.SwitchDragon);
 
-        // Run
-        CreateActionButton(
-            "RUN",
-            Vector2.zero,
-            new Vector2(355f, 90f),
-            95f,
-            MobileActionButton.ActionType.Run
-        );
     }
 
     // =====================================================

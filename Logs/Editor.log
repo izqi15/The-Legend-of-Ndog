@@ -314910,3 +314910,964 @@ Total: 26.036958 ms (FindLiveObjects: 0.636083 ms CreateObjectMapping: 0.134167 
 Serialization during ExitPlayMode: 7.49 ms / 79.8 KB (read 7.12 ms / 79.8 KB, write 0.37 ms / 0.0 KB)
 2026-12-20 21:11:00.574 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc181d38e0 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
 Asset Pipeline Refresh (id=d0b339d58a6ff44ce8b67e22b20eeb81): Total: 0.165 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Asset Pipeline Refresh (id=3a1352a21a2504999a14f54e3b9418c1): Total: 0.064 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Asset Pipeline Refresh (id=737cf4daba21b4b1c8533cd78041de92): Total: 0.066 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+[Licensing::Client] Successfully resolved entitlement details
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /Users/issa/The legend of Ndog
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet "/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/200b0aE.dag.json" "Library/Bee/200b0aE-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+ExitCode: 4 Duration: 0s243ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/200b0aE-inputdata.json
+[524/681    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (0.20 seconds), 1 items updated, 521 evaluatedWorkingDir: /Users/issa/The legend of Ndog
+
+ExitCode: 0 Duration: 1s13ms
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --dagfilejson="Library/Bee/200b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: /Users/issa/The legend of Ndog
+ExitCode: 0 Duration: 2s721ms
+Finished compiling graph: 684 nodes, 12961 flattened edges (11189 ToBuild, 104 ToUse), maximum node priority 755
+[374/681    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.rsp
+[375/681    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.rsp
+[528/681    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[673/681    2s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll (+2 others)
+[674/681    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll, with 146 defines and 337 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[675/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[676/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[677/681    0s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[678/681    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll, with 144 defines and 358 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[679/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+[680/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+*** Tundra build success (2.69 seconds), 11 items updated, 681 evaluated
+Total cache size 54056256
+Total cache size after purge 54056256, took 00:00:00.0406511
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+Thread 0x17ec93000 may have been prematurely finalized
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+2026-12-20 21:25:53.164 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc168a0d20 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.203 seconds
+Domain Reload Profiling: 3264ms
+	BeginReloadAssembly (576ms)
+		DisableScriptedObjects (61ms)
+		CreateAndSetChildDomain (242ms)
+	RebuildCommonClasses (11ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (61ms)
+	LoadAllAssembliesAndSetupDomain (395ms)
+		LoadAssemblies (132ms)
+		TypeCache.Refresh (14ms)
+		AnalyzeDomain (99ms)
+			BuildScriptInfoCaches (92ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (2205ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (140ms)
+			ProcessInitializeOnLoadAttributes (299ms)
+			ProcessInitializeOnLoadMethodAttributes (104ms)
+		AwakeInstancesAfterBackupRestoration (911ms)
+	Serialization: 356ms
+		Read: 291ms, 2068800 bytes
+		Write: 64ms, 2258268 bytes
+Serialization during DomainReload: 356.43 ms / 4225.7 KB (read 291.96 ms / 2020.3 KB, write 64.47 ms / 2205.3 KB)
+
+Asset Pipeline Refresh (id=4bf4764ae2bac4b52b45d6a02813a93f): Total: 8.748 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=2860 ms
+		Asset DB Callback time: managed=392 ms, native=12 ms
+		Scripting: domain reloads=1, domain reload time=1117 ms, compile time=2 ms, other=0 ms
+		Serialization: total=372.948 ms / 4479.3 KB (read=291.965 ms / 2020.3 KB, write=80.983 ms / 2458.9 KB)
+		Project Asset Count: scripts=1056, non-scripts=2256
+		Asset File Changes: new=5, changed=7, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokePackagesCallback: 0.947ms
+	ApplyChangesToAssetFolders: 0.197ms
+	Scan: 231.622ms
+	Collect global state as custom dependencies: 3.754ms
+	ProcessAssetsWithTransientArtifactChanges: 4.171ms
+	CategorizeAssets: 115.494ms
+	CompileScripts: 1.891ms
+	ImportOutOfDateAssets: 2263.544ms (2212.738ms without children)
+		CollectScriptTypesHashes: 3.691ms
+		ReloadNativeAssets: 44.958ms
+		UnloadImportedAssets: 0.200ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.528ms
+		ImportSchedulerStart: 5.092ms
+	PostProcessAllAssets: 390.602ms
+		PostProcessCallbackCreateDeferredMaterials 0.603ms
+		XRBuildSystem.XRAssetImported 0.111ms
+		MonoPostProcessAllAssets: 388.034ms
+			SyncVS.PostprocessSyncProject 313.438ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 28.212ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 17.948ms
+			AssetChangedListener.OnPostprocessAllAssets 3.967ms
+			AssetPostprocessor.OnPostprocessAllAssets 3.127ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.251ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.180ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.156ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.913ms
+			ResourceTableCollectionPostprocessor.OnPostprocessAllAssets 0.726ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.615ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.460ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.447ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.390ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.331ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.296ms
+			RoslynAnalyzerAssetWatcher.OnPostprocessAllAssets 0.284ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.263ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.256ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.246ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.246ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.214ms
+			PostProcessor.OnPostprocessAllAssets 0.207ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.194ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.190ms
+			AssetEvents.OnPostprocessAllAssets 0.166ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.164ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.145ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.137ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.128ms
+			Postprocessor.OnPostprocessAllAssets 0.127ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.115ms
+			TextCoreAssetPostprocessor.OnPostprocessAllAssets 0.113ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.109ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.089ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.076ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.066ms
+	PostAssetChangesProfiler: 7.222ms
+	PersistCurrentRevisions: 0.111ms
+	GenerateScriptTypeHashes: 48.716ms
+	GenerateScriptTypeSerializationHashes: 53.300ms
+	Untracked: 1204.218ms
+
+[Licensing::Client] Successfully resolved entitlement details
+2026-12-20 21:25:55.516 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc181d2120 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+2026-12-20 21:25:56.420 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc1a6cb980 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+[Worker0] Imported GUID: 58c50abf7a76800f676273436a3dd75b - Path: Assets/_Game/Scripts/ChapterIntro.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '3fbaf86a139c01bbd3fa2a0ca5a4f430') in 0.094385833 seconds
+[Worker0] Imported GUID: a76f54a24d77c4da0a5f0d0a8466e21d - Path: Assets/_Game/Scripts/KeeperLines.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '4d373dbf37eadda5273a2876826e7b36') in 0.017324417 seconds
+[Worker0] Imported GUID: 781cc14ff41e54709ba3601afcc75528 - Path: Assets/_Game/Scripts/Editor/GuidePreview.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'a8ce17e1a21b59c906509aab8802188a') in 0.016231959 seconds
+[Worker0] Imported GUID: 94033aa8fa1ee4df3820536126d2b80c - Path: Assets/_Game/Scripts/CampGuide.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '9e6609389640f6c5b0790bdedaed10eb') in 0.017956083 seconds
+[Worker0] Imported GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '2ea04b9a27b7e90d23f60ea22aaee68d') in 0.016542542 seconds
+[Worker0] Imported GUID: f472a6b00a87b49cb9b8d43efcd6726e - Path: Assets/_Game/Scripts/KeeperDialogue.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '4911f95c038efc9385a2b841f0668a79') in 0.015779 seconds
+[Worker1] Imported GUID: f392755072127452399976a9b98eae9c - Path: Assets/_Game/Scripts/StoryPortrait.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '9256a110335e25d0262e4e35d32be52f') in 0.101483542 seconds
+Entering Playmode with Reload Domain disabled.
+If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            4.620 ms
+	Integration:            82.717 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.005 ms
+	Total Operation Time:   87.344 ms
+Serialization during EnterPlayMode: 5.29 ms / 2054.6 KB (read 4.42 ms / 2051.8 KB, write 0.87 ms / 2.8 KB)
+[MobileControlsUI] Virtual joystick created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateJoystick () (at Assets/_Game/Scripts/MobileControlsUI.cs:392)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:121)
+PrototypeSetup:BuildAdventure (CampJourney) (at Assets/_Game/Scripts/PrototypeSetup.cs:105)
+PrototypeSetup:StartAdventure () (at Assets/_Game/Scripts/PrototypeSetup.cs:67)
+NdogMainMenu/<Enter>d__66:MoveNext () (at Assets/_Game/Scripts/NdogMainMenu.cs:382)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 392)
+
+[MobileControlsUI] Mobile controls initialized successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:128)
+PrototypeSetup:BuildAdventure (CampJourney) (at Assets/_Game/Scripts/PrototypeSetup.cs:105)
+PrototypeSetup:StartAdventure () (at Assets/_Game/Scripts/PrototypeSetup.cs:67)
+NdogMainMenu/<Enter>d__66:MoveNext () (at Assets/_Game/Scripts/NdogMainMenu.cs:382)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 128)
+
+Thread 0x41d9b7000 may have been prematurely finalized
+Unloading 14 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            2.489 ms
+	Integration:            30.499 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.012 ms
+	Total Operation Time:   33.002 ms
+Unloading 43 unused Assets / (13.4 MB). Loaded Objects now: 7188.
+Memory consumption went from 0.52 GB to 0.51 GB.
+Total: 35.782542 ms (FindLiveObjects: 0.584292 ms CreateObjectMapping: 0.067833 ms MarkObjects: 32.091541 ms  DeleteObjects: 2.834875 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+Serialization during ExitPlayMode: 4.64 ms / 51.3 KB (read 4.33 ms / 51.3 KB, write 0.31 ms / 0.0 KB)
+2026-12-20 21:26:25.558 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc178ea9e0 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+Asset Pipeline Refresh (id=1b0e4c964b07647b8ae42e7ae7f9a5f6): Total: 0.085 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+2026-12-20 21:26:27.945 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc1a6c92c0 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+Asset Pipeline Refresh (id=4c57b01c0318c4f9f9b209022af2851d): Total: 0.060 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Thread 0x17a37f000 may have been prematurely finalized
+Entering Playmode with Reload Domain disabled.
+If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.828 ms
+	Integration:            55.584 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.018 ms
+	Total Operation Time:   56.431 ms
+[MobileControlsUI] Input System UI module created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateEventSystem () (at Assets/_Game/Scripts/MobileControlsUI.cs:202)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:83)
+PrototypeSetup:BuildAdventure (CampJourney) (at Assets/_Game/Scripts/PrototypeSetup.cs:105)
+PrototypeSetup:StartAdventure () (at Assets/_Game/Scripts/PrototypeSetup.cs:67)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:51)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 202)
+
+[MobileControlsUI] Virtual joystick created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateJoystick () (at Assets/_Game/Scripts/MobileControlsUI.cs:392)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:121)
+PrototypeSetup:BuildAdventure (CampJourney) (at Assets/_Game/Scripts/PrototypeSetup.cs:105)
+PrototypeSetup:StartAdventure () (at Assets/_Game/Scripts/PrototypeSetup.cs:67)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:51)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 392)
+
+[MobileControlsUI] Mobile controls initialized successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:128)
+PrototypeSetup:BuildAdventure (CampJourney) (at Assets/_Game/Scripts/PrototypeSetup.cs:105)
+PrototypeSetup:StartAdventure () (at Assets/_Game/Scripts/PrototypeSetup.cs:67)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:51)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 128)
+
+Serialization during EnterPlayMode: 1.34 ms / 6.5 KB (read 0.58 ms / 3.6 KB, write 0.75 ms / 2.8 KB)
+Unloading 11 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 2.392709 ms
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            1.666 ms
+	Integration:            30.957 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       11.066 ms
+	Total Operation Time:   43.691 ms
+Unloading 105 unused Assets / (13.9 MB). Loaded Objects now: 7321.
+Memory consumption went from 0.51 GB to 504.6 MB.
+Total: 43.071042 ms (FindLiveObjects: 0.647708 ms CreateObjectMapping: 0.077000 ms MarkObjects: 41.738708 ms  DeleteObjects: 0.405750 ms)
+
+Reduced additional punctual light shadows resolution by 2 to make 6 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEngine.Rendering.Universal.Internal.AdditionalLightsShadowCasterPass:SetupShadowPassMode (UnityEngine.Rendering.Universal.UniversalRenderingData,UnityEngine.Rendering.Universal.UniversalCameraData,UnityEngine.Rendering.Universal.UniversalLightData,UnityEngine.Rendering.Universal.UniversalShadowData,bool,bool) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/Passes/AdditionalLightsShadowCasterPass.cs:582)
+UnityEngine.Rendering.Universal.Internal.AdditionalLightsShadowCasterPass:Setup (UnityEngine.Rendering.Universal.UniversalRenderingData,UnityEngine.Rendering.Universal.UniversalCameraData,UnityEngine.Rendering.Universal.UniversalLightData,UnityEngine.Rendering.Universal.UniversalShadowData,bool,bool) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/Passes/AdditionalLightsShadowCasterPass.cs:455)
+UnityEngine.Rendering.Universal.Internal.ShadowPassGroup:RenderAdditionalLightShadows (UnityEngine.Rendering.RenderGraphModule.RenderGraph,UnityEngine.Rendering.ContextContainer,bool,bool) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/Passes/ShadowPassGroup.cs:41)
+UnityEngine.Rendering.Universal.UniversalRenderer:OnBeforeRendering (UnityEngine.Rendering.RenderGraphModule.RenderGraph,UnityEngine.Rendering.Universal.UniversalRenderer/RenderStages&) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/UniversalRendererRenderGraph.cs:1073)
+UnityEngine.Rendering.Universal.UniversalRenderer:OnRecordRenderGraph (UnityEngine.Rendering.RenderGraphModule.RenderGraph,UnityEngine.Rendering.ScriptableRenderContext) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/UniversalRendererRenderGraph.cs:962)
+UnityEngine.Rendering.Universal.ScriptableRenderer:RecordRenderGraph (UnityEngine.Rendering.RenderGraphModule.RenderGraph,UnityEngine.Rendering.ScriptableRenderContext) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/ScriptableRenderer.cs:1023)
+UnityEngine.Rendering.Universal.UniversalRenderPipeline:RecordAndExecuteRenderGraph (UnityEngine.Rendering.RenderGraphModule.RenderGraph,UnityEngine.Rendering.ScriptableRenderContext,UnityEngine.Rendering.Universal.ScriptableRenderer,UnityEngine.Rendering.CommandBuffer,UnityEngine.Camera) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/UniversalRenderPipelineRenderGraph.cs:27)
+UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderSingleCamera (UnityEngine.Rendering.ScriptableRenderContext,UnityEngine.Rendering.Universal.UniversalCameraData) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/UniversalRenderPipeline.cs:1231)
+UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameraStack (UnityEngine.Rendering.ScriptableRenderContext,UnityEngine.Camera,bool) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/UniversalRenderPipeline.cs:1451)
+UnityEngine.Rendering.Universal.UniversalRenderPipeline:RenderCameras (UnityEngine.Rendering.ScriptableRenderContext,System.Collections.Generic.List`1<UnityEngine.Camera>) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/UniversalRenderPipeline.cs:750)
+UnityEngine.Rendering.Universal.UniversalRenderPipeline:Render (UnityEngine.Rendering.ScriptableRenderContext,System.Collections.Generic.List`1<UnityEngine.Camera>) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/UniversalRenderPipeline.cs:684)
+UnityEngine.Rendering.RenderPipeline:InternalRender (UnityEngine.Rendering.ScriptableRenderContext,System.Collections.Generic.List`1<UnityEngine.Camera>) (at /Users/bokken/build/output/unity/unity/Runtime/Export/RenderPipeline/RenderPipeline.cs:58)
+UnityEngine.Rendering.RenderPipelineManager:DoRenderLoop_Internal (UnityEngine.Rendering.RenderPipelineAsset,intptr,object,Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle) (at /Users/bokken/build/output/unity/unity/Runtime/Export/RenderPipeline/RenderPipelineManager.cs:182)
+UnityEditor.EditorGUIUtility:RenderPlayModeViewCamerasInternal (UnityEngine.RenderTexture,int,UnityEngine.Vector2,bool,bool)
+UnityEditor.PlayModeView:RenderView (UnityEngine.Vector2,bool) (at /Users/bokken/build/output/unity/unity/Editor/Mono/PlayModeView/PlayModeView.cs:272)
+UnityEditor.GameView:OnGUI () (at /Users/bokken/build/output/unity/unity/Editor/Mono/GameView/GameView.cs:1087)
+UnityEditor.HostView:InvokeOnGUI (UnityEngine.Rect) (at /Users/bokken/build/output/unity/unity/Editor/Mono/HostView.cs:547)
+UnityEditor.MaximizedHostView:OldOnGUI () (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUI/DockArea.cs:1366)
+UnityEngine.UIElements.IMGUIContainer:DoOnGUI (UnityEngine.Event,UnityEngine.Matrix4x4,UnityEngine.Rect,bool,UnityEngine.Rect,System.Action,bool) (at /Users/bokken/build/output/unity/unity/Modules/UIElements/Core/IMGUIContainer.cs:400)
+UnityEngine.UIElements.IMGUIContainer:HandleIMGUIEventInternal (UnityEngine.Event,UnityEngine.Matrix4x4,UnityEngine.Rect,System.Action,bool) (at /Users/bokken/build/output/unity/unity/Modules/UIElements/Core/IMGUIContainer.cs:825)
+UnityEngine.UIElements.IMGUIContainer:HandleIMGUIEvent (UnityEngine.Event,UnityEngine.Matrix4x4,UnityEngine.Rect,System.Action,bool) (at /Users/bokken/build/output/unity/unity/Modules/UIElements/Core/IMGUIContainer.cs:762)
+UnityEngine.UIElements.IMGUIContainer:DoIMGUIRepaint () (at /Users/bokken/build/output/unity/unity/Modules/UIElements/Core/IMGUIContainer.cs:596)
+UnityEngine.UIElements.UIR.RenderChainCommand:ExecuteNonDrawMesh (UnityEngine.UIElements.UIR.DrawParams,System.Exception&) (at /Users/bokken/build/output/unity/unity/Modules/UIElements/Core/Renderer/UIRenderer/UIRenderers.cs:206)
+UnityEngine.UIElements.UIR.UIRenderDevice:EvaluateChain (UnityEngine.UIElements.UIR.RenderChainCommand,UnityEngine.Material,UnityEngine.Texture,UnityEngine.UIElements.UIR.ShaderInfoAllocator,System.Nullable`1<UnityEngine.Rect>,UnityEngine.Rect,single,bool,UnityEngine.UIElements.TextureSlotCount,bool,System.Exception&,UnityEngine.UIElements.BaseVisualElementPanel,System.Collections.Generic.List`1<UnityEngine.UIElements.UIR.UIRenderDevice/NestedChain>) (at /Users/bokken/build/output/unity/unity/Modules/UIElements/Core/Renderer/UIRenderer/UIRenderDevice.cs:1039)
+UnityEngine.UIElements.UIR.RenderTreeManager:DrawRootTree () (at /Users/bokken/build/output/unity/unity/Modules/UIElements/Core/Renderer/UIRRenderTreeManager.cs:631)
+UnityEngine.UIElements.UIR.RenderTreeManager:RenderRootTree () (at /Users/bokken/build/output/unity/unity/Modules/UIElements/Core/Renderer/UIRRenderTreeManager.cs:600)
+UnityEngine.UIElements.UIRRepaintUpdater:Render () (at /Users/bokken/build/output/unity/unity/Modules/UIElements/Core/Renderer/UIRRepaintUpdater.cs:206)
+UnityEngine.UIElements.BaseVisualElementPanel:Render () (at /Users/bokken/build/output/unity/unity/Modules/UIElements/Core/Panel.cs:1148)
+UnityEngine.UIElements.Panel:Render () (at /Users/bokken/build/output/unity/unity/Modules/UIElements/Core/Panel.cs:2078)
+UnityEditor.UIElements.EditorEventDispatchUtility:DoDispatch (UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.Event) (at /Users/bokken/build/output/unity/unity/Modules/UIElementsEditor/EditorEventDispatchUtility.cs:64)
+UnityEditor.UIElements.DefaultWindowBackend:ProcessEvent (UnityEngine.Event) (at /Users/bokken/build/output/unity/unity/Modules/UIElementsEditor/WindowBackends/DefaultWindowBackend.cs:117)
+UnityEditor.GUIView:ProcessEvent (UnityEngine.EntityId,intptr,bool&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:89)
+
+(Filename: ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Runtime/Passes/AdditionalLightsShadowCasterPass.cs Line: 582)
+
+Color primaries is unknown or unsupported by AVFoundationVideoMedia. Falling back to default may result in color shift. /Users/issa/The legend of Ndog/Assets/_Game/Resources/NdogPrologue/Ignis.mp4
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.192542 ms
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            1.895 ms
+	Integration:            28.355 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       2.158 ms
+	Total Operation Time:   32.409 ms
+Unloading 33 unused Assets / (1.7 MB). Loaded Objects now: 7320.
+Memory consumption went from 503.4 MB to 501.7 MB.
+Total: 29.505917 ms (FindLiveObjects: 0.668125 ms CreateObjectMapping: 0.065250 ms MarkObjects: 28.420500 ms  DeleteObjects: 0.154541 ms)
+
+[MobileControlsUI] Input System UI module created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateEventSystem () (at Assets/_Game/Scripts/MobileControlsUI.cs:202)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:83)
+PrototypeSetup:BuildAdventure (CampJourney) (at Assets/_Game/Scripts/PrototypeSetup.cs:105)
+PrototypeSetup:StartAdventure () (at Assets/_Game/Scripts/PrototypeSetup.cs:67)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:51)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 202)
+
+[MobileControlsUI] Virtual joystick created.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:CreateJoystick () (at Assets/_Game/Scripts/MobileControlsUI.cs:392)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:121)
+PrototypeSetup:BuildAdventure (CampJourney) (at Assets/_Game/Scripts/PrototypeSetup.cs:105)
+PrototypeSetup:StartAdventure () (at Assets/_Game/Scripts/PrototypeSetup.cs:67)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:51)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 392)
+
+[MobileControlsUI] Mobile controls initialized successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+MobileControlsUI:Initialize () (at Assets/_Game/Scripts/MobileControlsUI.cs:128)
+PrototypeSetup:BuildAdventure (CampJourney) (at Assets/_Game/Scripts/PrototypeSetup.cs:105)
+PrototypeSetup:StartAdventure () (at Assets/_Game/Scripts/PrototypeSetup.cs:67)
+PrototypeSetup:Start () (at Assets/_Game/Scripts/PrototypeSetup.cs:51)
+
+(Filename: Assets/_Game/Scripts/MobileControlsUI.cs Line: 128)
+
+Thread 0x415ed7000 may have been prematurely finalized
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.239 ms
+	Integration:            28.418 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.014 ms
+	Total Operation Time:   28.672 ms
+Unloading 3 unused Assets / (10.3 MB). Loaded Objects now: 7190.
+Memory consumption went from 508.3 MB to 498.1 MB.
+Total: 29.478583 ms (FindLiveObjects: 0.564583 ms CreateObjectMapping: 0.063959 ms MarkObjects: 28.610125 ms  DeleteObjects: 0.047291 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+Serialization during ExitPlayMode: 1.37 ms / 82.1 KB (read 1.07 ms / 82.1 KB, write 0.30 ms / 0.0 KB)
+2026-12-20 21:28:39.523 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc178eab20 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+[HubClient] Hub sent a new access token 1 seconds after the previous one expired
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated access token: "lXVK7sPe"... (expires: 2026-12-20T16:29:30Z)
+[HubClient] Got a services token from the services gateway in 1.0 seconds, 1.0 seconds after Hub sent the access token
+[Licensing::Client] Successfully resolved entitlement details
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+[Licensing::Client] Successfully resolved entitlement details
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /Users/issa/The legend of Ndog
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet "/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/200b0aE.dag.json" "Library/Bee/200b0aE-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+ExitCode: 4 Duration: 0s236ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/200b0aE-inputdata.json
+[525/681    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (0.19 seconds), 1 items updated, 524 evaluated
+WorkingDir: /Users/issa/The legend of Ndog
+ExitCode: 0 Duration: 1s81ms
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --dagfilejson="Library/Bee/200b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: /Users/issa/The legend of Ndog
+ExitCode: 0 Duration: 2s733ms
+Finished compiling graph: 684 nodes, 12961 flattened edges (11189 ToBuild, 104 ToUse), maximum node priority 755
+[374/681    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.rsp
+[375/681    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.rsp
+[528/681    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[673/681    2s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll (+2 others)
+[674/681    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll, with 146 defines and 337 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[675/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[676/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[677/681    0s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[678/681    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll, with 144 defines and 358 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[679/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[680/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (2.70 seconds), 11 items updated, 681 evaluated
+Total cache size 54056256
+Total cache size after purge 54056256, took 00:00:00.0451677
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+Thread 0x17ec93000 may have been prematurely finalized
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+2026-12-20 21:41:06.766 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc17c37520 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.103 seconds
+Domain Reload Profiling: 3174ms
+	BeginReloadAssembly (546ms)
+		DisableScriptedObjects (61ms)
+		CreateAndSetChildDomain (233ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (59ms)
+	LoadAllAssembliesAndSetupDomain (395ms)
+		LoadAssemblies (127ms)
+		TypeCache.Refresh (13ms)
+		AnalyzeDomain (96ms)
+			BuildScriptInfoCaches (92ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (2149ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (141ms)
+			ProcessInitializeOnLoadAttributes (276ms)
+			ProcessInitializeOnLoadMethodAttributes (101ms)
+		AwakeInstancesAfterBackupRestoration (954ms)
+	Serialization: 348ms
+		Read: 288ms, 2068944 bytes
+		Write: 60ms, 2327316 bytes
+Serialization during DomainReload: 348.83 ms / 4293.2 KB (read 288.40 ms / 2020.5 KB, write 60.43 ms / 2272.8 KB)
+
+Asset Pipeline Refresh (id=dccb4b1fa933341a59a7d31d76828c7e): Total: 8.622 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=2692 ms
+		Asset DB Callback time: managed=397 ms, native=6 ms
+		Scripting: domain reloads=1, domain reload time=1069 ms, compile time=2 ms, other=0 ms
+		Serialization: total=369.856 ms / 4547.9 KB (read=288.405 ms / 2020.5 KB, write=81.451 ms / 2527.5 KB)
+		Project Asset Count: scripts=1056, non-scripts=2256
+		Asset File Changes: new=4, changed=10, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokePackagesCallback: 0.992ms
+	ApplyChangesToAssetFolders: 0.210ms
+	Scan: 222.748ms
+	Collect global state as custom dependencies: 4.196ms
+	ProcessAssetsWithTransientArtifactChanges: 3.237ms
+	CategorizeAssets: 66.098ms
+	CompileScripts: 1.556ms
+	ImportOutOfDateAssets: 2160.533ms (2156.770ms without children)
+		CollectScriptTypesHashes: 1.525ms
+		ReloadNativeAssets: 1.207ms
+		UnloadImportedAssets: 0.210ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.503ms
+		ImportSchedulerStart: 1.815ms
+	PostProcessAllAssets: 393.261ms
+		PostProcessCallbackCreateDeferredMaterials 0.100ms
+		XRBuildSystem.XRAssetImported 0.095ms
+		MonoPostProcessAllAssets: 392.549ms
+			SyncVS.PostprocessSyncProject 292.600ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 34.635ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 31.581ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 6.291ms
+			AssetChangedListener.OnPostprocessAllAssets 4.097ms
+			AssetPostprocessor.OnPostprocessAllAssets 3.037ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.330ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.273ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.129ms
+			ResourceTableCollectionPostprocessor.OnPostprocessAllAssets 0.794ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.627ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.518ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.431ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.403ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.339ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.290ms
+			RoslynAnalyzerAssetWatcher.OnPostprocessAllAssets 0.279ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.264ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.258ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.256ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.252ms
+			PostProcessor.OnPostprocessAllAssets 0.232ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.219ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.200ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.187ms
+			AssetEvents.OnPostprocessAllAssets 0.153ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.145ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.142ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.141ms
+			TextCoreAssetPostprocessor.OnPostprocessAllAssets 0.116ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.115ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.111ms
+			Postprocessor.OnPostprocessAllAssets 0.103ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.099ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.098ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.081ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.068ms
+	PostAssetChangesProfiler: 6.907ms
+	PersistCurrentRevisions: 0.110ms
+	GenerateScriptTypeHashes: 2.336ms
+	GenerateScriptTypeSerializationHashes: 4.127ms
+	Untracked: 1143.910ms
+
+[Licensing::Client] Successfully resolved entitlement details
+2026-12-20 21:41:09.106 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc1a6c9860 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+2026-12-20 21:41:09.922 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc178eab20 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+[Worker0] Imported GUID: a76f54a24d77c4da0a5f0d0a8466e21d - Path: Assets/_Game/Scripts/KeeperLines.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'dc255d1d5a9f868c3886756ccb04a814') in 0.143275 seconds
+[Worker0] Imported GUID: 5928fc0456bf54162b052549f7c0e66c - Path: Assets/_Game/Scripts/VictorySigil.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'ce2e834eabf4c453d0fb6ce6bdd9e48d') in 0.019992167 seconds
+[Worker0] Imported GUID: 781cc14ff41e54709ba3601afcc75528 - Path: Assets/_Game/Scripts/Editor/GuidePreview.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '72b5adaca434b0441711736834c7a5c9') in 0.018534042 seconds
+[Worker0] Imported GUID: 94af59fe8835346c58fd059f16a1d929 - Path: Assets/_Game/Scripts/BossVictory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'bdf9182c01f83a94359a1cba57a0999f') in 0.019613542 seconds
+[Worker0] Imported GUID: 13202bfe05cf840709f4bd0d197c081f - Path: Assets/_Game/Scripts/ChapterStory.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '8376bf9080a3f55220021782d8e60f4e') in 0.021436625 seconds
+[Worker0] Imported GUID: 051c80a50a0e64a1d8a48a743f4e41de - Path: Assets/_Game/Scripts/Editor/VictoryPreview.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'ce03039483c93102e970066b913477cb') in 0.022875958 seconds
+[Worker0] Imported GUID: f2a73cc1f221f4d3a825d72830296283 - Path: Assets/_Game/Scripts/DungeonPuzzleSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '6d310b98b7fa9fe45cc5a37b4e8e3340') in 0.026263042 seconds
+[Worker0] Imported GUID: 94033aa8fa1ee4df3820536126d2b80c - Path: Assets/_Game/Scripts/CampGuide.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '0d3c561b0be8a6bef196358735e9a031') in 0.025775583 seconds
+[Worker0] Imported GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '0005594f2a23346e25cc60be7dee6795') in 0.021704083 seconds
+[Worker0] Imported GUID: f472a6b00a87b49cb9b8d43efcd6726e - Path: Assets/_Game/Scripts/KeeperDialogue.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '131ea371c0ca18ebf2860e8cfeeab38b') in 0.018758625 seconds
+[Licensing::Client] Successfully resolved entitlement details
+[BuildProfile] Module installation completed: android (version: 6000.7.0f1) - Module android has been successfully installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:937)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 937)
+
+[BuildProfile] Mapped moduleId 'android' to platform: Android™
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:955)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 955)
+
+[BuildProfile] Module installation completed: android-open-jdk-17.0.21.1+2 (version: 6000.7.0f1) - Module android-open-jdk-17.0.21.1+2 has been successfully installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:937)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 937)
+
+[BuildProfile] Could not find platform for Hub moduleId: android-open-jdk-17.0.21.1+2
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:951)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 951)
+
+[BuildProfile] Module installation completed: android-sdk-ndk-tools (version: 6000.7.0f1) - Module android-sdk-ndk-tools has been successfully installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:937)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 937)
+
+[BuildProfile] Could not find platform for Hub moduleId: android-sdk-ndk-tools
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:951)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 951)
+
+[BuildProfile] Module installation completed: android-ndk-r27c (version: 6000.7.0f1) - Module android-ndk-r27c has been successfully installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:937)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 937)
+
+[BuildProfile] Could not find platform for Hub moduleId: android-ndk-r27c
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:951)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 951)
+
+[BuildProfile] Module installation completed: cmake-3.22.1 (version: 6000.7.0f1) - Module cmake-3.22.1 has been successfully installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:937)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 937)
+
+[BuildProfile] Could not find platform for Hub moduleId: cmake-3.22.1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:951)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 951)
+
+[BuildProfile] Module installation completed: android-sdk-build-tools-36.0.0 (version: 6000.7.0f1) - Module android-sdk-build-tools-36.0.0 has been successfully installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:937)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 937)
+
+[BuildProfile] Could not find platform for Hub moduleId: android-sdk-build-tools-36.0.0
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:951)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 951)
+
+[BuildProfile] Module installation completed: android-sdk-platform-tools-37.0.1 (version: 6000.7.0f1) - Module android-sdk-platform-tools-37.0.1 has been successfully installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:937)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 937)
+
+[BuildProfile] Could not find platform for Hub moduleId: android-sdk-platform-tools-37.0.1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:951)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 951)
+
+[BuildProfile] Module installation completed: android-sdk-platforms-34 (version: 6000.7.0f1) - Module android-sdk-platforms-34 has been successfully installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:937)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 937)
+
+[BuildProfile] Could not find platform for Hub moduleId: android-sdk-platforms-34
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:951)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 951)
+
+[BuildProfile] Module installation completed: android-sdk-platforms-36 (version: 6000.7.0f1) - Module android-sdk-platforms-36 has been successfully installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:937)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 937)
+
+[BuildProfile] Could not find platform for Hub moduleId: android-sdk-platforms-36
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:951)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 951)
+
+[BuildProfile] Module installation completed: android-sdk-platforms-37.0 (version: 6000.7.0f1) - Module android-sdk-platforms-37.0 has been successfully installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:937)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 937)
+
+[BuildProfile] Could not find platform for Hub moduleId: android-sdk-platforms-37.0
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:951)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 951)
+
+[BuildProfile] Module installation completed: android-sdk-command-line-tools-21.0 (version: 6000.7.0f1) - Module android-sdk-command-line-tools-21.0 has been successfully installed
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:937)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 937)
+
+[BuildProfile] Could not find platform for Hub moduleId: android-sdk-command-line-tools-21.0
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Build.Profile.BuildProfileModuleUtil:OnModuleInstallationCompleted (string,string,string,string) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs:951)
+
+(Filename: /Users/bokken/build/output/unity/unity/Editor/Mono/BuildProfile/BuildProfileModuleUtil.cs Line: 951)
+
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+[Licensing::Client] Successfully resolved entitlement details
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /Users/issa/The legend of Ndog
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet "/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/200b0aE.dag.json" "Library/Bee/200b0aE-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+WorkingDir: /Users/issa/The legend of Ndog
+ExitCode: 4 Duration: 0s290ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/200b0aE-inputdata.json
+[380/681    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (0.23 seconds), 1 items updated, 377 evaluated
+ExitCode: 0 Duration: 1s96ms
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --dagfilejson="Library/Bee/200b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: /Users/issa/The legend of Ndog
+ExitCode: 0 Duration: 2s720ms
+Finished compiling graph: 684 nodes, 12961 flattened edges (11189 ToBuild, 104 ToUse), maximum node priority 755
+[374/681    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.rsp
+[375/681    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.rsp
+[528/681    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[673/681    2s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll (+2 others)
+[674/681    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll, with 146 defines and 337 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[675/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[676/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[677/681    0s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[678/681    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll, with 144 defines and 358 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[679/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[680/681    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (2.69 seconds), 11 items updated, 681 evaluated
+Total cache size 54056256
+Total cache size after purge 54056256, took 00:00:00.0487329
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[Licensing::Client] Successfully resolved entitlement details
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+2026-12-20 21:54:39.007 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc17c37980 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.202 seconds
+Domain Reload Profiling: 3299ms
+	BeginReloadAssembly (599ms)
+		DisableScriptedObjects (118ms)
+		CreateAndSetChildDomain (220ms)
+	RebuildCommonClasses (12ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (58ms)
+	LoadAllAssembliesAndSetupDomain (411ms)
+		LoadAssemblies (139ms)
+		TypeCache.Refresh (15ms)
+		AnalyzeDomain (98ms)
+			BuildScriptInfoCaches (94ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (2203ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (156ms)
+			ProcessInitializeOnLoadAttributes (309ms)
+			ProcessInitializeOnLoadMethodAttributes (108ms)
+		AwakeInstancesAfterBackupRestoration (920ms)
+	Serialization: 354ms
+		Read: 288ms, 2071672 bytes
+		Write: 66ms, 2264111 bytes
+Serialization during DomainReload: 354.78 ms / 4234.2 KB (read 288.22 ms / 2023.1 KB, write 66.56 ms / 2211.0 KB)
+
+Asset Pipeline Refresh (id=274f00aff6b9640c785c9af6db34a44a): Total: 9.111 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=2812 ms
+		Asset DB Callback time: managed=546 ms, native=10 ms
+		Scripting: domain reloads=1, domain reload time=1138 ms, compile time=2 ms, other=0 ms
+		Serialization: total=374.360 ms / 4489.1 KB (read=288.222 ms / 2023.1 KB, write=86.138 ms / 2466.0 KB)
+		Project Asset Count: scripts=1056, non-scripts=2256
+		Asset File Changes: new=3, changed=16, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokePackagesCallback: 0.856ms
+	ApplyChangesToAssetFolders: 0.192ms
+	Scan: 249.204ms
+	Collect global state as custom dependencies: 2.304ms
+	ProcessAssetsWithTransientArtifactChanges: 7.339ms
+	CategorizeAssets: 123.573ms
+	CompileScripts: 1.773ms
+	ImportOutOfDateAssets: 2214.348ms (2209.559ms without children)
+		CollectScriptTypesHashes: 2.506ms
+		ReloadNativeAssets: 1.191ms
+		UnloadImportedAssets: 0.184ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.498ms
+		ImportSchedulerStart: 2.891ms
+	PostProcessAllAssets: 546.076ms
+		PostProcessCallbackCreateDeferredMaterials 0.718ms
+		XRBuildSystem.XRAssetImported 0.097ms
+		PostprocessAssetsUpdateCachedIcon 0.081ms
+		MonoPostProcessAllAssets: 543.166ms
+			SyncVS.PostprocessSyncProject 429.126ms
+			AssetChangedListener.OnPostprocessAllAssets 29.514ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 20.568ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 6.317ms
+			AssetPostprocessor.OnPostprocessAllAssets 3.307ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 3.044ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.565ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.377ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.314ms
+			ResourceTableCollectionPostprocessor.OnPostprocessAllAssets 1.126ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.649ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.500ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.493ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.406ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.326ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.307ms
+			PostProcessor.OnPostprocessAllAssets 0.303ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.301ms
+			RoslynAnalyzerAssetWatcher.OnPostprocessAllAssets 0.295ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.282ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.266ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.264ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.239ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.218ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.208ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.164ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.160ms
+			AssetEvents.OnPostprocessAllAssets 0.156ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.147ms
+			TextCoreAssetPostprocessor.OnPostprocessAllAssets 0.135ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.120ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.117ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.102ms
+			Postprocessor.OnPostprocessAllAssets 0.102ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.096ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.090ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.073ms
+	PostAssetChangesProfiler: 6.393ms
+	PersistCurrentRevisions: 0.110ms
+	GenerateScriptTypeHashes: 2.297ms
+	GenerateScriptTypeSerializationHashes: 4.073ms
+	Untracked: 1217.635ms
+
+[Licensing::Client] Successfully resolved entitlement details
+2026-12-20 21:54:41.408 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc16e7d7c0 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+2026-12-20 21:54:42.260 Unity[35653:1163717] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xc17c34d20 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+[Worker0] Imported GUID: c0082db33aefc4c64b09b584438b2eab - Path: Assets/_Game/Scripts/MobileControlsUI.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '1010676d304a7660a9beffdccfba4b2b') in 0.0977185 seconds
+[Worker0] Imported GUID: 613e9458a7fa9435a98d483aceff75b7 - Path: Assets/_Game/Scripts/VirtualJoystick.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'ca11b1672ba4dfeaa4529df830f54497') in 0.017075666 seconds
+[Worker1] Imported GUID: 9376fdac187814a8e9b85d9bee33d9c6 - Path: Assets/_Game/Scripts/AbyssEpilogue.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'cd44088eadf779efbb5916b01f7722ee') in 0.09297175 seconds
+[Worker0] Imported GUID: 54bda8c04e16747528da09558c9a64f7 - Path: Assets/_Game/Scripts/SwitchLesson.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '5ed6f8b8d3f17915c929ad77ccdbaff5') in 0.01733675 seconds
+[Worker1] Imported GUID: 68afa0c63f5d2478f8987fbb8c3f1205 - Path: Assets/_Game/Scripts/BossTreasure.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'ae7378c9efc9e9f323a65c8cac9b5b99') in 0.017481166 seconds
+[Worker0] Imported GUID: 8fbf7f657730b420b9e495af0136c88e - Path: Assets/_Game/Scripts/FrozenDepths.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '2488d285d2eb8eb1e68a7afb9447d06d') in 0.017589875 seconds
+[Worker1] Imported GUID: a8c5c3053678f44978bf12a23362d796 - Path: Assets/_Game/Scripts/NdogMainMenu.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '5ab3c34cc1afd184e93dfb4c33577747') in 0.017835334 seconds
+[Worker0] Imported GUID: 98805838eb6b5482da5af3bd4b5f37ec - Path: Assets/_Game/Scripts/PrototypeSetup.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '8e69a1560f85c66cc6edf75bbb3d5d5c') in 0.017259375 seconds
+[Worker1] Imported GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '6cbd0b039a7d7b479d0890f50f19703b') in 0.017621709 seconds
+[Worker0] Imported GUID: e79948ed3e61347689f651389890083f - Path: Assets/_Game/Scripts/Editor/NdogMechanicsCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'f7c5b3ec74683303de12cbb89f8d255b') in 0.017935 seconds
+[Worker1] Imported GUID: 7effd3a1b261449e3a0f14be5d5318f2 - Path: Assets/_Game/Scripts/KeeperPrologue.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'b55ef41c31acd8b0dee18d95f2100c69') in 0.017517125 seconds
+[Worker0] Imported GUID: c50d6f99ed185baabe41bd470e24be01 - Path: Assets/_Game/Scripts/NdogSave.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '8a43f989e54cdd602a0c3094b8074848') in 0.016711709 seconds
+[Worker1] Imported GUID: 0bc61d49961eb4bd4bca3bdcc4958f22 - Path: Assets/_Game/Scripts/StormboundRuins.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'c302f3053f13d0f76d4f30a61e410eed') in 0.0184875 seconds
+[Worker0] Imported GUID: 051c80a50a0e64a1d8a48a743f4e41de - Path: Assets/_Game/Scripts/Editor/VictoryPreview.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'b78d8aeb35e5c4254d95564c0d3877b4') in 0.016375792 seconds
+[Worker1] Imported GUID: f2a73cc1f221f4d3a825d72830296283 - Path: Assets/_Game/Scripts/DungeonPuzzleSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '45c7f16048cff50dec5d7793355491ba') in 0.018422084 seconds
+[Worker0] Imported GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'dfcb6bcd5be1514f829cc60925431cad') in 0.016409875 seconds
+Asset Pipeline Refresh (id=a1e1a4d3940c84fb2a3a0d73cf891524): Total: 0.212 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)

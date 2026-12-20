@@ -57,9 +57,12 @@
     <Compile Include="Assets/_Game/Scripts/Editor/FrozenDepthsPreview.cs" />
     <Compile Include="Assets/_Game/Scripts/Editor/DragonSwitchPreview.cs" />
     <Compile Include="Assets/_Game/Scripts/Editor/StormChapterCheck.cs" />
+    <Compile Include="Assets/_Game/Scripts/Editor/GuidePreview.cs" />
+    <Compile Include="Assets/_Game/Scripts/Editor/NdogMechanicsCheck.cs" />
     <Compile Include="Assets/_Game/Scripts/Editor/NdogSaveV3Check.cs" />
     <Compile Include="Assets/_Game/Scripts/Editor/FrozenChapterCheck.cs" />
     <Compile Include="Assets/TutorialInfo/Editor/ReadmeEditor.cs" />
+    <Compile Include="Assets/_Game/Scripts/Editor/VictoryPreview.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

@@ -19,6 +19,13 @@ public sealed class CampJourney : MonoBehaviour
     public bool FirstCamp { get; private set; }
     public bool StartPrologue { get; private set; }
     private int selection = 1;
+    private int journalPage;
+    private IEnumerator Revisit(int bossLevel)
+    {
+        yield return dialogue.Play(KeeperLines.Boss(bossLevel,true),"CATATAN   /   "+ChapterOne.For(bossLevel).Name.ToUpperInvariant());
+        lockUntil=Time.unscaledTime+.25f;
+        if(hud && !travelling) RefreshZone();
+    }
     private IgnisCare care;
     private int secondsShown=-1;
     public IgnisCare.Phase Opening { get; private set; }
@@ -40,6 +47,17 @@ public sealed class CampJourney : MonoBehaviour
     private CombatSystem combat;
     private DungeonInventory bag;
     private Transform hero;
+    private CampGuide arven,elara;
+    private KeeperDialogue dialogue;
+    private bool InDialogue => dialogue && (dialogue.IsOpen || dialogue.ClosedFrame==Time.frameCount);
+    private KeeperLines Topic(int id) => KeeperLines.Camp(id==6,Profile.completed,Opening);
+    private IEnumerator Speak(int id)
+    {
+        var talk=Topic(id);
+        yield return dialogue.Play(talk,"EMBER CAMP",id==5?arven:elara);
+        lockUntil=Time.unscaledTime+.25f;
+        if(!travelling && hud) RefreshZone();
+    }
     private bool travelling, damagedSave;
     private int zone = -1;
     private float noticeUntil, lockUntil;
@@ -65,7 +83,7 @@ public sealed class CampJourney : MonoBehaviour
         if(!string.IsNullOrEmpty(previewPath) && previewPath==UnityEditor.SessionState.GetString("Ndog.Ruins.Sample",""))
         {
             int stageIndex=UnityEditor.SessionState.GetInt("Ndog.Ruins.Request",0);
-            if(stageIndex>=11 && stageIndex<=20) request=stageIndex;
+            if(stageIndex>=10 && stageIndex<=20) request=stageIndex;
             UnityEditor.SessionState.EraseInt("Ndog.Ruins.Request");
         }
         if(!string.IsNullOrEmpty(previewPath) && previewPath==UnityEditor.SessionState.GetString("Ndog.Frozen.Sample",""))
@@ -134,6 +152,9 @@ public sealed class CampJourney : MonoBehaviour
         BuildUI();
         if (InCamp)
         {
+            dialogue=KeeperDialogue.For(gameObject);
+            arven=CampGuide.Spawn(transform,hero,false);
+            elara=CampGuide.Spawn(transform,hero,true);
             Transform attack = transform.Find("Mobile Controls Canvas/Safe Area/ATTACK Button");
             if (attack != null) attack.gameObject.SetActive(false);
             if (FirstCamp)
@@ -147,7 +168,7 @@ public sealed class CampJourney : MonoBehaviour
             }
             bool restored=saves.Recovered;
             if (!saves.Commit(Profile)) Tell("Gagal menyimpan. Save sebelumnya dipertahankan.");
-            else if (Profile.HasPendingLoot) Tell("Ambil loot Ignaroth di api unggun.");
+            else if (Profile.HasPendingLoot) Tell("Ambil loot "+LootName+" di api unggun.");
             else Tell(restored ? "Save cadangan dipulihkan." : "Camp tersimpan.");
             RefreshZone();
         }
@@ -206,9 +227,30 @@ public sealed class CampJourney : MonoBehaviour
         p.gold = bag.Gold;
         p.materials = bag.Materials;
         p.potions = bag.Potions;
-        if (Stage.Number==5) combat.SnapshotBossLoot(p);
+        if (Stage.IsBoss) combat.SnapshotBossLoot(p);
         if (!saves.Commit(p)) return false;
         Profile = p;
+        return true;
+    }
+
+    private string LootName => Profile!=null && Profile.HasPendingLoot
+        ? ChapterOne.For(Profile.completed).Name : "boss";
+
+    public bool TakeBossChest(int coins,int ore,int potions)
+    {
+        if(InCamp || Replay || travelling || !Stage.IsBoss || bag.IsOpen) return false;
+        // Retry the checkpoint if writing at the moment of death failed.
+        if((Profile.completed!=Stage.Number || !Profile.HasPendingLoot) && !SaveClear()) return false;
+        var p=Profile.Copy();
+        if(p.completed!=Stage.Number || coins!=p.pendingGold ||
+           ore!=p.pendingMaterials || potions!=p.pendingPotions) return false;
+        p.gold=bag.Gold;
+        p.materials=bag.Materials;
+        p.potions=bag.Potions;
+        if(!p.ClaimBossLoot() || !saves.Commit(p)) return false;
+        Profile=p;
+        bag.ApplyBalance(p);
+        bag.Offer(null);
         return true;
     }
 
@@ -226,6 +268,16 @@ public sealed class CampJourney : MonoBehaviour
 
     private IEnumerator AfterExit()
     {
+        if(Stage.Malgrath && !Replay)
+        {
+            yield return null;
+            var closing=KeeperLines.Boss(Stage.Number,true);
+            if(!KeeperDialogue.Read(closing.Id))
+            {
+                yield return new WaitForSecondsRealtime(Stage.Malgrath ? .25f : 1.8f);
+                yield return KeeperDialogue.For(gameObject).Play(closing,Stage.Name.ToUpperInvariant()+"   /   MENANG");
+            }
+        }
         if(Stage.Malgrath)
         {
             yield return null;
@@ -233,7 +285,17 @@ public sealed class CampJourney : MonoBehaviour
             Reload(false);
             yield break;
         }
-        yield return new WaitForSecondsRealtime(Stage.IsBoss && !Replay ? 4.5f : 1.8f);
+        yield return new WaitForSecondsRealtime(Stage.IsBoss && !Replay ? .55f : 1.8f);
+        Reload(false);
+    }
+
+    private IEnumerator FinishAtCamp()
+    {
+        yield return null;
+        var closing=KeeperLines.Boss(ChapterOne.FinalLast,true);
+        if(!KeeperDialogue.Read(closing.Id))
+            yield return KeeperDialogue.For(gameObject).Play(closing,"MALGRATH   /   MENANG");
+        yield return gameObject.AddComponent<AbyssEpilogue>().Play(hero);
         Reload(false);
     }
 
@@ -257,7 +319,7 @@ public sealed class CampJourney : MonoBehaviour
 
     private void Update()
     {
-        if (hud == null || travelling || hero == null) return;
+        if (InDialogue || hud == null || travelling || hero == null) return;
         bool visible = !bag.IsOpen && !hero.GetComponent<HealthSystem>().IsDead;
         if (hud.activeSelf != visible) hud.SetActive(visible);
         if (!visible) return;
@@ -319,9 +381,20 @@ public sealed class CampJourney : MonoBehaviour
     {
         Vector3 position = hero.position;
         position.y = 0;
+        // Keep the gate, nest and unclaimed loot accessible where circles overlap.
+        if(arven && elara)
+        {
+            float nest=(position-EmberCamp.Stations[2]).sqrMagnitude;
+            float gate=(position-EmberCamp.Stations[4]).sqrMagnitude;
+            float fire=(position-EmberCamp.Stations[0]).sqrMagnitude;
+            float a=(position-arven.transform.position).sqrMagnitude;
+            float e=(position-elara.transform.position).sqrMagnitude;
+            if(a<2.15f*2.15f && a<gate && (!Profile.HasPendingLoot || a<fire)) return 5;
+            if(e<2.15f*2.15f && e<nest && (!Carrying || nest>2.6f*2.6f)) return 6;
+        }
         for (int i=0; i<EmberCamp.Stations.Length; i++)
             if ((position-EmberCamp.Stations[i]).sqrMagnitude < 3.3f*3.3f) return i;
-        return !FirstCamp && Profile.HasPendingLoot ? -1 : 0;
+        return -1;
     }
 
     private void Tell(string value)
@@ -339,6 +412,18 @@ public sealed class CampJourney : MonoBehaviour
     private void RefreshZone()
     {
         zone = Nearby();
+        if(zone==5 || zone==6)
+        {
+            if(care && Opening==IgnisCare.Phase.Resting) secondsShown=care.Remaining;
+            bool seen=KeeperDialogue.Read(Topic(zone).Id);
+            title.text=zone==5?"ARVEN    /    PENJELAJAH":"ELARA    /    PENELITI NAGA";
+            body.text=zone==5?"Tanya tentang jalur dan musuh.":"Tanya tentang telur dan elemen naga.";
+            primary.gameObject.SetActive(true);
+            secondary.gameObject.SetActive(false);
+            primaryText.text=seen?"[F] Bicara lagi":"[F] Bicara";
+            ((RectTransform)primary.transform).anchoredPosition=new Vector2(0,-124);
+            return;
+        }
         if (FirstCamp)
         {
             bool canLeave=Opening==IgnisCare.Phase.BeforeEgg || Opening==IgnisCare.Phase.Ready;
@@ -381,10 +466,24 @@ public sealed class CampJourney : MonoBehaviour
             primary.gameObject.SetActive(true);
             secondary.gameObject.SetActive(false);
             ((RectTransform)primary.transform).anchoredPosition=new Vector2(0,-124);
-            title.text="LOOT IGNAROTH";
+            title.text="LOOT "+LootName.ToUpperInvariant();
             body.text=Profile.pendingGold+" Gold   /   "+Profile.pendingMaterials+" Material   /   "+
                 Profile.pendingPotions+" Potion";
             primaryText.text="[F] Ambil Loot";
+            return;
+        }
+        if(zone==0 && ChapterStory.Count(Profile.completed)>0)
+        {
+            int level=ChapterStory.Page(Profile.completed,journalPage);
+            journalPage=level/5;
+            bool many=ChapterStory.Count(Profile.completed)>1;
+            primary.gameObject.SetActive(true);
+            secondary.gameObject.SetActive(many);
+            ((RectTransform)primary.transform).anchoredPosition=new Vector2(many?-122:0,-124);
+            title.text="CATATAN   /   "+journalPage+"   /   "+ChapterOne.For(level).Name.ToUpperInvariant();
+            body.text=ChapterStory.Clue(level)+"\n"+ChapterStory.Next(level);
+            primaryText.text="[F] Baca dialog";
+            secondaryText.text="[G] Ganti bab";
             return;
         }
         primary.gameObject.SetActive(zone == 1 || zone == 3 || zone == 4);
@@ -418,8 +517,8 @@ public sealed class CampJourney : MonoBehaviour
             if(selection>Profile.completed)
             {
                 title.text=selection>=16 ? "CHAPTER 4   /   THE FINAL ABYSS" : selection>=11 ? "CHAPTER 3   /   THE STORMBOUND RUINS" : "CHAPTER 2   /   THE FROZEN DEPTHS";
-                body.text=Profile.HasPendingLoot ? "Ambil loot Ignaroth di api unggun dahulu." :
-                    "Lv. "+selection+"   /   "+ChapterOne.For(selection).Name;
+                body.text=Profile.HasPendingLoot ? "Ambil loot "+LootName+" di api unggun dahulu." :
+                    "Lv. "+selection+"   /   "+ChapterOne.For(selection).Name+"\n"+ChapterStory.Goal(Profile.completed);
                 primaryText.text="[F] Masuk";
                 secondaryText.text="[G] Pilih level";
                 return;
@@ -432,18 +531,24 @@ public sealed class CampJourney : MonoBehaviour
         }
         else
         {
-            title.text = "EMBER CAMP    /    SANCTUARY";
-            body.text = "West   Forge        East   Dragon        South-west   Supplies\nNorth   Travel gate     •     Open inventory with I";
+            title.text = Profile.completed>=20 ? "EMBER CAMP   /   TAMAT" : "EMBER CAMP   /   LEVEL "+(Profile.completed+1);
+            body.text = Profile.HasPendingLoot ? "Ambil loot "+LootName+" di api unggun." :
+                ChapterStory.Goal(Profile.completed)+"\nUtara: gerbang     Api unggun: catatan perjalanan";
         }
     }
 
     private void Act(bool alternate)
     {
-        if (travelling || bag.IsOpen || Time.unscaledTime < lockUntil ||
+        if (InDialogue || !isActiveAndEnabled || Time.timeScale<=0 || travelling || bag.IsOpen || Time.unscaledTime < lockUntil ||
             hero.GetComponent<HealthSystem>().IsDead) return;
         lockUntil = Time.unscaledTime + .28f;
         if (Replay) { Reload(false); return; }
         if (!InCamp || Nearby() != zone) return;
+        if(zone==5 || zone==6)
+        {
+            if(!alternate) StartCoroutine(Speak(zone));
+            return;
+        }
         if (FirstCamp)
         {
             if (alternate) return;
@@ -464,7 +569,7 @@ public sealed class CampJourney : MonoBehaviour
         if (zone==0 && Profile.HasPendingLoot && !alternate)
         {
             var claim=Profile.Copy();
-            if (!claim.ClaimIgnaroth() || !saves.Commit(claim))
+            if (!claim.ClaimBossLoot() || !saves.Commit(claim))
             {
                 Tell("Gagal menyimpan. Loot belum diambil.");
                 return;
@@ -472,7 +577,28 @@ public sealed class CampJourney : MonoBehaviour
             Profile=claim;
             bag.ApplyBalance(claim);
             RefreshZone();
-            Tell("Loot Ignaroth masuk inventaris.");
+            if(claim.completed==ChapterOne.FinalLast)
+            {
+                // App closed after beating Malgrath. Finish in the Camp clearing.
+                travelling=true;
+                hud.SetActive(false);
+                MobileInput.Reset();
+                var controls=transform.Find("Mobile Controls Canvas");
+                if(controls) controls.gameObject.SetActive(false);
+                StartCoroutine(FinishAtCamp());
+                return;
+            }
+            Tell("Loot "+ChapterOne.For(claim.completed).Name+" masuk inventaris.");
+            return;
+        }
+        if(zone==0 && !Profile.HasPendingLoot && ChapterStory.Count(Profile.completed)>0)
+        {
+            if(alternate)
+            {
+                journalPage=journalPage%ChapterStory.Count(Profile.completed)+1;
+                RefreshZone();
+            }
+            else StartCoroutine(Revisit(ChapterStory.Page(Profile.completed,journalPage)));
             return;
         }
         if (zone == 4)

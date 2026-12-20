@@ -145,6 +145,7 @@ public sealed class StormboundRuins : MonoBehaviour
             if(freezing) return "Tunggu hingga es terbentuk";
             var id=NeedsFire?NdogDragon.Ignis:NeedsFrost?NdogDragon.Glacius:NdogDragon.Voltra;
             if(ally.Active!=id) return ((int)id+1)+" / GANTI   Pilih "+id;
+            if(id==NdogDragon.Voltra) return "Tahan E / VOLTRA, bidik, lepas";
             return "Hadap sasaran   E / "+id.ToString().ToUpperInvariant();
         }
     }
@@ -371,7 +372,7 @@ public sealed class StormboundRuins : MonoBehaviour
                 {
                     hatching=false;
                     combat.BeginEncounter();
-                    Say("Tab / GANTI untuk bertukar naga. Tekan E / VOLTRA untuk memanggil Skyfall.",4);
+                    lesson.Begin(ally,NdogDragon.Voltra);
                 }
             }
         }
@@ -413,9 +414,15 @@ public sealed class StormboundRuins : MonoBehaviour
         }
     }
 
+    private readonly SwitchLesson lesson=new SwitchLesson();
     private void OnGUI()
     {
-        if(!Playing || time>=until || string.IsNullOrEmpty(caption)) return;
+        if(!Playing) return;
+        if(time>=until || string.IsNullOrEmpty(caption))
+        {
+            if(!Solved) lesson.Draw(combat.Remaining==0);
+            return;
+        }
         Color old=GUI.color;
         float w=Mathf.Min(680,Screen.width*.6f);
         var box=new Rect((Screen.width-w)*.5f,Screen.height*.23f,w,66);

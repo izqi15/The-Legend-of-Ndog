@@ -6,6 +6,8 @@ using System.Collections.Generic;
 public class DungeonPuzzleSystem : MonoBehaviour
 {
     private ChapterOne stage;
+    private BossVictory movie;
+    public bool InVictoryShot => movie && movie.Running;
     private FrozenDepths ice;
     private StormboundRuins storm;
     private CombatSystem battle;
@@ -166,11 +168,25 @@ public class DungeonPuzzleSystem : MonoBehaviour
             {
                 bossDefeated = true;
                 ShowNotification(stage.Name+" kalah!"+(journey.Replay ? "" : "  +200 EXP"));
-                if((stage.Cryomor || stage.Voltazar || stage.Malgrath) && !playerHealth.IsDead) UnlockGate();
+                if(playerHealth.IsDead) return;
+                // CombatSystem registered Reward first. Snapshot also includes the unclaimed boss chest.
+                UnlockGate();
+                if(!journey.Replay && ChapterStory.HasScene(stage.Number) &&
+                    journey.Profile.completed==stage.Number && !movie)
+                {
+                    movie=gameObject.AddComponent<BossVictory>();
+                    movie.Begin(stage,player,boss.transform.position,gateRoot.position);
+                }
             };
         }
 
         else Debug.LogError("Cannot start "+stage.Name);
+    }
+
+    internal void AfterVictoryShot()
+    {
+        bossDownAt=Time.time-1.35f;
+        if(battle.HasLoot) ShowNotification("Dekati peti "+stage.Name+". Tekan F atau ketuk Pick up.");
     }
 
     private void UpdateTutorial()
@@ -180,7 +196,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
         if (RemainingEnemies > 0)
         {
             int step = (int)(elapsed / 4f) % 3;
-            notification = step == 0 ? "Gerakkan joystick atau WASD. Cari titik merah di peta." :
+            notification = step == 0 ? "Dorong sedikit untuk jalan, penuh untuk lari. PC: WASD + Shift." :
                 step == 1 ? "Hadap ke Goblin, lalu tekan ATTACK atau J." :
                 "Tekan DODGE atau Q saat musuh mengangkat senjata.";
         }
@@ -213,7 +229,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
         if (!gateUnlocked && (!stage.Frozen || ice.Solved) && (!stage.RuinsLayout || storm.Solved) && stage.CanExit(RemainingEnemies, ActivatedAltars, bossDefeated))
             UnlockGate();
 
-        if (Victory && !autoReturnTried && !battle.HasLoot && Time.time > bossDownAt + 1.6f)
+        if (!InVictoryShot && Victory && !autoReturnTried && !battle.HasLoot && Time.time > bossDownAt + 1.6f)
         {
             autoReturnTried = true;
             CompleteLevel();
@@ -951,11 +967,10 @@ public class DungeonPuzzleSystem : MonoBehaviour
         gateLight.intensity = 6f;
 
         if (!stage.IsBoss) ShowNotification("Gerbang terbuka. Ikuti tanda hijau di peta.");
-        else if(stage.Malgrath) { if(journey.Replay || journey.Profile.completed==20) ShowNotification("Malgrath tumbang."); }
-        else if(stage.Voltazar) { if(journey.Replay || journey.Profile.completed==15) ShowNotification("Voltazar tumbang. Kembali ke Camp."); }
-        else if (stage.Cryomor) { if(journey.Replay || journey.Profile.completed==10) ShowNotification("Cryomor tumbang. Kembali ke Camp."); }
-        else if (!journey.Replay && journey.Profile.fireCleared)
-            ShowNotification("Ignaroth tumbang! Ambil loot untuk kembali ke Camp.");
+        else if(journey.Replay) ShowNotification(stage.Name+" tumbang.");
+        else if(journey.Profile.completed==stage.Number)
+            ShowNotification(stage.Name+" tumbang! Dekati peti dan tekan F atau Pick up.");
+        else ShowNotification("Save gagal. Ambil peti untuk mencoba lagi.");
 
         Debug.Log(
             "[DungeonPuzzle] Final Gateway Unlocked!"
@@ -997,7 +1012,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
     public void TryCompleteDungeon(GameObject enteringObject)
     {
-        if (!initialized ||
+        if (InVictoryShot || !initialized ||
             levelCompleted ||
             !gateUnlocked ||
             gateProgress < 0.99f)
@@ -1021,17 +1036,22 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
     public void ReturnAfterLoot()
     {
-        if (!Victory || battle.HasLoot || levelCompleted) return;
+        if (InVictoryShot || !Victory || battle.HasLoot || levelCompleted) return;
         autoReturnTried = true;
         CompleteLevel();
     }
 
     private void CompleteLevel()
     {
-        if (levelCompleted)
+        if (InVictoryShot || levelCompleted)
             return;
 
         if (GetComponent<DungeonInventory>().IsOpen) return;
+        if(stage.IsBoss && battle.HasLoot)
+        {
+            ShowNotification("Dekati peti emas. Tekan F atau ketuk Pick up.");
+            return;
+        }
         if (journey == null || !journey.CrossGateway())
         {
             ShowNotification("Save failed. Step back and enter the gateway again.");
@@ -1099,7 +1119,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
     private void OnGUI()
     {
-        if(levelCompleted && stage.Malgrath) return;
+        if(InVictoryShot || (levelCompleted && stage.Malgrath)) return;
         if (!initialized)
             return;
 
@@ -1154,6 +1174,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
             RemainingEnemies > 0 ? "Bersihkan ruang kedua" :
             !gateUnlocked ? "Gunakan IGNIS (E) di dekat obor" :
             battle.HasLoot ? "Ambil loot sebelum keluar" : "Masuki gerbang hijau";
+        if(stage.IsBoss && bossDefeated && battle.HasLoot) goal="Ambil peti emas  /  F atau Pick up";
         GUI.Label(new Rect(x+12,y+62,250,22),goal,text);
         string counts = "Musuh tersisa  " + RemainingEnemies;
         if(stage.RuinsLayout) counts=storm.Detail;
@@ -1166,8 +1187,10 @@ public class DungeonPuzzleSystem : MonoBehaviour
         if (journey.Replay && gateUnlocked) counts = "Latihan tanpa hadiah";
         GUI.Label(new Rect(x+12,y+89,250,22),counts,text);
         text.normal.textColor = gateUnlocked ? Color.green : new Color(1,.6f,.24f);
-        GUI.Label(new Rect(x+12,y+116,250,25),"Gerbang " + stage.Heading +
-            (gateUnlocked ? " terbuka" : " terkunci"),text);
+        bool treasure=stage.IsBoss && bossDefeated && battle.HasLoot;
+        if(treasure) text.normal.textColor=new Color(1,.78f,.27f);
+        GUI.Label(new Rect(x+12,y+116,250,25),treasure ? battle.ChestHint() :
+            "Gerbang " + stage.Heading + (gateUnlocked ? " terbuka" : " terkunci"),text);
 
         if (notificationTimer > 0f)
         {

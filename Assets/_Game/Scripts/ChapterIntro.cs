@@ -11,6 +11,7 @@ public sealed class ChapterIntro : MonoBehaviour
     private float originalSize;
     private Transform egg, dragon;
     private Material shell;
+    private bool briefing;
     private bool running, boss, ice, storm, abyss;
     private float elapsed;
     private Behaviour[] frozen;
@@ -69,6 +70,20 @@ public sealed class ChapterIntro : MonoBehaviour
         float duration = boss ? 4.2f : 5.8f;
         Vector3 focus = boss ? new Vector3(0,1.8f,16) : new Vector3(0,1,2);
         Vector3 eye = focus + (boss ? new Vector3(5,4,-12) : new Vector3(3,3,-6));
+        if(boss)
+        {
+            var route=GetComponent<CampJourney>();
+            var talk=KeeperLines.Boss(route.Stage.Number,false);
+            if(!route.Replay && !KeeperDialogue.Read(talk.Id))
+            {
+                briefing=true;
+                view.transform.position=eye;
+                view.transform.LookAt(focus);
+                view.orthographicSize=4.6f;
+                yield return KeeperDialogue.For(gameObject).Play(talk,route.Stage.Name.ToUpperInvariant()+"   /   PERSIAPAN");
+                briefing=false;
+            }
+        }
         while (elapsed < duration)
         {
             bool skip = (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) ||
@@ -113,7 +128,7 @@ public sealed class ChapterIntro : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!running) return;
+        if (!running || briefing) return;
         var old = GUI.matrix;
         float k = Mathf.Min(Screen.height/720f,Screen.width/1024f);
         if (k <= 0) return;

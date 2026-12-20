@@ -349,7 +349,7 @@ public sealed class FrozenDepths : MonoBehaviour
             {
                 hatch=false;
                 combat.BeginEncounter();
-                Say("Tab / GANTI untuk bertukar naga. E / GLACIUS untuk Frost Wave.",4);
+                lesson.Begin(dragon,NdogDragon.Glacius);
             }
         }
         if(beacon && !lit)
@@ -379,9 +379,15 @@ public sealed class FrozenDepths : MonoBehaviour
         }
     }
 
+    private readonly SwitchLesson lesson=new SwitchLesson();
     private void OnGUI()
     {
-        if(!Playing || clock>=messageUntil || string.IsNullOrEmpty(message)) return;
+        if(!Playing) return;
+        if(clock>=messageUntil || string.IsNullOrEmpty(message))
+        {
+            if(!Solved) lesson.Draw(combat.Remaining==0);
+            return;
+        }
         var old=GUI.color;
         float w=Mathf.Min(650,Screen.width*.63f);
         Rect box=new Rect((Screen.width-w)/2,Screen.height*.24f,w,68);

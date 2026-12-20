@@ -48,7 +48,8 @@ public sealed class NdogProgress
             !ValidLevel(ignisLevel,ignisXP,80,40) ||
             !ValidLevel(glaciusLevel,glaciusXP,80,40) ||
             !ValidLevel(voltraLevel,voltraXP,80,40)) return false;
-        if (HasPendingLoot && completed!=ChapterOne.Last) return false;
+        if (HasPendingLoot && completed!=ChapterOne.Last && completed!=ChapterOne.IceLast &&
+            completed!=ChapterOne.StormLast && completed!=ChapterOne.FinalLast) return false;
         return blade>=0 && blade<=3 && armor>=0 && armor<=3 &&
             CanAdd(gold,pendingGold) && CanAdd(materials,pendingMaterials) && CanAdd(potions,pendingPotions);
     }
@@ -60,7 +61,9 @@ public sealed class NdogProgress
         level>=1 && level<=50 && xp>=0 && (level==50 ? xp==0 : xp<first+step*(level-1));
 
     // Call on a copy. Only publish that copy to the HUD after Commit succeeds.
-    public bool ClaimIgnaroth()
+    public bool ClaimIgnaroth() => ClaimBossLoot();
+
+    public bool ClaimBossLoot()
     {
         if (!HasPendingLoot || !Valid()) return false;
         gold+=pendingGold;

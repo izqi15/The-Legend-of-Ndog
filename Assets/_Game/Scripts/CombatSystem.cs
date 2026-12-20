@@ -76,6 +76,7 @@ public class CombatSystem : MonoBehaviour
 
     private class Drop
     {
+        public bool chest;
         public Transform model;
         public Vector3 origin;
         public int coins, ore, potions;
@@ -105,8 +106,8 @@ public class CombatSystem : MonoBehaviour
         if (level==6 && id==NdogDragon.Glacius) ice=true;
         else if (level==11 && id==NdogDragon.Voltra && ice) storm=true;
         else return false;
-        levelNotice=id+" bergabung!  Tab / GANTI untuk berganti naga";
-        noticeUntil=Time.time+5f;
+        levelNotice=id+" bergabung!";
+        noticeUntil=Time.time+2.6f;
         return true;
     }
 
@@ -175,15 +176,16 @@ public class CombatSystem : MonoBehaviour
         // Roll items independently after granting XP. Never spawn an empty pickup.
         int chance = boss ? bossPotionChance : elite ? elitePotionChance : goblinPotionChance;
         int potionCount = Roll(chance) ? 1 : 0;
-        int goldCount = boss ? 50 : (Roll(elite ? 85 : 55) ? Random.Range(4, 10) : 0);
-        int materialCount = boss ? 5 : (Roll(elite ? 55 : 25) ? Random.Range(1, 3) : 0);
+        int goldCount = boss ? Random.Range(40,61) : (Roll(elite ? 85 : 55) ? Random.Range(4, 10) : 0);
+        int materialCount = boss ? Random.Range(4,7) : (Roll(elite ? 55 : 25) ? Random.Range(1, 3) : 0);
         if (journey.Stage.Number == 1 && defeatedEnemies == 1) potionCount = 1;
         if (goldCount + materialCount + potionCount == 0) return;
 
-        if (boss && (journey.Stage.Cryomor || journey.Stage.Voltazar || journey.Stage.Malgrath))
+        if(boss)
         {
-            // Boss death is the checkpoint. Include rewards in the same snapshot.
-            bag.Store(goldCount,materialCount,potionCount);
+            Transform chest=BossTreasure.Build(transform,journey.Stage,position,player.position);
+            drops.Add(new Drop { chest=true, model=chest,origin=chest.position+Vector3.up*.45f,
+                coins=goldCount,ore=materialCount,potions=potionCount });
             return;
         }
         // Keep a drop on the actual floor even if the enemy was knocked off a ledge.
@@ -216,8 +218,11 @@ public class CombatSystem : MonoBehaviour
         {
             Drop drop = drops[i];
             if (drop.model == null) { drops.RemoveAt(i); continue; }
-            drop.model.rotation = Quaternion.Euler(35f, Time.time * 105f, 45f);
-            drop.model.position = drop.origin + Vector3.up * (Mathf.Sin(Time.time * 3f) * 0.1f);
+            if(!drop.chest)
+            {
+                drop.model.rotation = Quaternion.Euler(35f, Time.time * 105f, 45f);
+                drop.model.position = drop.origin + Vector3.up * (Mathf.Sin(Time.time * 3f) * 0.1f);
+            }
             Vector3 offset = player.position - drop.origin;
             if (Mathf.Abs(offset.y) > 1.3f) continue;
             offset.y = 0;
@@ -236,7 +241,17 @@ public class CombatSystem : MonoBehaviour
         bag.Offer(details.Trim());
         if (!bag.PickRequested && (Keyboard.current == null ||
             !Keyboard.current.fKey.wasPressedThisFrame)) return;
-        if (!bag.Store(nearest.coins, nearest.ore, nearest.potions)) return;
+        if(nearest.chest)
+        {
+            if(!journey.TakeBossChest(nearest.coins,nearest.ore,nearest.potions))
+            {
+                bag.Offer(null);
+                levelNotice="Save gagal. Peti tetap ada. Coba lagi.";
+                noticeUntil=Time.time+3;
+                return;
+            }
+        }
+        else if (!bag.Store(nearest.coins, nearest.ore, nearest.potions)) return;
         AddPopup(player.position + Vector3.up * 2.8f,
             "+ Loot", new Color(1f, 0.8f, 0.25f));
         Destroy(nearest.model.gameObject);
@@ -306,8 +321,22 @@ public class CombatSystem : MonoBehaviour
     public int Remaining => journey.Stage.Guards.Length - defeatedEnemies;
     public IReadOnlyList<DungeonEnemy> Enemies => enemies;
     public bool HasLoot => drops.Count != 0;
+    public string ChestHint()
+    {
+        foreach(var drop in drops)
+        {
+            if(!drop.chest || !drop.model) continue;
+            Vector3 delta=transform.InverseTransformVector(drop.origin-player.position);
+            delta.y=0;
+            if(delta.magnitude<=1.8f) return "Tekan F atau ketuk Pick up";
+            string dir=Mathf.Abs(delta.x)>Mathf.Abs(delta.z)
+                ? (delta.x>0?"timur":"barat") : (delta.z>0?"utara":"selatan");
+            return "Peti di "+dir+"   /   "+Mathf.CeilToInt(delta.magnitude)+" m";
+        }
+        return "";
+    }
 
-    // The level 5 arena contains only Ignaroth. Snapshot the exact original roll.
+    // Each boss arena contains a single chest. Preserve the original roll.
     // A picked-up drop is already in the bag and is no longer in this list.
     public void SnapshotBossLoot(NdogProgress snapshot)
     {
@@ -317,6 +346,7 @@ public class CombatSystem : MonoBehaviour
         if (journey.Replay || journey.InCamp || !journey.Stage.IsBoss) return;
         foreach (var drop in drops)
         {
+            if(!drop.chest) continue;
             snapshot.pendingGold+=drop.coins;
             snapshot.pendingMaterials+=drop.ore;
             snapshot.pendingPotions+=drop.potions;
@@ -443,6 +473,7 @@ public class CombatSystem : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         Mouse mouse = Mouse.current;
         bool mobileAttack = MobileInput.ConsumeAttack();
+        if(Time.timeScale<=0 || (puzzle && puzzle.InVictoryShot)) return;
         CollectDrops();
         if (puzzle != null && puzzle.LevelCompleted) return;
         {
