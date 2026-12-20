@@ -58,6 +58,7 @@
     <Compile Include="Assets/_Game/Scripts/ChapterIntro.cs" />
     <Compile Include="Assets/_Game/Scripts/CombatSystem.cs" />
     <Compile Include="Assets/_Game/Scripts/DragonCompanion.cs" />
+    <Compile Include="Assets/_Game/Scripts/KeeperPrologue.cs" />
     <Compile Include="Assets/_Game/Scripts/DungeonPuzzleSystem.cs" />
     <Compile Include="Assets/_Game/Scripts/PrototypeSetup.cs" />
     <Compile Include="Assets/_Game/Scripts/KeeperModel.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="Assets/_Game/Scripts/DungeonEnemy.cs" />
     <Compile Include="Assets/_Game/Scripts/CampJourney.cs" />
     <Compile Include="Assets/_Game/Scripts/NdogSave.cs" />
+    <Compile Include="Assets/_Game/Scripts/IgnisCare.cs" />
     <Compile Include="Assets/_Game/Scripts/DungeonInventory.cs" />
     <Compile Include="Assets/_Game/Scripts/FireDungeonGenerator.cs" />
     <Compile Include="Assets/_Game/Scripts/HealthSystem.cs" />

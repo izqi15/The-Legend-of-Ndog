@@ -262,6 +262,22 @@ public class CombatSystem : MonoBehaviour
     public IReadOnlyList<DungeonEnemy> Enemies => enemies;
     public bool HasLoot => drops.Count != 0;
 
+    // The level 5 arena contains only Ignaroth. Snapshot the exact original roll.
+    // A picked-up drop is already in the bag and is no longer in this list.
+    public void SnapshotBossLoot(NdogProgress snapshot)
+    {
+        snapshot.pendingGold=0;
+        snapshot.pendingMaterials=0;
+        snapshot.pendingPotions=0;
+        if (journey.Replay || journey.InCamp || !journey.Stage.IsBoss) return;
+        foreach (var drop in drops)
+        {
+            snapshot.pendingGold+=drop.coins;
+            snapshot.pendingMaterials+=drop.ore;
+            snapshot.pendingPotions+=drop.potions;
+        }
+    }
+
     public void RegisterBoss(IgnarothBoss boss)
     {
         if (boss == null || enemies.Contains(boss)) return;

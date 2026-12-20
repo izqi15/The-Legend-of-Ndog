@@ -301,6 +301,14 @@ public sealed class DungeonInventory : MonoBehaviour
         return Label(board,value,x-600,320-y,w,h,size,color);
     }
 
+    private int hiddenStart,hiddenEnd;
+    private Text careLabel;
+    public void ShowCompanion(DragonCompanion dragon)
+    {
+        ignis=dragon;
+        for(int i=hiddenStart;i<hiddenEnd;i++) board.GetChild(i).gameObject.SetActive(false);
+    }
+
     private void BuildBag(Transform root)
     {
         combat = GetComponent<CombatSystem>();
@@ -318,6 +326,19 @@ public sealed class DungeonInventory : MonoBehaviour
         var frame = Box(veil,"Ignis | Inventory",Mid,0,0,1200,640,Color.white);
         frame.sprite = Decode(FramePNG);
         board = frame.rectTransform;
+        var journey=GetComponent<CampJourney>();
+        if (journey && journey.WaitingForIgnis)
+        {
+            hiddenStart=board.childCount;
+            // The original portrait and name are baked into FramePNG.
+            Box(board,"Empty companion slot",Mid,-447,145,222,260,new Color(.063f,.059f,.098f,1));
+            Box(board,"Diamond",Mid,-447,182,60,60,Amber).rectTransform.localRotation=Quaternion.Euler(0,0,45);
+            Box(board,"Inset",Mid,-447,182,54,54,Ink).rectTransform.localRotation=Quaternion.Euler(0,0,45);
+            Caption("?",153,138,70,58,31,Amber);
+            Caption("PENDAMPING",153,214,212,32,18,Amber);
+            careLabel=Caption("Belum ditemukan",153,244,208,32,16,Ivory);
+            hiddenEnd=board.childCount;
+        }
 
         string[] titles = { "All items", "Currency", "Materials", "Potions" };
         for (int i=0;i<4;i++)
@@ -409,6 +430,12 @@ public sealed class DungeonInventory : MonoBehaviour
     private void UpdateCard()
     {
         if(board==null || !IsOpen) return;
+        if (careLabel && !ignis)
+        {
+            var route=GetComponent<CampJourney>();
+            careLabel.text=route.Carrying ? "Ignis digendong" :
+                route.Opening==IgnisCare.Phase.Resting ? "Ignis dirawat" : "Belum ditemukan";
+        }
         float a=Mathf.Clamp01((Time.unscaledTime-animStart)*6f);
         float fit=Mathf.Min(1f,(float)Screen.width/Mathf.Max(1,Screen.height)*720f/1230f);
         board.localScale=Vector3.one*fit;
@@ -418,7 +445,7 @@ public sealed class DungeonInventory : MonoBehaviour
         if(combat!=null)
         {
             keeperLevel.text="Lv. "+combat.KeeperLevel;
-            dragonHP.text="Lv. "+combat.IgnisLevel+"   HP "+Stat(dragon);
+            dragonHP.text=dragon==null ? "" : "Lv. "+combat.IgnisLevel+"   HP "+Stat(dragon);
         }
         healthText.text="HP  "+Stat(keeper);
         bool needs=keeper!=null && !keeper.IsDead && keeper.CurrentHealth<keeper.MaxHealth ||

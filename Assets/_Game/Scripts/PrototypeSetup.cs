@@ -59,6 +59,18 @@ public class PrototypeSetup : MonoBehaviour
     {
         var journey = ComponentOrAdd<CampJourney>();
         if (!journey.Begin()) return false;
+        if (journey.StartPrologue)
+        {
+            var stage = new GameObject("Prologue - Sisa Pertempuran");
+            stage.AddComponent<KeeperPrologue>().Begin(journey.ReturnWithIgnis);
+        }
+        else BuildAdventure(journey);
+        return true;
+    }
+
+    // Delay every combat, dungeon and HUD component until the film has finished.
+    private void BuildAdventure(CampJourney journey)
+    {
         var generator = ComponentOrAdd<FireDungeonGenerator>();
         generator.enabled = !journey.InCamp;
         if (journey.InCamp) ComponentOrAdd<EmberCamp>().Build();
@@ -69,14 +81,33 @@ public class PrototypeSetup : MonoBehaviour
         var combat = ComponentOrAdd<CombatSystem>();
         combat.Initialize(player);
         playerHealth = player.GetComponent<HealthSystem>();
-        var companion = ComponentOrAdd<DragonCompanion>();
-        companion.Initialize(player);
+        DragonCompanion companion = null;
+        if (journey.FirstCamp)
+        {
+            var camp = transform.Find("Ember Camp");
+            if (camp)
+                foreach (Transform child in camp)
+                    if (child.name=="Egg") child.gameObject.SetActive(false);
+            var blade=model.SwordHand.Find("Keeper Sword");
+            if (blade) blade.gameObject.SetActive(false);
+            KeeperPrologue.Sheathe(player.Find("Keeper"));
+        }
+        if (!journey.WaitingForIgnis)
+        {
+            companion=ComponentOrAdd<DragonCompanion>();
+            companion.Initialize(player);
+        }
         if (!journey.InCamp)
         {
             ComponentOrAdd<DungeonPuzzleSystem>().Initialize(player);
             ComponentOrAdd<DungeonMinimap>().Initialize(player, transform.Find("Chapter 1 - Fire Dungeon"));
         }
         ComponentOrAdd<MobileControlsUI>().Initialize();
+        if (journey.WaitingForIgnis)
+        {
+            var skill=transform.Find("Mobile Controls Canvas/Safe Area/IGNIS Button");
+            if (skill) skill.gameObject.SetActive(false);
+        }
         ApplyControlSettings();
         journey.Bind(player,combat);
         if (journey.InCamp)
@@ -84,11 +115,21 @@ public class PrototypeSetup : MonoBehaviour
             gameCamera.clearFlags = CameraClearFlags.SolidColor;
             gameCamera.backgroundColor = new Color(.05f,.1f,.17f);
         }
-        else if (!journey.Replay && (journey.Stage.Number == 1 || journey.Stage.IsBoss))
+        else if (!journey.Replay && journey.Stage.IsBoss)
             gameObject.AddComponent<ChapterIntro>().Play(gameCamera,companion.ModelRoot,journey.Stage.IsBoss);
         var pause = new GameObject("Ndog Pause Menu", typeof(RectTransform));
         pause.AddComponent<NdogMainMenu>().InstallPause(this,playerHealth);
-        return true;
+    }
+
+    public void ReleaseIgnis()
+    {
+        MobileInput.Reset();
+        var dragon=ComponentOrAdd<DragonCompanion>();
+        dragon.Initialize(player);
+        dragon.ModelRoot.position=EmberCamp.Stations[2]+Vector3.up*1.55f;
+        GetComponent<DungeonInventory>().ShowCompanion(dragon);
+        var skill=transform.Find("Mobile Controls Canvas/Safe Area/IGNIS Button");
+        if (skill) skill.gameObject.SetActive(true);
     }
 
     private bool mirrored;

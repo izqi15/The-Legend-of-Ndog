@@ -56,9 +56,11 @@
     <Compile Include="Assets/_Game/Scripts/Editor/ChapterBuild.cs" />
     <Compile Include="Assets/_Game/Scripts/Editor/ChapterPreview.cs" />
     <Compile Include="Assets/_Game/Scripts/Editor/ChapterOneCheck.cs" />
+    <Compile Include="Assets/_Game/Scripts/Editor/NdogSaveV3Check.cs" />
     <Compile Include="Assets/_Game/Scripts/Editor/IgnisEvolutionPreview.cs" />
     <Compile Include="Assets/_Game/Scripts/Editor/NdogSaveCheck.cs" />
     <Compile Include="Assets/TutorialInfo/Editor/ReadmeEditor.cs" />
+    <Compile Include="Assets/_Game/Scripts/Editor/IgnisCarePreview.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

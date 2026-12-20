@@ -165,7 +165,7 @@ public sealed class NdogMainMenu : MonoBehaviour
         Action(home,"MAIN MENU",0,-144,366,()=>Show(exit,cancel));
         BuildOptions();
         exit=Panel("Kembali ke Main Menu?",650,328);
-        string note=journey.InCamp ? "Progres di Camp sudah menggunakan Auto Save." :
+        string note=journey.FirstCamp ? "Kamu akan kembali ke Ember Camp saat memilih Play." : journey.InCamp ? "Progres di Camp sudah menggunakan Auto Save." :
             journey.Replay ? "Latihan akan berakhir. Save Camp tetap aman." :
             "EXP dan loot yang belum tersimpan akan hilang.\nPlay akan memuat Auto Save terakhir.";
 #if UNITY_EDITOR
@@ -329,14 +329,32 @@ public sealed class NdogMainMenu : MonoBehaviour
 
     void RefreshStatus()
     {
-        if (!new NdogSave().Load(out var profile))
+        var reader=new NdogSave();
+        if (!reader.Load(out var profile))
         {
-            status.text="Save tidak terbaca. File asli tetap disimpan.";
+            status.text=reader.Message;
             play.interactable=false;
+            return;
+        }
+        if (!profile.PlayableHere)
+        {
+            status.text="Profil ini memerlukan chapter berikutnya.";
+            play.interactable=false;
+            return;
+        }
+        if (profile.completed==0 && IgnisCare.Current()!=IgnisCare.Phase.Adventure)
+        {
+            var phase=IgnisCare.Current();
+            status.text="Ember Camp   /   "+(phase==IgnisCare.Phase.Carried ? "Bawa Ignis" :
+                phase==IgnisCare.Phase.Resting ? "Perawatan Ignis" :
+                phase==IgnisCare.Phase.Ready ? "Ignis siap" : "Awal perjalanan");
+            play.interactable=true;
             return;
         }
         int n = ChapterOne.Resolve(profile.completed,0);
         status.text = n==0 ? "Ember Camp" : "Level "+n+"   /   "+ChapterOne.For(n).Name;
+        if (profile.HasPendingLoot) status.text="Ember Camp   /   Loot Ignaroth tersedia";
+        if (reader.Recovered) status.text+="  (cadangan)";
         play.interactable=true;
     }
 

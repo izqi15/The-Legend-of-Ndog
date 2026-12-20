@@ -48,7 +48,7 @@ public sealed class IgnarothBoss : DungeonEnemy
         boss.guardRotation = gate.rotation;
         boss.keeper = hero.GetComponent<HealthSystem>();
         boss.hp = root.GetComponent<HealthSystem>();
-        boss.hp.Initialize(500f);
+        boss.hp.Initialize(2000f);
         boss.hp.OnDeath += boss.Die;
         boss.Build();
         boss.clock = 1.2f;
@@ -386,7 +386,7 @@ public sealed class IgnarothBoss : DungeonEnemy
         style.fontSize = Mathf.RoundToInt(h);
         style.alignment = TextAnchor.MiddleCenter;
         style.normal.textColor = Color.white;
-        GUI.Label(new Rect(x, h, w, 2*h), "IGNAROTH   " + Mathf.CeilToInt(hp.CurrentHealth) + " / 1200", style);
+        GUI.Label(new Rect(x, h, w, 2*h), "IGNAROTH   " + Mathf.CeilToInt(hp.CurrentHealth) + " / 2000", style);
         string action = state == State.Warning ? (slam ? "GROUND SLAM" : "LAVA ERUPTION")
             : (furious ? "ENRAGED" : "WARDEN OF THE FIRST FLAME");
         GUI.Label(new Rect(x, 3.7f*h, w, 1.9f*h), action, style);

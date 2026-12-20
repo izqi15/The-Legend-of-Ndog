@@ -14,7 +14,21 @@ public sealed class CampJourney : MonoBehaviour
     public NdogProgress Profile { get; private set; }
     public ChapterOne Stage { get; private set; }
     private static int requestedReplay;
+    private static bool entering;
+    public bool FirstCamp { get; private set; }
+    public bool StartPrologue { get; private set; }
     private int selection = 1;
+    private IgnisCare care;
+    private int secondsShown=-1;
+    public IgnisCare.Phase Opening { get; private set; }
+    public bool WaitingForIgnis => FirstCamp && Opening!=IgnisCare.Phase.Ready;
+    public bool Carrying => FirstCamp && Opening==IgnisCare.Phase.Carried;
+
+    public void ReturnWithIgnis()
+    {
+        if (!StartPrologue || travelling) return;
+        Reload(false);
+    }
     public void Retry() { if (!travelling) Reload(Replay); }
     private NdogSave saves;
     private CombatSystem combat;
@@ -30,7 +44,7 @@ public sealed class CampJourney : MonoBehaviour
     private static readonly Color Gold = new Color(1f,.78f,.41f);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetRoute() { requestedReplay = 0; }
+    private static void ResetRoute() { requestedReplay = 0; entering=false; }
 
     public bool Begin()
     {
@@ -41,15 +55,26 @@ public sealed class CampJourney : MonoBehaviour
 #endif
         int request = requestedReplay;
         requestedReplay = 0;
+        bool fromGate=entering;
+        entering=false;
         if (!saves.Load(out NdogProgress p))
         {
             damagedSave = true;
             Debug.LogError("Both Camp save slots unreadable. Files kept at " + Application.persistentDataPath);
             return false;
         }
+        if (!p.PlayableHere)
+        {
+            damagedSave=true;
+            Debug.LogWarning("[Ndog] This profile requires a later chapter. Save left untouched.");
+            return false;
+        }
         Profile = p;
         int level = ChapterOne.Resolve(p.completed, request);
-        InCamp = level == 0;
+        Opening = p.completed==0 ? IgnisCare.Current() : IgnisCare.Phase.Adventure;
+        StartPrologue=fromGate && Opening==IgnisCare.Phase.BeforeEgg;
+        FirstCamp=Opening!=IgnisCare.Phase.Adventure && !StartPrologue;
+        InCamp=FirstCamp || level==0;
         Replay = !InCamp && level <= p.completed;
         if (!InCamp) Stage = ChapterOne.For(level);
         selection = Replay ? level : 1;
@@ -62,7 +87,7 @@ public sealed class CampJourney : MonoBehaviour
     {
         if (damagedSave)
             GUI.Box(new Rect(12,12,Screen.width-24,100),
-                "Cannot read Camp save. Original files preserved.\n" + Application.persistentDataPath);
+                "Profil tidak bisa dibuka di versi ini. File asli tetap disimpan.\n" + Application.persistentDataPath);
     }
 
     public void Bind(Transform player, CombatSystem battle)
@@ -76,7 +101,19 @@ public sealed class CampJourney : MonoBehaviour
         {
             Transform attack = transform.Find("Mobile Controls Canvas/Safe Area/ATTACK Button");
             if (attack != null) attack.gameObject.SetActive(false);
-            Tell(saves.Commit(Profile) ? "Camp saved" : "Save failed. Previous checkpoint retained.");
+            if (FirstCamp)
+            {
+                care=gameObject.AddComponent<IgnisCare>();
+                care.Bind(player,Opening);
+                if (Carrying) Tell("Gendong Ignis ke inkubator di timur.");
+                else if (Opening!=IgnisCare.Phase.Resting) Tell("Ikuti jalan ke gerbang utara.");
+                RefreshZone();
+                return;
+            }
+            bool restored=saves.Recovered;
+            if (!saves.Commit(Profile)) Tell("Gagal menyimpan. Save sebelumnya dipertahankan.");
+            else if (Profile.HasPendingLoot) Tell("Ambil loot Ignaroth di api unggun.");
+            else Tell(restored ? "Save cadangan dipulihkan." : "Camp tersimpan.");
             RefreshZone();
         }
         else
@@ -112,6 +149,7 @@ public sealed class CampJourney : MonoBehaviour
         p.gold = bag.Gold;
         p.materials = bag.Materials;
         p.potions = bag.Potions;
+        if (Stage.IsBoss) combat.SnapshotBossLoot(p);
         if (!saves.Commit(p)) return false;
         Profile = p;
         return true;
@@ -166,12 +204,51 @@ public sealed class CampJourney : MonoBehaviour
             return;
         }
         if (!InCamp) return;
+        if (FirstCamp && Opening==IgnisCare.Phase.Resting)
+        {
+            if (care.Finish())
+            {
+                Opening=IgnisCare.Phase.Ready;
+                GetComponent<PrototypeSetup>().ReleaseIgnis();
+                Tell("Ignis siap menemanimu!");
+                RefreshZone();
+            }
+            else if (secondsShown!=care.Remaining) RefreshZone();
+        }
         int here = Nearby();
         if (here != zone) RefreshZone();
+        if (Carrying && zone==2 && ClickedNest()) { Act(false); return; }
+        if (FirstCamp && Opening==IgnisCare.Phase.BeforeEgg && zone==4)
+        {
+            Vector3 gateOffset=hero.position-EmberCamp.Stations[4];
+            if (Mathf.Abs(gateOffset.x)<1.45f && gateOffset.z>=-.35f)
+            {
+                Act(false);
+                return;
+            }
+        }
         Keyboard k = Keyboard.current;
         if (k == null) return;
         if (k.fKey.wasPressedThisFrame && primary.gameObject.activeSelf) Act(false);
         else if (k.gKey.wasPressedThisFrame && secondary.gameObject.activeSelf) Act(true);
+    }
+
+    // Screen-space hit area over the raised platform. The HUD button works too.
+    private bool ClickedNest()
+    {
+        Vector2 pixel;
+        var touch=Touchscreen.current;
+        var mouse=Mouse.current;
+        if (touch!=null && touch.primaryTouch.press.wasPressedThisFrame)
+            pixel=touch.primaryTouch.position.ReadValue();
+        else if (mouse!=null && mouse.leftButton.wasPressedThisFrame)
+            pixel=mouse.position.ReadValue();
+        else return false;
+        var cam=Camera.main;
+        if (!cam) return false;
+        Vector3 center=cam.WorldToScreenPoint(EmberCamp.Stations[2]+Vector3.up*1.05f);
+        float radius=1.65f*Screen.height/(2f*cam.orthographicSize);
+        return center.z>0 && Vector2.Distance(pixel,(Vector2)center)<=radius;
     }
 
     private int Nearby()
@@ -180,7 +257,7 @@ public sealed class CampJourney : MonoBehaviour
         position.y = 0;
         for (int i=0; i<EmberCamp.Stations.Length; i++)
             if ((position-EmberCamp.Stations[i]).sqrMagnitude < 3.3f*3.3f) return i;
-        return 0;
+        return !FirstCamp && Profile.HasPendingLoot ? -1 : 0;
     }
 
     private void Tell(string value)
@@ -198,6 +275,54 @@ public sealed class CampJourney : MonoBehaviour
     private void RefreshZone()
     {
         zone = Nearby();
+        if (FirstCamp)
+        {
+            bool canLeave=Opening==IgnisCare.Phase.BeforeEgg || Opening==IgnisCare.Phase.Ready;
+            primary.gameObject.SetActive((zone==4 && canLeave) || (zone==2 && Carrying));
+            secondary.gameObject.SetActive(false);
+            ((RectTransform)primary.transform).anchoredPosition=new Vector2(0,-124);
+            if (Carrying)
+            {
+                title.text="IGNIS   /   BARU MENETAS";
+                body.text=zone==2 ? "Klik inkubator atau tekan F untuk meletakkan Ignis." :
+                    "Bawa Ignis ke inkubator biru di timur Camp.";
+                primaryText.text="[F] Letakkan Ignis";
+                return;
+            }
+            if (Opening==IgnisCare.Phase.Resting)
+            {
+                secondsShown=care.Remaining;
+                title.text="PERAWATAN IGNIS   /   "+(secondsShown/60).ToString("00")+":"+(secondsShown%60).ToString("00");
+                body.text="Ignis sedang beristirahat. Kamu boleh menjelajahi Camp.";
+                return;
+            }
+            if (Opening==IgnisCare.Phase.Ready)
+            {
+                title.text=zone==4 ? "CHAPTER 1   /   THE AWAKENING OF FIRE" : "IGNIS   /   SIAP";
+                body.text=zone==4 ? "Mulai petualangan bersama Ignis." : "Pergi ke gerbang utara untuk memulai Chapter 1.";
+                primaryText.text="[F] Mulai Chapter 1";
+                return;
+            }
+            title.text = zone==4 ? "GERBANG UTARA" : zone==2 ? "INKUBATOR   /   KOSONG" :
+                zone==1 ? "TEMPAT TEMPA" : zone==3 ? "TENDA PERBEKALAN" : "EMBER CAMP";
+            body.text = zone==4 ? "Cari sisa pertempuran di dalam dungeon." :
+                zone==2 ? "Belum ada telur di sini." :
+                zone==1 ? "Belum ada bahan untuk ditempa." :
+                zone==3 ? "Kantung emasmu masih kosong." : "Lewati api unggun menuju gerbang utara.";
+            primaryText.text = "[F] Masuk Dungeon";
+            return;
+        }
+        if (zone==0 && Profile.HasPendingLoot)
+        {
+            primary.gameObject.SetActive(true);
+            secondary.gameObject.SetActive(false);
+            ((RectTransform)primary.transform).anchoredPosition=new Vector2(0,-124);
+            title.text="LOOT IGNAROTH";
+            body.text=Profile.pendingGold+" Gold   /   "+Profile.pendingMaterials+" Material   /   "+
+                Profile.pendingPotions+" Potion";
+            primaryText.text="[F] Ambil Loot";
+            return;
+        }
         primary.gameObject.SetActive(zone == 1 || zone == 3 || zone == 4);
         secondary.gameObject.SetActive(zone == 1 || zone == 4);
         ((RectTransform)primary.transform).anchoredPosition = new Vector2(zone == 1 || zone == 4 ? -122 : 0, -124);
@@ -246,6 +371,37 @@ public sealed class CampJourney : MonoBehaviour
         lockUntil = Time.unscaledTime + .28f;
         if (Replay) { Reload(false); return; }
         if (!InCamp || Nearby() != zone) return;
+        if (FirstCamp)
+        {
+            if (alternate) return;
+            if (Carrying && zone==2)
+            {
+                care.Place();
+                Opening=care.State;
+                RefreshZone();
+                return;
+            }
+            if (zone!=4) return;
+            if (Opening==IgnisCare.Phase.Ready) IgnisCare.EnterChapter();
+            else if (Opening==IgnisCare.Phase.BeforeEgg) entering=true;
+            else return;
+            Reload(false);
+            return;
+        }
+        if (zone==0 && Profile.HasPendingLoot && !alternate)
+        {
+            var claim=Profile.Copy();
+            if (!claim.ClaimIgnaroth() || !saves.Commit(claim))
+            {
+                Tell("Gagal menyimpan. Loot belum diambil.");
+                return;
+            }
+            Profile=claim;
+            bag.ApplyBalance(claim);
+            RefreshZone();
+            Tell("Loot Ignaroth masuk inventaris.");
+            return;
+        }
         if (zone == 4)
         {
             if (alternate) { selection = selection % Profile.completed + 1; RefreshZone(); }
