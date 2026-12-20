@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "The-Legend-of-Ndog.slnx",
+    "dotnet.defaultSolution": "The legend of Ndog.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }

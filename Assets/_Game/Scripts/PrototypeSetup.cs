@@ -42,10 +42,23 @@ public class PrototypeSetup : MonoBehaviour
         return existing != null ? existing : gameObject.AddComponent<T>();
     }
 
+    private float stickResponse = 1f;
+
     private void Start()
     {
+        if (NdogMainMenu.SkipMenu)
+        {
+            StartAdventure();
+            return;
+        }
+        var screen = new GameObject("Ndog Main Menu", typeof(RectTransform));
+        screen.AddComponent<NdogMainMenu>().Open(StartAdventure);
+    }
+
+    private bool StartAdventure()
+    {
         var journey = ComponentOrAdd<CampJourney>();
-        if (!journey.Begin()) { enabled = false; return; }
+        if (!journey.Begin()) return false;
         var generator = ComponentOrAdd<FireDungeonGenerator>();
         generator.enabled = !journey.InCamp;
         if (journey.InCamp) ComponentOrAdd<EmberCamp>().Build();
@@ -64,6 +77,7 @@ public class PrototypeSetup : MonoBehaviour
             ComponentOrAdd<DungeonMinimap>().Initialize(player, transform.Find("Chapter 1 - Fire Dungeon"));
         }
         ComponentOrAdd<MobileControlsUI>().Initialize();
+        ApplyControlSettings();
         journey.Bind(player,combat);
         if (journey.InCamp)
         {
@@ -72,6 +86,32 @@ public class PrototypeSetup : MonoBehaviour
         }
         else if (!journey.Replay && (journey.Stage.Number == 1 || journey.Stage.IsBoss))
             gameObject.AddComponent<ChapterIntro>().Play(gameCamera,companion.ModelRoot,journey.Stage.IsBoss);
+        var pause = new GameObject("Ndog Pause Menu", typeof(RectTransform));
+        pause.AddComponent<NdogMainMenu>().InstallPause(this,playerHealth);
+        return true;
+    }
+
+    private bool mirrored;
+    public void ApplyControlSettings()
+    {
+        stickResponse = NdogMainMenu.Sensitivity;
+        if (mirrored != NdogMainMenu.LeftHand)
+        {
+            // Mirror only top-level controls, leaving labels and joystick input upright.
+            var root = transform.Find("Mobile Controls Canvas/Safe Area");
+            if (root != null)
+            {
+                mirrored = NdogMainMenu.LeftHand;
+                foreach (RectTransform item in root)
+                {
+                    Vector2 anchor = item.anchorMin;
+                    Vector2 offset = item.anchoredPosition;
+                    anchor.x = 1f - anchor.x;
+                    item.anchorMin = item.anchorMax = anchor;
+                    item.anchoredPosition = new Vector2(-offset.x, offset.y);
+                }
+            }
+        }
     }
 
     private void Update()
@@ -246,6 +286,9 @@ public class PrototypeSetup : MonoBehaviour
 
         // Mobile input
         Vector2 mobileMove = MobileInput.Move;
+        // Change response at partial deflection, keeping full travel at full speed.
+        if (mobileMove.sqrMagnitude > 0f && stickResponse != 1f)
+            mobileMove = mobileMove.normalized * Mathf.Pow(mobileMove.magnitude, 1f / stickResponse);
 
         horizontal += mobileMove.x;
         vertical += mobileMove.y;

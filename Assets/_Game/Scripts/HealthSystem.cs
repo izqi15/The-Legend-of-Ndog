@@ -25,6 +25,14 @@ public class HealthSystem : MonoBehaviour
         IsInvulnerable = false;
     }
 
+    // Changing the maximum must not register a hit or revive a resting dragon.
+    public void ResizeKeepingPercent(float maximum)
+    {
+        float fraction = Mathf.Clamp01(HealthPercent);
+        MaxHealth = Mathf.Max(1f, maximum);
+        CurrentHealth = MaxHealth * fraction;
+    }
+
     public bool TakeDamage(float damage)
     {
         if (IsDead || IsInvulnerable || damage <= 0f)

@@ -52,7 +52,171 @@ public class DragonCompanion : MonoBehaviour
     private bool initialized;
     public HealthSystem DragonHealth { get; private set; }
     private float recovery;
-    private const float IgnisMaxHP = 80f;
+    // GDD 4.1.2.9. The level in NdogSave is the single source of truth.
+    public const int YoungLevel = 4;
+    public const int AncientLevel = 6;
+
+    public static int StageFor(int level)
+    {
+        return level >= AncientLevel ? 3 : level >= YoungLevel ? 2 : 1;
+    }
+
+    public int EvolutionStage { get; private set; }
+    public string FormName => EvolutionStage == 3 ? "Ancient Ignis" :
+        EvolutionStage == 2 ? "Young Ignis" : "Baby Ignis";
+    public int NextEvolution => EvolutionStage == 1 ? YoungLevel :
+        EvolutionStage == 2 ? AncientLevel : 0;
+    public float IgnisMaxHP => EvolutionStage == 3 ? 120f : EvolutionStage == 2 ? 100f : 80f;
+    public float FireballPower => fireballDamage + 2f * (CurrentLevel - 1) +
+        (EvolutionStage == 3 ? 6f : EvolutionStage == 2 ? 3f : 0f);
+    public float BreathPower => skillDamage + 4f * (CurrentLevel - 1) +
+        (EvolutionStage == 3 ? 12f : EvolutionStage == 2 ? 6f : 0f);
+    public float BreathCooldown => Mathf.Max(.1f, skillCooldown - .5f * (EvolutionStage - 1));
+    private float ShotDelay => Mathf.Max(.1f,fireballCooldown - .2f * (EvolutionStage - 1));
+    private float Size => EvolutionStage == 3 ? 1.28f : EvolutionStage == 2 ? 1.14f : 1f;
+    private Light glow;
+    private Mesh crestMesh;
+    private Transform crown, tailFire;
+    private float banner;
+    private bool pendingFlash;
+
+    private void SyncEvolution(bool loading)
+    {
+        int next = StageFor(CurrentLevel);
+        if (next == EvolutionStage) return;
+        int old = EvolutionStage;
+        EvolutionStage = next;
+        if (loading) DragonHealth.Initialize(IgnisMaxHP);
+        else DragonHealth.ResizeKeepingPercent(IgnisMaxHP);
+
+        // Separate tiers so a jump straight to III also builds tier II parts.
+        if (old < 2 && next >= 2) AddYoungDetails();
+        if (old < 3 && next >= 3) AddAncientDetails();
+        visual.localScale = Vector3.one * Size;
+        float span = next == 3 ? 1.26f : next == 2 ? 1.13f : 1f;
+        leftWing.localScale = rightWing.localScale = new Vector3(span,1f,span);
+        tail.localScale = new Vector3(1f,1f,1f + .1f*(next-1));
+        tailFire.localScale = new Vector3(.18f,.30f,.18f) * (1f+.32f*(next-1));
+        if (next >= 2)
+        {
+            bool ancient = next == 3;
+            bodyMaterial.color = ancient ? new Color(.74f,.064f,.032f) : new Color(.96f,.14f,.022f);
+            wingMaterial.color = ancient ? new Color(.38f,.024f,.042f) : new Color(.69f,.064f,.024f);
+            hornMaterial.color = ancient ? new Color(1f,.68f,.19f) : new Color(1f,.8f,.38f);
+            fireMaterial.SetColor("_EmissionColor", ancient ?
+                new Color(5f,2.2f,.22f) : new Color(4f,1.45f,.10f));
+        }
+        glow.intensity = 1.5f + .3f*(next-1);
+        glow.range = 3f + .4f*(next-1);
+        pendingFlash = !loading && next > old;
+    }
+
+    // A tapered, swept six-sided horn. Shared by the crest, wing tips and tail.
+    private Mesh HornMesh()
+    {
+        if (crestMesh != null) return crestMesh;
+        crestMesh = new Mesh { name = "Ignis - swept crest" };
+        const int n = 6;
+        var v = new Vector3[2*n+1];
+        var tris = new int[9*n];
+        for (int i=0;i<n;i++)
+        {
+            float a = 2f*Mathf.PI*i/n;
+            v[i] = new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+            v[i+n] = v[i]*.57f + new Vector3(0,.58f,-.38f);
+            int j = (i+1)%n, k = i*9;
+            tris[k]=i; tris[k+1]=i+n; tris[k+2]=j;
+            tris[k+3]=j; tris[k+4]=i+n; tris[k+5]=j+n;
+            tris[k+6]=i+n; tris[k+7]=2*n; tris[k+8]=j+n;
+        }
+        v[2*n] = new Vector3(0,1,-1.55f);
+        crestMesh.vertices=v;
+        crestMesh.triangles=tris;
+        crestMesh.RecalculateNormals();
+        crestMesh.RecalculateBounds();
+        return crestMesh;
+    }
+
+    private void Crest(Transform parent,Vector3 pos,float radius,float length,
+        float lean,Material mat,float pitch=-22f)
+    {
+        var part = new GameObject("Ignis crest");
+        part.transform.SetParent(parent,false);
+        part.transform.localPosition=pos;
+        part.transform.localScale=new Vector3(radius,length,radius);
+        part.transform.localRotation=Quaternion.Euler(pitch,0,lean);
+        part.AddComponent<MeshFilter>().sharedMesh=HornMesh();
+        part.AddComponent<MeshRenderer>().sharedMaterial=mat;
+    }
+
+    private void AddYoungDetails()
+    {
+        foreach (Transform child in visual)
+            if (child.name == "Horn") child.gameObject.SetActive(false);
+        for (int sign=-1;sign<=1;sign+=2)
+        {
+            Crest(visual,new Vector3(sign*.17f,.57f,.46f),.105f,.43f,-sign*22f,hornMaterial);
+            Transform wing=sign<0 ? leftWing : rightWing;
+            Crest(wing,new Vector3(sign*.45f,.14f,.14f),.055f,.2f,-sign*38f,hornMaterial);
+            Part("Wing spar",PrimitiveType.Sphere,new Vector3(sign*.75f,.125f,.025f),
+                new Vector3(.68f,.056f,.065f),hornMaterial,wing).transform.localRotation=
+                Quaternion.Euler(0,sign*23f,-sign*4f);
+        }
+        for (int i=0;i<4;i++)
+            Crest(visual,new Vector3(0,.27f-.018f*i,.18f-.15f*i),
+                .083f,.24f-.024f*i,0,hornMaterial,-32f);
+    }
+
+    private void AddAncientDetails()
+    {
+        crown = new GameObject("Crown of embers").transform;
+        crown.SetParent(visual,false);
+        crown.localPosition=new Vector3(0,.63f,.57f);
+        Crest(crown,Vector3.zero,.084f,.36f,0,fireMaterial,-14f);
+        for (int sign=-1;sign<=1;sign+=2)
+        {
+            Crest(crown,new Vector3(sign*.085f,0,0),.052f,.235f,-sign*23f,fireMaterial);
+            Crest(visual,new Vector3(sign*.25f,.42f,.46f),.089f,.34f,-sign*56f,hornMaterial,-48f);
+            Transform wing=sign<0 ? leftWing : rightWing;
+            Crest(wing,new Vector3(sign*.98f,.09f,-.08f),.05f,.245f,-sign*67f,fireMaterial,-58f);
+            Crest(wing,new Vector3(sign*.79f,0,-.56f),.054f,.22f,-sign*27f,fireMaterial,-75f);
+            Crest(tail,new Vector3(sign*.05f,.16f,-.86f),.072f,.32f,-sign*38f,fireMaterial,-48f);
+        }
+        for (int i=0;i<3;i++)
+            Crest(tail,new Vector3(0,.13f+.019f*i,-.14f-i*.215f),.053f,.14f,0,fireMaterial,-46f);
+    }
+
+    private IEnumerator EvolutionBurst()
+    {
+        // Keep gameplay running. Use scaled time so Pause also pauses the burst.
+        const int count=12;
+        var motes=new Transform[count];
+        for (int i=0;i<count;i++)
+            motes[i]=CreateFireOrb(dragon.position,.06f).transform;
+        float elapsed=0f;
+        float baseLight=1.5f+.3f*(EvolutionStage-1);
+        while (elapsed<1.3f && !DragonHealth.IsDead && !playerHealth.IsDead)
+        {
+            float u=elapsed/1.3f;
+            float pulse=Mathf.Sin(u*Mathf.PI);
+            glow.intensity=baseLight+2.7f*pulse;
+            visual.localScale=Vector3.one*Size*(1f+.09f*pulse);
+            for (int i=0;i<count;i++)
+            {
+                float a=2f*Mathf.PI*i/count+u*3.4f;
+                float radius=.48f+u*.94f;
+                motes[i].position=dragon.position+new Vector3(radius*Mathf.Cos(a),
+                    -.56f+1.9f*u+.17f*Mathf.Sin(3*a),radius*Mathf.Sin(a));
+                motes[i].localScale=Vector3.one*(.105f*pulse);
+            }
+            yield return null;
+            elapsed+=Time.deltaTime;
+        }
+        foreach (var mote in motes) if (mote) Destroy(mote.gameObject);
+        visual.localScale=Vector3.one*Size;
+        glow.intensity=baseLight;
+    }
+
 
     public void HitByEruption(Vector3 center, float radius)
     {
@@ -83,7 +247,7 @@ public class DragonCompanion : MonoBehaviour
         CreateMaterials();
         CreateDragon();
         DragonHealth = dragon.gameObject.AddComponent<HealthSystem>();
-        DragonHealth.Initialize(IgnisMaxHP);
+        SyncEvolution(true);
 
         initialized = true;
     }
@@ -103,6 +267,14 @@ if (puzzle != null && puzzle.LevelCompleted)
             return;
 
         float dt = Time.deltaTime;
+        SyncEvolution(false);
+        banner = Mathf.Max(0f,banner-dt);
+        if (pendingFlash && !DragonHealth.IsDead)
+        {
+            pendingFlash=false;
+            banner=2.8f;
+            StartCoroutine(EvolutionBurst());
+        }
 
         attackTimer = Mathf.Max(0f, attackTimer - dt);
         skillTimer = Mathf.Max(0f, skillTimer - dt);
@@ -162,7 +334,7 @@ if ((keyboardSkill || mobileSkill) &&
                     FireballRoutine(currentTarget)
                 );
 
-                attackTimer = fireballCooldown;
+                attackTimer = ShotDelay;
             }
         }
     }
@@ -224,7 +396,8 @@ if ((keyboardSkill || mobileSkill) &&
 
     private void AnimateDragon()
     {
-        float flap = Mathf.Sin(Time.time * 12f) * 35f;
+        float flap = Mathf.Sin(Time.time * (13f-EvolutionStage)) * 35f;
+        if (crown) crown.localScale=Vector3.one*(1f+.085f*Mathf.Sin(Time.time*8f));
 
         leftWing.localRotation =
             Quaternion.Euler(0f, 0f, -flap);
@@ -286,7 +459,7 @@ if ((keyboardSkill || mobileSkill) &&
 
         GameObject projectile = CreateFireOrb(
             mouth.position,
-            0.35f
+            .35f * Size
         );
 
         float lifetime = 3f;
@@ -315,7 +488,7 @@ if ((keyboardSkill || mobileSkill) &&
                     target.transform.position -
                     dragon.position;
 
-                if (target.Health.TakeDamage(fireballDamage + 2f * (CurrentLevel - 1)))
+                if (target.Health.TakeDamage(FireballPower))
                 {
                     if (!target.Health.IsDead)
                         target.ApplyKnockback(direction);
@@ -337,7 +510,7 @@ if ((keyboardSkill || mobileSkill) &&
 
     private void FireBreath()
     {
-        skillTimer = skillCooldown;
+        skillTimer = BreathCooldown;
         breathTimer = 0.65f;
 
         Vector3 direction = player.forward;
@@ -357,6 +530,7 @@ if (puzzle != null)
 }
 
         var enemies = progression.Enemies;
+        float castPower = BreathPower;
 
         foreach (DungeonEnemy enemy in enemies)
         {
@@ -378,7 +552,7 @@ if (puzzle != null)
                 skillAngle * 0.5f)
                 continue;
 
-            if (enemy.Health.TakeDamage(skillDamage + 4f * (CurrentLevel - 1)))
+            if (enemy.Health.TakeDamage(castPower))
             {
                 if (!enemy.Health.IsDead)
                     enemy.ApplyKnockback(offset);
@@ -418,7 +592,7 @@ if (puzzle != null)
 
             GameObject flame = CreateFireOrb(
                 start,
-                Random.Range(0.2f, 0.45f)
+                Random.Range(0.2f, 0.45f) * Size
             );
 
             StartCoroutine(
@@ -649,10 +823,10 @@ if (puzzle != null)
                 bodyMaterial, tail);
         }
 
-        Part("Tail Flame", PrimitiveType.Sphere,
+        tailFire = Part("Tail Flame", PrimitiveType.Sphere,
             new Vector3(0f, 0.18f, -0.9f),
             new Vector3(0.18f, 0.3f, 0.18f),
-            fireMaterial, tail);
+            fireMaterial, tail).transform;
 
         // Fire spawn point
         mouth = new GameObject("Fire Spawn").transform;
@@ -661,7 +835,7 @@ if (puzzle != null)
             new Vector3(0f, 0.32f, 1.05f);
 
         // Dynamic orange glow
-        Light glow = dragon.gameObject.AddComponent<Light>();
+        glow = dragon.gameObject.AddComponent<Light>();
 
         glow.type = LightType.Point;
         glow.color = new Color(1f, 0.3f, 0.05f);
@@ -694,18 +868,15 @@ if (puzzle != null)
             new Vector3(side * 0.3f, 0f, -0.4f)
         };
 
-        // Kedua sisi sayap dapat terlihat.
+        Vector3[] front=mesh.vertices;
+        var both=new Vector3[front.Length*2];
+        front.CopyTo(both,0);
+        front.CopyTo(both,front.Length);
+        mesh.vertices=both;
         mesh.triangles = new int[]
         {
-            0, 1, 2,
-            0, 2, 3,
-            0, 3, 4,
-            0, 4, 5,
-
-            2, 1, 0,
-            3, 2, 0,
-            4, 3, 0,
-            5, 4, 0
+            0,1,2, 0,2,3, 0,3,4, 0,4,5,
+            8,7,6, 9,8,6, 10,9,6, 11,10,6
         };
 
         mesh.RecalculateNormals();
@@ -814,7 +985,7 @@ private void OnGUI()
     // Title.
     GUIStyle title = new GUIStyle(GUI.skin.label);
 
-    title.fontSize = 15;
+    title.fontSize = 14;
     title.fontStyle = FontStyle.Bold;
 
     title.normal.textColor =
@@ -822,7 +993,7 @@ private void OnGUI()
 
     GUI.Label(
         new Rect(x + 12f, y + 1f, 235f, 21f),
-        "IGNIS   Lv." + CurrentLevel + "    FIRE BREATH",
+        "IGNIS "+EvolutionStage+"/3   Lv."+CurrentLevel+"   FIRE BREATH",
         title
     );
 
@@ -851,7 +1022,7 @@ private void OnGUI()
     if (DragonHealth.IsDead)
         status = "RESTING  " + Mathf.CeilToInt(recovery) + "s";
     else
-        status = "HP " + Mathf.CeilToInt(DragonHealth.CurrentHealth) + "/80    " + status;
+        status = "HP " + Mathf.CeilToInt(DragonHealth.CurrentHealth) + "/" + DragonHealth.MaxHealth.ToString("0") + "    " + status;
 
     GUI.Label(
         new Rect(x + 12f, y + 40f, 235f, 19f),
@@ -861,7 +1032,7 @@ private void OnGUI()
 
     // Cooldown progress.
     float progress = 1f - Mathf.Clamp01(
-        DragonHealth != null && DragonHealth.IsDead ? recovery / 10f : skillTimer / Mathf.Max(0.01f, skillCooldown)
+        DragonHealth != null && DragonHealth.IsDead ? recovery / 10f : skillTimer / Mathf.Max(0.01f, BreathCooldown)
     );
 
     // Background bar.
@@ -889,6 +1060,18 @@ private void OnGUI()
         Texture2D.whiteTexture
     );
 
+    if (banner>0f)
+    {
+        float cx=Screen.width / scale * .5f;
+        float alpha=Mathf.Clamp01(banner*3f);
+        GUI.color=new Color(.12f,.036f,.012f,.91f*alpha);
+        GUI.DrawTexture(new Rect(cx-162f,164f,324f,42f),Texture2D.whiteTexture);
+        GUI.color=new Color(1f,1f,1f,alpha);
+        title.fontSize=18;
+        title.alignment=TextAnchor.MiddleCenter;
+        GUI.Label(new Rect(cx-162f,164f,324f,42f),"EVOLUSI   /   "+FormName,title);
+    }
+
     // Restore GUI settings.
     GUI.matrix = originalMatrix;
     GUI.color = originalColor;
@@ -906,6 +1089,7 @@ private void OnGUI()
         if (dragon != null)
             Destroy(dragon.gameObject);
 
+        if (crestMesh) Destroy(crestMesh);
         Destroy(bodyMaterial);
         Destroy(bellyMaterial);
         Destroy(wingMaterial);
@@ -918,6 +1102,6 @@ private void OnGUI()
 
 public float SkillProgress =>
     1f - Mathf.Clamp01(
-        DragonHealth != null && DragonHealth.IsDead ? recovery / 10f : skillTimer / Mathf.Max(0.01f, skillCooldown)
+        DragonHealth != null && DragonHealth.IsDead ? recovery / 10f : skillTimer / Mathf.Max(0.01f, BreathCooldown)
     );
 }

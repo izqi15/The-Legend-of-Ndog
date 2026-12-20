@@ -212,10 +212,11 @@ public sealed class CampJourney : MonoBehaviour
         else if (zone == 2)
         {
             var dragon = GetComponent<DragonCompanion>();
-            title.text = "IGNIS    /    FIRE DRAGON";
-            body.text = "Lv. " + Profile.ignisLevel + "    " + combat.IgnisExpLabel +
-                "    •    Evolution 1 / 3\nFireball  " + (dragon.fireballDamage+2*(Profile.ignisLevel-1)) +
-                " ATK      Fire Breath  " + (dragon.skillDamage+4*(Profile.ignisLevel-1)) + " ATK";
+            string next = dragon.NextEvolution == 0 ? "Tahap akhir" : "Berikutnya Lv. " + dragon.NextEvolution;
+            title.text = dragon.FormName + "    /    Evolusi " + dragon.EvolutionStage + " dari 3";
+            body.text = "Lv. " + combat.IgnisLevel + "    " + combat.IgnisExpLabel + "    " + next +
+                "\nHP Maks " + dragon.IgnisMaxHP + "    Fireball " + dragon.FireballPower +
+                "    Fire Breath " + dragon.BreathPower + " (" + dragon.BreathCooldown.ToString("0.0") + "s)";
         }
         else if (zone == 3)
         {
