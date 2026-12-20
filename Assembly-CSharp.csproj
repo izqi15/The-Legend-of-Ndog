@@ -55,6 +55,7 @@
   <ItemGroup>
     <Compile Include="Assets/_Game/Scripts/StormboundRuins.cs" />
     <Compile Include="Assets/_Game/Scripts/VirtualJoystick.cs" />
+    <Compile Include="Assets/_Game/Scripts/DragonTraining.cs" />
     <Compile Include="Assets/_Game/Scripts/VictorySigil.cs" />
     <Compile Include="Assets/_Game/Scripts/BossTreasure.cs" />
     <Compile Include="Assets/_Game/Scripts/EmberCampAudio.cs" />
@@ -79,6 +80,7 @@
     <Compile Include="Assets/_Game/Scripts/KeeperGear.cs" />
     <Compile Include="Assets/_Game/Scripts/CampGuide.cs" />
     <Compile Include="Assets/TutorialInfo/Readme.cs" />
+    <Compile Include="Assets/_Game/Scripts/DragonSanctuary.cs" />
     <Compile Include="Assets/_Game/Scripts/DungeonEnemy.cs" />
     <Compile Include="Assets/_Game/Scripts/KeeperDialogue.cs" />
     <Compile Include="Assets/_Game/Scripts/LevelExitMenu.cs" />

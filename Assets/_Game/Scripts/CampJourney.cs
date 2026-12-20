@@ -61,6 +61,26 @@ public sealed class CampJourney : MonoBehaviour
         lockUntil=Time.unscaledTime+.25f;
         if(!travelling && hud) RefreshZone();
     }
+    private DragonSanctuary sanctuary;
+    internal bool InSanctuary => sanctuary && sanctuary.IsOpen;
+    internal bool AtSanctuary => InSanctuary && InCamp && !FirstCamp && !Replay &&
+        !InForge && !travelling && !InDialogue && !bag.IsOpen && hero &&
+        !hero.GetComponent<HealthSystem>().IsDead && Nearby()==2;
+    internal bool Train(NdogDragon id,int expected,out string message)
+    {
+        message="Dekati inkubator di timur Ember Camp.";
+        if(!AtSanctuary || !DragonTraining.Prepare(Profile,id,expected,out var next,out message))return false;
+        if(!saves.Commit(next))
+        {
+            message="Gagal menyimpan. Material tetap utuh.";
+            return false;
+        }
+        Profile=next;
+        bag.ApplyBalance(next);
+        GetComponent<DragonCompanion>().RefreshTraining(id);
+        return true;
+    }
+
     private EmberSmith smith;
     internal bool InForge => smith && smith.IsOpen;
 
@@ -82,7 +102,8 @@ public sealed class CampJourney : MonoBehaviour
         return true;
     }
 
-    internal void LeftForge()
+    internal void LeftForge()=>LeftCampPanel();
+    internal void LeftCampPanel()
     {
         lockUntil=Time.unscaledTime+.32f;
         if(hud && hero && !travelling) RefreshZone();
@@ -370,7 +391,7 @@ public sealed class CampJourney : MonoBehaviour
 
     private void Update()
     {
-        if (InForge || InDialogue || hud == null || travelling || hero == null) return;
+        if (InSanctuary || InForge || InDialogue || hud == null || travelling || hero == null) return;
         bool visible = !bag.IsOpen && !hero.GetComponent<HealthSystem>().IsDead;
         if (hud.activeSelf != visible) hud.SetActive(visible);
         if (!visible) return;
@@ -531,7 +552,7 @@ public sealed class CampJourney : MonoBehaviour
             secondaryText.text="[G] Ganti bab";
             return;
         }
-        primary.gameObject.SetActive(zone == 1 || zone == 3 || zone == 4);
+        primary.gameObject.SetActive(zone == 1 || zone == 2 || zone == 3 || zone == 4);
         secondary.gameObject.SetActive(zone == 1 || zone == 4);
         ((RectTransform)primary.transform).anchoredPosition = new Vector2(zone == 1 || zone == 4 ? -122 : 0, -124);
         if (zone == 1)
@@ -544,12 +565,9 @@ public sealed class CampJourney : MonoBehaviour
         }
         else if (zone == 2)
         {
-            var dragon = GetComponent<DragonCompanion>();
-            string next = dragon.NextEvolution == 0 ? "Tahap akhir" : "Berikutnya Lv. " + dragon.NextEvolution;
-            title.text = dragon.FormName + "    /    Evolusi " + dragon.EvolutionStage + " dari 3";
-            body.text = "Lv. " + combat.DragonLevel + "    " + combat.DragonExpLabel + "    " + next +
-                "\nHP Maks " + dragon.IgnisMaxHP + "    Serangan " + dragon.FireballPower +
-                "    "+dragon.SkillName+" " + dragon.BreathPower + " (" + dragon.BreathCooldown.ToString("0.0") + "s)";
+            title.text="SUAKA NAGA    /    "+Profile.activeDragon.ToString().ToUpperInvariant();
+            body.text="Lihat evolusi, latih naga, atau pilih pendamping.";
+            primaryText.text="[F] Buka suaka";
         }
         else if (zone == 3)
         {
@@ -579,13 +597,13 @@ public sealed class CampJourney : MonoBehaviour
         {
             title.text = Profile.completed>=20 ? "EMBER CAMP   /   TAMAT" : "EMBER CAMP   /   LEVEL "+(Profile.completed+1);
             body.text = Profile.HasPendingLoot ? "Peti "+LootName+" di api unggun." :
-                ChapterStory.Goal(Profile.completed)+"\nBarat • Bengkel     Utara • Gerbang     Timur • Naga";
+                ChapterStory.Goal(Profile.completed)+"\nBarat • Bengkel     Utara • Gerbang     Timur • Suaka Naga";
         }
     }
 
     private void Act(bool alternate)
     {
-        if (InForge || InDialogue || !isActiveAndEnabled || Time.timeScale<=0 || travelling || bag.IsOpen || Time.unscaledTime < lockUntil ||
+        if (InSanctuary || InForge || InDialogue || !isActiveAndEnabled || Time.timeScale<=0 || travelling || bag.IsOpen || Time.unscaledTime < lockUntil ||
             hero.GetComponent<HealthSystem>().IsDead) return;
         lockUntil = Time.unscaledTime + .28f;
         if (Replay) { Reload(false); return; }
@@ -641,6 +659,14 @@ public sealed class CampJourney : MonoBehaviour
             if (alternate) { selection=selection%(switchingPreview ? 5 : ChapterOne.CampLimit(Profile.completed))+1; RefreshZone(); }
             
             else Reload(true);
+            return;
+        }
+        if(zone==2 && !alternate)
+        {
+            var ally=GetComponent<DragonCompanion>();
+            if(!ally || !ally.CanVisitSanctuary){Tell("Tunggu sampai skill naga selesai.");return;}
+            if(!sanctuary) sanctuary=gameObject.AddComponent<DragonSanctuary>();
+            sanctuary.Open(this,ally);
             return;
         }
         if(zone==1)

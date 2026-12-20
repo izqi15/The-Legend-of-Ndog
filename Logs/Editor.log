@@ -21621,3 +21621,164 @@ Asset Pipeline Refresh (id=9848b1586214d4bb5940d60da089b971): Total: 6.643 secon
 [Worker0] Imported GUID: b5b3cc999d1104217877bf87257c4ae1 - Path: Assets/_Game/Scripts/CombatSystem.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '4e9971bff7570777d4ee331e0cf4bcd9') in 0.015219166 seconds
 [Worker0] Imported GUID: c577edf7b14e942808943b32db7ce67a - Path: Assets/_Game/Scripts/KeeperGear.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '79e2d6d4f0a6548f771d7152d708333b') in 0.014526292 seconds
 [Worker1] Imported GUID: 065526d4d84ed4219a3ccf795fce36ad - Path: Assets/_Game/Scripts/EmberSmith.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '0904b36dd762bd7b437ad5fa487d7bff') in 0.10908175 seconds
+2026-12-20 22:33:44.761 Unity[43966:1436622] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xb4dbcc960 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+Asset Pipeline Refresh (id=265f870c9261f4dc9903f38eacc7896f): Total: 0.158 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+[Licensing::Client] Successfully resolved entitlement details
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+[Licensing::Client] Successfully resolved entitlement details
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /Users/issa/The legend of Ndog
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet "/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/900b0aE.dag.json" "Library/Bee/900b0aE-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+ExitCode: 4 Duration: 0s318ms
+WorkingDir: /Users/issa/The legend of Ndog
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/900b0aE-inputdata.json
+[389/689    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (0.26 seconds), 1 items updated, 384 evaluated
+ExitCode: 0 Duration: 1s76ms
+Starting: /Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/900b0aE.dag" --continue-on-failure --dagfilejson="Library/Bee/900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: /Users/issa/The legend of Ndog
+ExitCode: 0 Duration: 2s766ms
+Finished compiling graph: 692 nodes, 13304 flattened edges (11532 ToBuild, 104 ToUse), maximum node priority 755
+[383/689    0s] WriteText Library/Bee/artifacts/900b0aE.dag/Assembly-CSharp.rsp
+[385/689    0s] WriteText Library/Bee/artifacts/900b0aE.dag/Assembly-CSharp-Editor.rsp
+[536/689    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[681/689    2s] Csc Library/Bee/artifacts/900b0aE.dag/Assembly-CSharp.dll (+2 others)
+[682/689    0s] ILPostProcess Library/Bee/artifacts/900b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/900b0aE.dag/Assembly-CSharp.dll, with 156 defines and 340 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[683/689    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[684/689    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[685/689    0s] Csc Library/Bee/artifacts/900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[686/689    0s] ILPostProcess Library/Bee/artifacts/900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/900b0aE.dag/Assembly-CSharp-Editor.dll, with 154 defines and 366 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[687/689    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[688/689    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (2.73 seconds), 11 items updated, 689 evaluated
+Total cache size 114707072
+Total cache size after purge 114707072, took 00:00:00.1310081
+Reloading assemblies after forced synchronous recompile.
+Begin MonoManager ReloadAssembly
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[Licensing::Client] Successfully resolved entitlement details
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+2026-12-20 22:44:21.682 Unity[43966:1436622] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xb52490460 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.846 seconds
+Domain Reload Profiling: 3136ms
+	BeginReloadAssembly (809ms)
+		DisableScriptedObjects (363ms)
+		CreateAndSetChildDomain (209ms)
+	RebuildCommonClasses (10ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (58ms)
+	LoadAllAssembliesAndSetupDomain (396ms)
+		LoadAssemblies (129ms)
+		TypeCache.Refresh (14ms)
+		AnalyzeDomain (95ms)
+			BuildScriptInfoCaches (92ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (1847ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (8ms)
+			InitializePlatformSupportModulesInManaged (18ms)
+			BeforeProcessingInitializeOnLoad (142ms)
+			ProcessInitializeOnLoadAttributes (279ms)
+			ProcessInitializeOnLoadMethodAttributes (68ms)
+		AwakeInstancesAfterBackupRestoration (693ms)
+	Serialization: 330ms
+		Read: 272ms, 2004044 bytes
+		Write: 57ms, 2244792 bytes
+Serialization during DomainReload: 330.07 ms / 4149.3 KB (read 272.96 ms / 1957.1 KB, write 57.11 ms / 2192.2 KB)
+
+Asset Pipeline Refresh (id=4662f4ed906a1479ab372083969f760c): Total: 8.600 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=2400 ms
+		Asset DB Callback time: managed=211 ms, native=9 ms
+		Scripting: domain reloads=1, domain reload time=1343 ms, compile time=1 ms, other=0 ms
+		Serialization: total=341.518 ms / 4579.1 KB (read=272.963 ms / 1957.1 KB, write=68.556 ms / 2622.1 KB)
+		Project Asset Count: scripts=1057, non-scripts=2257
+		Asset File Changes: new=3, changed=7, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokePackagesCallback: 0.841ms
+	ApplyChangesToAssetFolders: 0.230ms
+	Scan: 250.910ms
+	Collect global state as custom dependencies: 2.095ms
+	ProcessAssetsWithTransientArtifactChanges: 3.834ms
+	CategorizeAssets: 56.269ms
+	CompileScripts: 1.479ms
+	ImportOutOfDateAssets: 1857.318ms (1853.673ms without children)
+		CollectScriptTypesHashes: 2.746ms
+		ReloadNativeAssets: 1.283ms
+		UnloadImportedAssets: 0.196ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.513ms
+		ImportSchedulerStart: 1.630ms
+	PostProcessAllAssets: 209.546ms
+		PostProcessCallbackCreateDeferredMaterials 0.116ms
+		PostprocessAssetsUpdateCachedIcon 0.103ms
+		XRBuildSystem.XRAssetImported 0.088ms
+		MonoPostProcessAllAssets: 208.816ms
+			SyncVS.PostprocessSyncProject 160.714ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 14.348ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 7.678ms
+			AssetChangedListener.OnPostprocessAllAssets 3.538ms
+			AssetPostprocessor.OnPostprocessAllAssets 2.770ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.199ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.087ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.065ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.867ms
+			ResourceTableCollectionPostprocessor.OnPostprocessAllAssets 0.813ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.566ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.522ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.454ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.427ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.303ms
+			RoslynAnalyzerAssetWatcher.OnPostprocessAllAssets 0.289ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.273ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.248ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.248ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.240ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.235ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.223ms
+			PostProcessor.OnPostprocessAllAssets 0.210ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.205ms
+			AssetEvents.OnPostprocessAllAssets 0.172ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.164ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.154ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.147ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.140ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.105ms
+			TextCoreAssetPostprocessor.OnPostprocessAllAssets 0.104ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.102ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.097ms
+			Postprocessor.OnPostprocessAllAssets 0.096ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.090ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.086ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.070ms
+	PostAssetChangesProfiler: 6.944ms
+	PersistCurrentRevisions: 0.110ms
+	GenerateScriptTypeHashes: 2.338ms
+	GenerateScriptTypeSerializationHashes: 4.198ms
+	Untracked: 1417.447ms
+
+[Licensing::Client] Successfully resolved entitlement details
+2026-12-20 22:44:23.505 Unity[43966:1436622] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xb4dbcee40 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+2026-12-20 22:44:24.498 Unity[43966:1436622] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0xb525694a0 SDF, ke='Command-F12'>, but is only supported for system-provided menu items; will not be used
+[Worker1] Imported GUID: 672e0552744a5380bf6986cc432d8343 - Path: Assets/_Game/Scripts/CampJourney.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'fe7c14ccf468f7241a29d1758c576b7d') in 0.107836542 seconds
+[Worker0] Imported GUID: c50d6f99ed185baabe41bd470e24be01 - Path: Assets/_Game/Scripts/NdogSave.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: 'a11fa6e0778774ea28e2130977d0616a') in 0.101706959 seconds
+[Worker0] Imported GUID: 45e30fc21e87c4e729a565febb014128 - Path: Assets/_Game/Scripts/DragonTraining.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '224b554743b1946ea744799d7199852a') in 0.014665292 seconds
+[Worker1] Imported GUID: a15f4eddea5a846f6bedeaff0739e1f6 - Path: Assets/_Game/Scripts/DragonSanctuary.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '1adc2584cdad05db4282b5aad0a2b402') in 0.018229417 seconds
+[Worker0] Imported GUID: 781cc14ff41e54709ba3601afcc75528 - Path: Assets/_Game/Scripts/Editor/GuidePreview.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '6b3e934246a55187596555d097db01aa') in 0.014702792 seconds
+[Worker1] Imported GUID: 72f618c2086e9473babb3f27684fb924 - Path: Assets/_Game/Scripts/DragonCompanion.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '4d7c156d166c40538212896a1b0cf880') in 0.017855291 seconds
+[Worker0] Imported GUID: 856fea00532334ccda46b623539393d3 - Path: Assets/_Game/Scripts/Editor/SanctuaryCheck.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (Import Result ID: '25cb39c91bbf860089f5d7d1b2929a7c') in 0.017180542 seconds

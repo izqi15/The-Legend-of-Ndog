@@ -28,7 +28,7 @@ public static class GuidePreview
     [MenuItem(Menu+"05 Camp setelah Voltra")] static void Storm()=>Launch(11);
     [MenuItem(Menu+"06 Camp menjelang Malgrath")] static void Last()=>Launch(19);
     [MenuItem(Menu+"07 Camp setelah tamat")] static void Finish()=>Launch(20);
-    internal static void Launch(int cleared,bool pendingEnding=false,bool forge=false)
+    internal static void Launch(int cleared,bool pendingEnding=false,bool forge=false,bool sanctuary=false)
     {
         if(EditorApplication.isPlayingOrWillChangePlaymode || SceneManager.sceneCount!=1 ||
             SceneManager.GetActiveScene().path!="Assets/Prototype.unity")
@@ -40,6 +40,7 @@ public static class GuidePreview
                 hasGlacius=cleared>=6,hasVoltra=cleared>=11,potions=6,blade=2,armor=2};
             if(pendingEnding){p.endingState=1;p.pendingGold=50;p.pendingMaterials=5;}
             if(forge){p.blade=p.armor=0;p.gold=240;p.materials=24;}
+            if(sanctuary){p.materials=36;p.ignisLevel=6;p.glaciusLevel=cleared>=6?4:1;}
             if(!new NdogSave(dir).Commit(p)) throw new System.Exception("Gagal menyiapkan preview.");
         }
         SessionState.SetString(Owner,dir);

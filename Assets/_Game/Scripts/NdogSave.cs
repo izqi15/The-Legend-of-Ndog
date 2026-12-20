@@ -14,6 +14,7 @@ public sealed class NdogProgress
     public int completed;
     public int keeperLevel=1, keeperXP, ignisLevel=1, ignisXP;
     public int gold, materials, potions, blade, armor;
+    public int ignisTraining, glaciusTraining, voltraTraining;
     public int bladeChoice, armorChoice;
     public bool hasGlacius, hasVoltra;
     public int glaciusLevel=1, glaciusXP, voltraLevel=1, voltraXP;
@@ -46,6 +47,7 @@ public sealed class NdogProgress
 
     public bool Valid()
     {
+        if(!DragonTraining.Valid(this))return false;
         if(endingState<0 || endingState>2 || (completed!=LastLevel && endingState!=0)) return false;
         if (schema!=Version || completed<1 || completed>LastLevel || !Owns(activeDragon)) return false;
         if (hasGlacius!=(completed>=6) || hasVoltra!=(completed>=11)) return false;

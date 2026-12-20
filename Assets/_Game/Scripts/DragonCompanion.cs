@@ -66,12 +66,17 @@ public class DragonCompanion : MonoBehaviour
         EvolutionStage == 2 ? "Young "+dragonName : "Baby "+dragonName;
     public int NextEvolution => EvolutionStage == 1 ? YoungLevel :
         EvolutionStage == 2 ? AncientLevel : 0;
-    public float IgnisMaxHP => EvolutionStage == 3 ? 120f : EvolutionStage == 2 ? 100f : 80f;
-    public float FireballPower => fireballDamage + 2f * (CurrentLevel - 1) +
-        (EvolutionStage == 3 ? 6f : EvolutionStage == 2 ? 3f : 0f);
-    public float BreathPower => skillDamage + 4f * (CurrentLevel - 1) +
-        (EvolutionStage == 3 ? 12f : EvolutionStage == 2 ? 6f : 0f);
-    public float BreathCooldown => Mathf.Max(.1f, skillCooldown - .5f * (EvolutionStage - 1));
+    private int Training => route ? DragonTraining.Rank(route.Profile,Active) : 0;
+    public float IgnisMaxHP => DragonTraining.HP(EvolutionStage,Training);
+    public float FireballPower => DragonTraining.Shot(fireballDamage,CurrentLevel,EvolutionStage,Training);
+    public float BreathPower => DragonTraining.Skill(skillDamage,CurrentLevel,EvolutionStage,Training);
+    public float BreathCooldown => DragonTraining.Cooldown(skillCooldown,EvolutionStage);
+    internal void RefreshTraining(NdogDragon id)
+    {
+        var rig=team[(int)id];
+        if(rig!=null && rig.DragonHealth)
+            rig.DragonHealth.ResizeKeepingPercent(DragonTraining.HP(rig.EvolutionStage,DragonTraining.Rank(route.Profile,id)));
+    }
     private float ShotDelay => Mathf.Max(.1f,fireballCooldown - .2f * (EvolutionStage - 1));
     private float Size => EvolutionStage == 3 ? 1.28f : EvolutionStage == 2 ? 1.14f : 1f;
     private Light glow { get => current==null ? default : current.glow; set => current.glow=value; }
@@ -113,9 +118,12 @@ public class DragonCompanion : MonoBehaviour
     private float switchLeft;
     private int generation;
     public float SwitchRemaining => switchLeft;
-    public NdogDragon Active => progression ? progression.ActiveDragon : NdogDragon.Ignis;
-    public string SkillName => Active==NdogDragon.Ignis ? "Fire Breath" :
-        Active==NdogDragon.Glacius ? "Frost Wave" : "Skyfall";
+    private bool displayOnly;
+    private NdogDragon displayId;
+    private int displayLevel;
+    internal bool CanVisitSanctuary => initialized && !aiming && stormAge<0 && breathTimer<=0;
+    public NdogDragon Active => displayOnly ? displayId : progression ? progression.ActiveDragon : NdogDragon.Ignis;
+    public string SkillName => DragonTraining.Ability(Active);
     public Color Tint => Palette(Active);
     public Color NextTint => Palette(NextDragon);
     public bool CanCycle => initialized && progression && progression.HasDragon(NdogDragon.Glacius);
@@ -138,10 +146,14 @@ public class DragonCompanion : MonoBehaviour
 
     public bool Cycle() => TrySwitch(NextDragon);
 
-    public bool TrySwitch(NdogDragon id)
+    public bool TrySwitch(NdogDragon id)=>SwitchTo(id,false);
+    internal bool ChooseAtSanctuary(NdogDragon id)=>SwitchTo(id,true);
+
+    private bool SwitchTo(NdogDragon id,bool inside)
     {
+        if(inside && (!route || !route.AtSanctuary || !route.Profile.Owns(id)))return false;
         if (!initialized || !isActiveAndEnabled || !progression || !route || !route.enabled ||
-            !playerHealth || playerHealth.IsDead || Time.timeScale<=0 ||
+            !playerHealth || playerHealth.IsDead || (!inside && Time.timeScale<=0) ||
             (inventory && inventory.IsOpen) || id==Active || switchLeft>0 || stormAge>=0 ||
             !progression.HasDragon(id)) return false;
         var puzzle=GetComponent<DungeonPuzzleSystem>();
@@ -763,7 +775,7 @@ public class DragonCompanion : MonoBehaviour
     }
 
     private CombatSystem progression;
-    private int CurrentLevel => progression == null ? 1 : progression.DragonLevel;
+    private int CurrentLevel => displayOnly ? displayLevel : progression == null ? 1 : progression.DragonLevel;
 
     public void Initialize(Transform target)
     {
@@ -795,6 +807,11 @@ if (puzzle != null && puzzle.LevelCompleted)
         if (playerHealth != null && playerHealth.IsDead)
             return;
 
+        if(route && route.InSanctuary)
+        {
+            switchLeft=Mathf.Max(0,switchLeft-Time.unscaledDeltaTime);
+            return;
+        }
         if (Time.timeScale<=0) return;
         float dt = Time.deltaTime;
         TickBench(dt);
@@ -937,10 +954,33 @@ if ((keyboardSkill || mobileSkill) && stormAge<0 &&
         }
     }
 
-    private void AnimateDragon()
+    // A detached, disabled component reuses the exact in-game mesh builders.
+    // It has its own rig and materials, no progression, combat or save references.
+    internal void CreateDisplay(NdogDragon id,int level)
     {
-        float flap = Mathf.Sin(Time.time * (13f-EvolutionStage)) * 35f;
-        if (crown) crown.localScale=Vector3.one*(1f+.085f*Mathf.Sin(Time.time*8f));
+        enabled=false;
+        displayOnly=true;
+        displayId=id;
+        displayLevel=level;
+        player=transform;
+        ActivateRig();
+        dragon.localPosition=Vector3.zero;
+        dragon.localRotation=Quaternion.identity;
+        glow.range=2.5f;
+        glow.intensity=.7f;
+    }
+    internal void DisplayFrame(float t)
+    {
+        if(!displayOnly || !dragon)return;
+        dragon.localRotation=Quaternion.Euler(0,23f+Mathf.Sin(t*.83f)*30f,0);
+        dragon.localPosition=Vector3.up*(.095f*Mathf.Sin(t*2.1f));
+        PoseAt(t);
+    }
+    private void AnimateDragon()=>PoseAt(Time.time);
+    private void PoseAt(float clock)
+    {
+        float flap = Mathf.Sin(clock * (13f-EvolutionStage)) * 35f;
+        if (crown) crown.localScale=Vector3.one*(1f+.085f*Mathf.Sin(clock*8f));
 
         leftWing.localRotation =
             Quaternion.Euler(0f, 0f, -flap);
@@ -950,14 +990,14 @@ if ((keyboardSkill || mobileSkill) && stormAge<0 &&
 
         tail.localRotation = Quaternion.Euler(
             0f,
-            Mathf.Sin(Time.time * 5f) * 18f,
+            Mathf.Sin(clock * 5f) * 18f,
             0f
         );
 
         visual.localRotation = Quaternion.Euler(
-            Mathf.Sin(Time.time * 3f) * 5f,
+            Mathf.Sin(clock * 3f) * 5f,
             0f,
-            Mathf.Sin(Time.time * 2f) * 4f
+            Mathf.Sin(clock * 2f) * 4f
         );
     }
 
@@ -1496,7 +1536,7 @@ if (puzzle != null && Active==NdogDragon.Ignis)
     
 private void OnGUI()
 {
-    if (!initialized)
+    if (!initialized || (route && route.InSanctuary))
         return;
 
     if (playerHealth != null && playerHealth.IsDead)
