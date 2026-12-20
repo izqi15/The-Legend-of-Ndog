@@ -19,6 +19,7 @@ public sealed class DungeonInventory : MonoBehaviour
     private DragonCompanion ignis;
     private DungeonPuzzleSystem puzzle;
     private GameObject hud, panel, pickup;
+    private Text loadout;
     private Text healthText, pickupText, quickText, toast;
     private Font font;
     private float toastUntil;
@@ -48,10 +49,10 @@ public sealed class DungeonInventory : MonoBehaviour
         Transform root = hud.transform;
         BuildBag(root);
         Vector2 topRight = Vector2.one;
-        ActionButton(root, "Inventory  [I]", topRight, -222, -249, 126, 48, Copper, Toggle);
+        ActionButton(root, "Inventaris [I]", topRight, -222, -249, 126, 48, Copper, Toggle);
         quickText = ActionButton(root, "Potion  0", topRight, -81, -249, 132, 48,
             new Color(.35f,.075f,.12f), Drink);
-        pickupText = ActionButton(root, "Pick up", new Vector2(.5f,0), 0, 145, 340, 56,
+        pickupText = ActionButton(root, "Ambil", new Vector2(.5f,0), 0, 145, 340, 56,
             Copper, RequestPickup);
         pickup = pickupText.transform.parent.gameObject;
         pickup.SetActive(false);
@@ -97,7 +98,7 @@ public sealed class DungeonInventory : MonoBehaviour
     private static string Stat(HealthSystem hp)
     {
         if (hp == null) return "-";
-        if (hp.IsDead) return "Resting";
+        if (hp.IsDead) return "Memulihkan diri";
         return Mathf.CeilToInt(hp.CurrentHealth) + "/" + Mathf.CeilToInt(hp.MaxHealth);
     }
 
@@ -124,7 +125,7 @@ public sealed class DungeonInventory : MonoBehaviour
     {
         bool show = Playing && !IsOpen && !string.IsNullOrEmpty(contents);
         if (pickup.activeSelf != show) pickup.SetActive(show);
-        if (show) pickupText.text = "[F] Pick up   " + contents;
+        if (show) pickupText.text = "[F] Ambil   " + contents;
         else PickRequested = false;
     }
 
@@ -149,11 +150,11 @@ public sealed class DungeonInventory : MonoBehaviour
     {
         if (!Playing || lastUse == Time.frameCount || GetComponent<CampJourney>().InCamp) return;
         lastUse = Time.frameCount;
-        if (Potions == 0) { Tell("No Potions left"); return; }
+        if (Potions == 0) { Tell("Potion habis"); return; }
         HealthSystem dragon = ignis != null && (ignis.isActiveAndEnabled || suspended.Contains(ignis)) ? ignis.DragonHealth : null;
         float a = Restore(keeper);
         float b = Restore(dragon);
-        if (a + b <= 0f) { Tell("No healing needed"); return; }
+        if (a + b <= 0f) { Tell("HP tidak perlu dipulihkan"); return; }
         Potions--;
         Refresh();
         Tell("Keeper +" + Mathf.CeilToInt(a) + " HP    "+(ignis ? ignis.dragonName : "Naga")+" +" + Mathf.CeilToInt(b) + " HP");
@@ -245,12 +246,12 @@ public sealed class DungeonInventory : MonoBehaviour
     private readonly Image[] slots = new Image[12], icons = new Image[12], tabs = new Image[4];
     private readonly Text[] amounts = new Text[12];
     private readonly int[] order = new int[12];
-    private readonly string[] names = { "Gold", "Fire Crystal", "Health Potion" };
-    private readonly string[] kinds = { "CURRENCY", "MATERIAL", "CONSUMABLE" };
+    private readonly string[] names = { "Gold", "Material", "Potion HP" };
+    private readonly string[] kinds = { "MATA UANG", "MATERIAL", "SEKALI PAKAI" };
     private readonly string[] notes = {
-        "Currency for purchases at Camp.",
-        "A shard from the Fire Dungeon. Used for equipment upgrades at Camp.",
-        "Restores up to 30 HP each to the Keeper and active dragon."
+        "Digunakan untuk berbelanja di Ember Camp.",
+        "Bahan dari dungeon untuk meningkatkan pedang dan zirah di Ember Camp.",
+        "Memulihkan hingga 30 HP masing-masing untuk Keeper dan naga aktif."
     };
     private readonly System.Collections.Generic.List<Sprite> art = new System.Collections.Generic.List<Sprite>();
     private readonly System.Collections.Generic.List<Behaviour> suspended = new System.Collections.Generic.List<Behaviour>();
@@ -328,6 +329,11 @@ public sealed class DungeonInventory : MonoBehaviour
         var frame = Box(veil,"Ignis | Inventory",Mid,0,0,1200,640,Color.white);
         frame.sprite = Decode(FramePNG);
         board = frame.rectTransform;
+        // Cover the English captions baked into the original art.
+        Box(board,"Judul",Mid,-179,232,244,50,new Color32(40,29,39,255));
+        Caption("Inventaris",418,87,232,48,34,Ivory).alignment=TextAnchor.MiddleLeft;
+        Box(board,"Jenis naga",Mid,-447,35,208,22,Ink);
+        Caption("NAGA API",153,285,185,22,13,Amber);
         var journey=GetComponent<CampJourney>();
         if (journey && journey.WaitingForIgnis)
         {
@@ -346,7 +352,7 @@ public sealed class DungeonInventory : MonoBehaviour
         elementMark=Caption("",153,133,190,100,65,Amber);
         elementName=Caption("",153,209,212,32,20,Ivory);
         elementType=Caption("",153,242,212,30,15,Amber);
-        string[] titles = { "All items", "Currency", "Materials", "Potions" };
+        string[] titles = { "Semua", "Uang", "Material", "Potion" };
         for (int i=0;i<4;i++)
         {
             int index=i;
@@ -361,6 +367,7 @@ public sealed class DungeonInventory : MonoBehaviour
             Label(tab.transform,titles[i],i==0?0:16,0,154,43,19,Ivory);
         }
         dragonHP = Caption("",153,572,208,30,15,Amber);
+        loadout=Caption("",539,87,126,48,14,Amber);
         balance = Caption("",712,79,150,46,22,Amber);
         Picture(board,"Wallet",items[0],630,77,49,49);
         count = Caption("",549,530,476,26,14,Amber);
@@ -410,7 +417,7 @@ public sealed class DungeonInventory : MonoBehaviour
         for (int i=used;i<12;i++) order[i]=-1;
         if (filter!=0) selection=filter-1;
         else if (Amount(selection)==0 && used>0) selection=order[0];
-        count.text=used==0 ? "No items here yet" : used+" / 12    SLOTS";
+        count.text=used==0 ? "Belum ada barang" : used+" / 12    SLOT";
         for (int i=0;i<12;i++)
         {
             int id=order[i];
@@ -426,9 +433,9 @@ public sealed class DungeonInventory : MonoBehaviour
         heading.text=names[selection];
         category.text=kinds[selection];
         description.text=notes[selection];
-        stats.text="Owned   "+Amount(selection);
+        stats.text="Jumlah   "+Amount(selection);
         use.gameObject.SetActive(selection==2);
-        if (selection!=2) stats.text="Owned   "+Amount(selection)+"    /    Camp item";
+        if (selection!=2) stats.text="Jumlah   "+Amount(selection)+"    /    Barang Camp";
         animStart=Time.unscaledTime;
         UpdateCard();
     }
@@ -468,8 +475,17 @@ public sealed class DungeonInventory : MonoBehaviour
         healthText.text="HP  "+Stat(keeper);
         bool needs=keeper!=null && !keeper.IsDead && keeper.CurrentHealth<keeper.MaxHealth ||
             dragon!=null && !dragon.IsDead && dragon.CurrentHealth<dragon.MaxHealth;
-        use.interactable=Potions>0 && needs;
-        useLabel.text=Potions==0 ? "No Potions" : needs ? "Use Potion   [H]" : "HP full";
+        var trip=GetComponent<CampJourney>();
+        bool inCamp=trip.InCamp;
+        if(loadout && trip.Profile!=null && !trip.FirstCamp && combat)
+        {
+            int blade=KeeperGear.Worn(trip.Profile,false),armor=KeeperGear.Worn(trip.Profile,true);
+            loadout.text="Pedang +"+blade+"   Zirah +"+armor+"\nATK "+
+                KeeperGear.Attack(combat.attackDamage,combat.KeeperLevel,blade).ToString("0")+
+                "   HP "+KeeperGear.Health(combat.playerMaxHealth,armor).ToString("0");
+        }
+        use.interactable=!inCamp && Potions>0 && needs;
+        useLabel.text=inCamp ? "Gunakan di dungeon" : Potions==0 ? "Potion habis" : needs ? "Minum Potion   [H]" : "HP penuh";
     }
 
     private void Suspend(Behaviour behaviour)

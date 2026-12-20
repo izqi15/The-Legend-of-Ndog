@@ -23,7 +23,7 @@ public static class FrozenChapterCheck
                 Check(ChapterOne.FromCamp(n,pick,false)==expected,"route "+n+" / "+pick);
             }
         }
-        Check(ChapterOne.FromCamp(5,6,true)==0,"pending Ignaroth loot");
+        Check(ChapterOne.FromCamp(5,6,true)==6,"pending Ignaroth loot");
         Check(ChapterOne.FromCamp(5,3,true)==3,"pending loot must allow replay");
         for(int level=7;level<=10;level++)
         {

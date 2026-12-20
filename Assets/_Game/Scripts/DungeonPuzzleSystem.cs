@@ -150,7 +150,15 @@ public class DungeonPuzzleSystem : MonoBehaviour
             CreateAltar(i+1,new Vector3(at.X,0,at.Z));
         }
         CreateGate();
-        if (stage.IsBoss) SpawnBoss();
+        if(journey.ResumeFinale)
+        {
+            // Visual actor only. No encounter callbacks, loot or EXP on resume.
+            var fallen=MalgrathBoss.Spawn(transform,player);
+            fallen.enabled=false;
+            fallen.Health.TakeDamage(fallen.Health.CurrentHealth);
+            levelCompleted=bossDefeated=gateUnlocked=true;
+        }
+        else if (stage.IsBoss) SpawnBoss();
         initialized = true;
     }
 
@@ -186,7 +194,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
     internal void AfterVictoryShot()
     {
         bossDownAt=Time.time-1.35f;
-        if(battle.HasLoot) ShowNotification("Dekati peti "+stage.Name+". Tekan F atau ketuk Pick up.");
+        if(battle.HasLoot) ShowNotification("Ambil peti dengan F atau langsung masuk gerbang.");
     }
 
     private void UpdateTutorial()
@@ -197,11 +205,11 @@ public class DungeonPuzzleSystem : MonoBehaviour
         {
             int step = (int)(elapsed / 4f) % 3;
             notification = step == 0 ? "Dorong sedikit untuk jalan, penuh untuk lari. PC: WASD + Shift." :
-                step == 1 ? "Hadap ke Goblin, lalu tekan ATTACK atau J." :
-                "Tekan DODGE atau Q saat musuh mengangkat senjata.";
+                step == 1 ? "Hadap ke Goblin, lalu tekan SERANG atau J." :
+                "Tekan ELAK atau Q saat musuh mengangkat senjata.";
         }
         else if (battle.HasLoot && (int)(elapsed/4f)%2 == 0)
-            notification = "Dekati kubus emas. Ketuk Pick up atau tekan F.";
+            notification = "Dekati kubus emas. Ketuk Ambil atau tekan F.";
         else if (player.position.z < 19f)
             notification = "Seberangi jembatan ke utara. Titik kuning menandai obor.";
         else notification = "Hadap obor dari dekat. Tekan IGNIS atau E untuk menyulutnya.";
@@ -327,7 +335,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
             if (altar.Activate())
             {
                 ShowNotification(
-                    "FIRE ALTAR ACTIVATED! " +
+                    "OBOR MENYALA! " +
                     GetActivatedCount() + "/" +
                     altars.Count
                 );
@@ -969,8 +977,8 @@ public class DungeonPuzzleSystem : MonoBehaviour
         if (!stage.IsBoss) ShowNotification("Gerbang terbuka. Ikuti tanda hijau di peta.");
         else if(journey.Replay) ShowNotification(stage.Name+" tumbang.");
         else if(journey.Profile.completed==stage.Number)
-            ShowNotification(stage.Name+" tumbang! Dekati peti dan tekan F atau Pick up.");
-        else ShowNotification("Save gagal. Ambil peti untuk mencoba lagi.");
+            ShowNotification(stage.Name+" tumbang! Peti opsional. Gerbang terbuka.");
+        else ShowNotification("Gagal menyimpan. Coba lagi di gerbang atau peti.");
 
         Debug.Log(
             "[DungeonPuzzle] Final Gateway Unlocked!"
@@ -1047,14 +1055,9 @@ public class DungeonPuzzleSystem : MonoBehaviour
             return;
 
         if (GetComponent<DungeonInventory>().IsOpen) return;
-        if(stage.IsBoss && battle.HasLoot)
-        {
-            ShowNotification("Dekati peti emas. Tekan F atau ketuk Pick up.");
-            return;
-        }
         if (journey == null || !journey.CrossGateway())
         {
-            ShowNotification("Save failed. Step back and enter the gateway again.");
+            ShowNotification("Gagal menyimpan. Masuki gerbang lagi.");
             return;
         }
         levelCompleted = true;
@@ -1119,7 +1122,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
 
     private void OnGUI()
     {
-        if(InVictoryShot || (levelCompleted && stage.Malgrath)) return;
+        if(InVictoryShot || levelCompleted) return;
         if (!initialized)
             return;
 
@@ -1173,17 +1176,17 @@ public class DungeonPuzzleSystem : MonoBehaviour
             battle.FirstRoomLeft > 0 ? "Kalahkan penjaga jembatan" :
             RemainingEnemies > 0 ? "Bersihkan ruang kedua" :
             !gateUnlocked ? "Gunakan IGNIS (E) di dekat obor" :
-            battle.HasLoot ? "Ambil loot sebelum keluar" : "Masuki gerbang hijau";
-        if(stage.IsBoss && bossDefeated && battle.HasLoot) goal="Ambil peti emas  /  F atau Pick up";
+            battle.HasLoot ? "Hadiah opsional tersedia" : "Masuki gerbang hijau";
+        if(stage.IsBoss && bossDefeated && battle.HasLoot) goal="Gerbang terbuka. Peti opsional";
         GUI.Label(new Rect(x+12,y+62,250,22),goal,text);
         string counts = "Musuh tersisa  " + RemainingEnemies;
         if(stage.RuinsLayout) counts=storm.Detail;
         if (stage.Frozen) counts=ice.Detail;
         if (altars.Count > 0) counts += "     Obor  " + ActivatedAltars + "/" + TotalAltars;
         if(stage.Malgrath) counts=bossDefeated ? "Abyss tersegel" : "Hindari tanda merah";
-        else if(stage.Voltazar) counts=bossDefeated ? "Chapter 3 selesai" : "Q / DODGE untuk menghindar";
-        else if (stage.Cryomor) counts = bossDefeated ? "Chapter 2 selesai" : "Q / DODGE untuk menghindar";
-        else if (stage.IsBoss) counts = bossDefeated ? "Ambil loot sebelum keluar" : "DODGE / Q saat cincin membesar";
+        else if(stage.Voltazar) counts=bossDefeated ? "Chapter 3 selesai" : "Q / ELAK untuk menghindar";
+        else if (stage.Cryomor) counts = bossDefeated ? "Chapter 2 selesai" : "Q / ELAK untuk menghindar";
+        else if (stage.IsBoss) counts = bossDefeated ? "Peti opsional" : "ELAK / Q saat cincin membesar";
         if (journey.Replay && gateUnlocked) counts = "Latihan tanpa hadiah";
         GUI.Label(new Rect(x+12,y+89,250,22),counts,text);
         text.normal.textColor = gateUnlocked ? Color.green : new Color(1,.6f,.24f);
@@ -1211,63 +1214,6 @@ public class DungeonPuzzleSystem : MonoBehaviour
                 new Rect(278f, 126f, width-568f, 66f),
                 notification,
                 notice
-            );
-        }
-
-        if (levelCompleted)
-        {
-            DrawRect(
-                new Rect(0f, 0f, width, height),
-                new Color(0f, 0f, 0f, 0.88f)
-            );
-
-            GUIStyle complete = new GUIStyle(
-                GUI.skin.label
-            );
-
-            complete.fontSize = 42;
-            complete.fontStyle = FontStyle.Bold;
-            complete.alignment =
-                TextAnchor.MiddleCenter;
-
-            complete.normal.textColor =
-                new Color(1f, 0.75f, 0.2f);
-
-            GUI.Label(
-                new Rect(
-                    0f,
-                    height * 0.5f - 75f,
-                    width,
-                    65f
-                ),
-                journey.Replay ? "LATIHAN SELESAI" : stage.Voltazar ? "CHAPTER 3 SELESAI" : stage.Cryomor ? "CHAPTER 2 SELESAI" : stage.IsBoss ? "CHAPTER 1 SELESAI" : "LEVEL " + stage.Number + " SELESAI",
-                complete
-            );
-
-            text.alignment = TextAnchor.MiddleCenter;
-            text.fontSize = 19;
-            text.normal.textColor = Color.white;
-
-            GUI.Label(
-                new Rect(
-                    0f,
-                    height * 0.5f,
-                    width,
-                    35f
-                ),
-                stage.Voltazar ? "Voltazar tumbang. Langit di atas reruntuhan kembali tenang." : stage.Cryomor ? "Cryomor tumbang. Badai di kedalaman es mereda." : stage.IsBoss ? "Api Ignaroth padam. Ignis menuntunmu kembali ke perkemahan." : stage.Name,
-                text
-            );
-
-            GUI.Label(
-                new Rect(
-                    0f,
-                    height * 0.5f + 45f,
-                    width,
-                    35f
-                ),
-                stage.IsBoss || stage.Frozen || stage.RuinsLayout || journey.Replay ? "Menuju Ember Camp..." : "Berikutnya   /   " + ChapterOne.For(stage.Number+1).Name,
-                text
             );
         }
 

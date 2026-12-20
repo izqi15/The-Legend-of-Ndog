@@ -63,9 +63,14 @@ public sealed class ChapterOne
     public static int CampLimit(int cleared) => Math.Min(FinalLast,cleared+1);
     public static int FromCamp(int cleared,int request,bool pending)
     {
-        if(cleared<5 || cleared>FinalLast || request<1 || request>CampLimit(cleared)) return 0;
-        return pending && request>cleared ? 0 : request;
+        if(cleared<1 || cleared>FinalLast || request<1 || request>CampLimit(cleared)) return 0;
+        // Pending treasure is optional, including in older version 3 saves.
+        return request;
     }
+    public int ChapterNumber => (Number-1)/5+1;
+    public string ChapterLabel => "CHAPTER "+ChapterNumber+"   /   "+
+        (Abyss ? "THE FINAL ABYSS" : Storm ? "THE STORMBOUND RUINS" :
+        Frozen ? "THE FROZEN DEPTHS" : "THE AWAKENING OF FIRE");
     public string RootName => Abyss ? "Chapter 4 - The Final Abyss" : Storm ? "Chapter 3 - The Stormbound Ruins" : Frozen ? "Chapter 2 - The Frozen Depths" : "Chapter 1 - Fire Dungeon";
     public bool IsBoss => Number == Last || Cryomor || Voltazar || Malgrath;
     public int HalfWidth => IsBoss ? 15 : 10;

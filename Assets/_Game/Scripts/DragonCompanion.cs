@@ -1575,11 +1575,11 @@ private void OnGUI()
     }
 
     string status = aiming ? "BIDIK" : skillTimer <= 0f
-        ? "READY"
-        : "COOLDOWN  " + skillTimer.ToString("F1") + "s";
+        ? "SIAP"
+        : "JEDA  " + skillTimer.ToString("F1") + "s";
 
     if (DragonHealth.IsDead)
-        status = "RESTING  " + Mathf.CeilToInt(recovery) + "s";
+        status = "PULIH  " + Mathf.CeilToInt(recovery) + "s";
     else
         status = "HP " + Mathf.CeilToInt(DragonHealth.CurrentHealth) + "/" + DragonHealth.MaxHealth.ToString("0") + "    " + status;
 

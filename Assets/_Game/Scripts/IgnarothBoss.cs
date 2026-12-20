@@ -386,9 +386,9 @@ public sealed class IgnarothBoss : DungeonEnemy
         style.fontSize = Mathf.RoundToInt(h);
         style.alignment = TextAnchor.MiddleCenter;
         style.normal.textColor = Color.white;
-        GUI.Label(new Rect(x, h, w, 2*h), "IGNAROTH   " + Mathf.CeilToInt(hp.CurrentHealth) + " / 1200", style);
-        string action = state == State.Warning ? (slam ? "GROUND SLAM" : "LAVA ERUPTION")
-            : (furious ? "ENRAGED" : "WARDEN OF THE FIRST FLAME");
+        GUI.Label(new Rect(x, h, w, 2*h), "IGNAROTH   " + Mathf.CeilToInt(hp.CurrentHealth) + " / "+Mathf.CeilToInt(hp.MaxHealth), style);
+        string action = state == State.Warning ? (slam ? "HANTAMAN TANAH" : "LETUSAN LAVA")
+            : (furious ? "MENGAMUK" : "PENJAGA API PERTAMA");
         GUI.Label(new Rect(x, 3.7f*h, w, 1.9f*h), action, style);
         GUI.color = previous;
     }

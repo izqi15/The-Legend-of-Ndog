@@ -511,7 +511,11 @@ public class MobileControlsUI : MonoBehaviour
         Text text =
             textObject.GetComponent<Text>();
 
-        text.text = label;
+        text.text = label=="ATTACK" ? "SERANG" : label=="JUMP" ? "LOMPAT" :
+            label=="DODGE" ? "ELAK" : label;
+        text.resizeTextForBestFit=true;
+        text.resizeTextMinSize=11;
+        text.resizeTextMaxSize=label=="ATTACK" ? 25 : 20;
 
         text.font = uiFont;
 

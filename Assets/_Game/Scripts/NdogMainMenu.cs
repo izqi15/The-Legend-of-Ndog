@@ -86,9 +86,9 @@ public sealed class NdogMainMenu : MonoBehaviour
         }
         home = Box(safe,"Main Menu",-341,0,490,650);
         Picture(home,"Logo",0,161,444,200);
-        play = Action(home,"PLAY",0,-18,318,Begin,true);
-        Action(home,"OPTIONS",0,-102,318,()=>Show(settings,back));
-        Action(home,"EXIT",0,-186,318,()=>Show(exit,cancel));
+        play = Action(home,"MAIN",0,-18,318,Begin,true);
+        Action(home,"PENGATURAN",0,-102,318,()=>Show(settings,back));
+        Action(home,"KELUAR",0,-186,318,()=>Show(exit,cancel));
         status = Label(home,"",0,-265,500,20,light);
         RefreshStatus();
 
@@ -156,25 +156,25 @@ public sealed class NdogMainMenu : MonoBehaviour
         shade.rectTransform.anchorMax=Vector2.one;
         shade.rectTransform.sizeDelta=Vector2.zero;
         safe=Box(transform,"Pause frame",0,0,1280,720);
-        home=Panel("PAUSED",506,484);
+        home=Panel("JEDA",506,484);
         string location=journey.InCamp ? "Ember Camp" :
-            (journey.Replay ? "Replay " : "Level ")+journey.Stage.Number+"   /   "+journey.Stage.Name;
+            (journey.Replay ? "Latihan " : "Level ")+journey.Stage.Number+"   /   "+journey.Stage.Name;
         Label(home,location,0,105,476,21,light);
-        play=Action(home,"RESUME",0,30,366,Resume,true);
-        Action(home,"OPTIONS",0,-57,366,()=>Show(settings,back));
-        Action(home,"MAIN MENU",0,-144,366,()=>Show(exit,cancel));
+        play=Action(home,"LANJUTKAN",0,30,366,Resume,true);
+        Action(home,"PENGATURAN",0,-57,366,()=>Show(settings,back));
+        Action(home,"MENU UTAMA",0,-144,366,()=>Show(exit,cancel));
         BuildOptions();
-        exit=Panel("Kembali ke Main Menu?",650,328);
-        string note=journey.FirstCamp ? "Kamu akan kembali ke Ember Camp saat memilih Play." : journey.InCamp ? "Progres di Camp sudah menggunakan Auto Save." :
-            journey.Replay ? "Latihan akan berakhir. Save Camp tetap aman." :
-            "EXP dan loot yang belum tersimpan akan hilang.\nPlay akan memuat Auto Save terakhir.";
+        exit=Panel("Kembali ke Menu Utama?",650,328);
+        string note=journey.FirstCamp ? "Kamu akan kembali ke Ember Camp saat memilih Main." : journey.InCamp ? "Progres di Camp sudah tersimpan otomatis." :
+            journey.Replay ? "Latihan akan berakhir. Progres di Camp tetap aman." :
+            "EXP dan barang yang belum tersimpan akan hilang.\nMain akan memuat simpanan terakhir.";
 #if UNITY_EDITOR
         if (!string.IsNullOrEmpty(UnityEditor.SessionState.GetString("Ndog.Preview.Directory","")))
-            note="Preview akan berakhir. Play di menu utama\nakan memakai save asli.";
+            note="Preview akan berakhir. Main di menu utama\nakan memakai save asli.";
 #endif
         warning=Label(exit,note,0,15,610,20,light);
         cancel=Action(exit,"BATAL",-139,-87,240,Home,true);
-        Action(exit,"MAIN MENU",139,-87,240,ReturnToTitle);
+        Action(exit,"MENU UTAMA",139,-87,240,ReturnToTitle);
         Fit();
         safe.gameObject.SetActive(false);
         shade.gameObject.SetActive(false);
@@ -315,7 +315,7 @@ public sealed class NdogMainMenu : MonoBehaviour
     float musicLevel;
     void BuildOptions()
     {
-        settings = Panel("OPTIONS",620,590);
+        settings = Panel("PENGATURAN",620,590);
         Range("Musik",148,0,100,musicLevel*100,v=>{ musicLevel=v/100; if (music) music.volume=musicLevel; });
         Range("Efek suara",62,0,100,clicks.volume*100,v=>clicks.volume=v/100);
         Range("Sensitivitas joystick",-24,50,200,stick*100,v=>stick=v/100);
@@ -351,17 +351,11 @@ public sealed class NdogMainMenu : MonoBehaviour
             play.interactable=true;
             return;
         }
-        int n = profile.completed>=6 ? 0 : ChapterOne.Resolve(profile.completed,0);
-        status.text = n==0 ? "Ember Camp" : "Level "+n+"   /   "+ChapterOne.For(n).Name;
-        if (profile.completed==5) status.text="Ember Camp   /   The Frozen Depths tersedia";
-        if (profile.completed>=6 && profile.completed<ChapterOne.IceLast)
-            status.text="Ember Camp   /   Level "+(profile.completed+1)+" tersedia";
-        if(profile.completed>=10 && profile.completed<15)
-            status.text="The Stormbound Ruins   /   Level "+(profile.completed+1)+" tersedia";
-        if(profile.completed>=15 && profile.completed<20)
-            status.text="The Final Abyss   /   Level "+(profile.completed+1)+" tersedia";
-        if(profile.completed==20) status.text="Petualangan selesai   /   Ember Camp dan replay";
-        if (profile.HasPendingLoot) status.text="Ember Camp   /   Loot "+ChapterOne.For(profile.completed).Name+" tersedia";
+        status.text=profile.NeedsEnding ? "Lanjutkan akhir cerita di The Final Abyss" :
+            profile.HasPendingLoot ? "Ember Camp   /   Peti "+ChapterOne.For(profile.completed).Name+" tersedia" :
+            profile.completed==20 ? "Cerita tamat   /   Ember Camp dan latihan" :
+            profile.completed==0 ? "Level 1   /   "+ChapterOne.For(1).Name :
+            "Ember Camp   /   Level "+(profile.completed+1)+" tersedia";
         if (reader.Recovered) status.text+="  (cadangan)";
         play.interactable=true;
     }

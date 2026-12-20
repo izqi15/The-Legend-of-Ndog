@@ -14,10 +14,16 @@ public sealed class NdogProgress
     public int completed;
     public int keeperLevel=1, keeperXP, ignisLevel=1, ignisXP;
     public int gold, materials, potions, blade, armor;
+    public int bladeChoice, armorChoice;
     public bool hasGlacius, hasVoltra;
     public int glaciusLevel=1, glaciusXP, voltraLevel=1, voltraXP;
     public NdogDragon activeDragon;
     public int pendingGold, pendingMaterials, pendingPotions;
+    // 0 = legacy or not reached, 1 = in progress, 2 = credits finished/skipped.
+    public int endingState;
+    public bool NeedsEnding => completed==LastLevel &&
+        (endingState==1 || (endingState==0 && HasPendingLoot));
+    public void ClearPending() { pendingGold=pendingMaterials=pendingPotions=0; }
 
     // An empty profile is handled by IgnisCare until the first dungeon clear.
     public bool fireCleared => completed>=ChapterOne.Last;
@@ -40,6 +46,7 @@ public sealed class NdogProgress
 
     public bool Valid()
     {
+        if(endingState<0 || endingState>2 || (completed!=LastLevel && endingState!=0)) return false;
         if (schema!=Version || completed<1 || completed>LastLevel || !Owns(activeDragon)) return false;
         if (hasGlacius!=(completed>=6) || hasVoltra!=(completed>=11)) return false;
         if (!hasGlacius && (glaciusLevel!=1 || glaciusXP!=0)) return false;
@@ -50,7 +57,7 @@ public sealed class NdogProgress
             !ValidLevel(voltraLevel,voltraXP,80,40)) return false;
         if (HasPendingLoot && completed!=ChapterOne.Last && completed!=ChapterOne.IceLast &&
             completed!=ChapterOne.StormLast && completed!=ChapterOne.FinalLast) return false;
-        return blade>=0 && blade<=3 && armor>=0 && armor<=3 &&
+        return KeeperGear.ValidChoice(blade,bladeChoice) && KeeperGear.ValidChoice(armor,armorChoice) &&
             CanAdd(gold,pendingGold) && CanAdd(materials,pendingMaterials) && CanAdd(potions,pendingPotions);
     }
 
@@ -152,7 +159,7 @@ public sealed class NdogSave
             catch(NotSupportedException)
             {
                 locked=true;
-                Message="Save dari versi game yang lebih baru.";
+                Message="Simpanan berasal dari versi game yang lebih baru.";
                 return false;
             }
             catch(Exception ex)
@@ -164,7 +171,7 @@ public sealed class NdogSave
         if (damaged && active<0)
         {
             locked=true;
-            Message="Save tidak terbaca. File asli tetap disimpan.";
+            Message="Simpanan tidak terbaca. File asli tetap disimpan.";
             return false;
         }
         Recovered=damaged;

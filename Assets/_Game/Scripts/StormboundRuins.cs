@@ -141,7 +141,7 @@ public sealed class StormboundRuins : MonoBehaviour
             if(!acquired) return "Ikuti penanda emas";
             if(hatching) return "Voltra / Naga Petir";
             if(combat.Remaining>0) return "Musuh tersisa   "+combat.Remaining;
-            if(Solved) return combat.HasLoot ? "Ambil loot sebelum keluar" : "Jalur terbuka";
+            if(Solved) return combat.HasLoot ? "Hadiah opsional tersedia" : "Jalur terbuka";
             if(freezing) return "Tunggu hingga es terbentuk";
             var id=NeedsFire?NdogDragon.Ignis:NeedsFrost?NdogDragon.Glacius:NdogDragon.Voltra;
             if(ally.Active!=id) return ((int)id+1)+" / GANTI   Pilih "+id;

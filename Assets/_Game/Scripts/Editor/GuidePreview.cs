@@ -28,7 +28,7 @@ public static class GuidePreview
     [MenuItem(Menu+"05 Camp setelah Voltra")] static void Storm()=>Launch(11);
     [MenuItem(Menu+"06 Camp menjelang Malgrath")] static void Last()=>Launch(19);
     [MenuItem(Menu+"07 Camp setelah tamat")] static void Finish()=>Launch(20);
-    internal static void Launch(int cleared)
+    internal static void Launch(int cleared,bool pendingEnding=false,bool forge=false)
     {
         if(EditorApplication.isPlayingOrWillChangePlaymode || SceneManager.sceneCount!=1 ||
             SceneManager.GetActiveScene().path!="Assets/Prototype.unity")
@@ -38,6 +38,8 @@ public static class GuidePreview
         {
             var p=new NdogProgress{completed=cleared,keeperLevel=cleared,ignisLevel=4,
                 hasGlacius=cleared>=6,hasVoltra=cleared>=11,potions=6,blade=2,armor=2};
+            if(pendingEnding){p.endingState=1;p.pendingGold=50;p.pendingMaterials=5;}
+            if(forge){p.blade=p.armor=0;p.gold=240;p.materials=24;}
             if(!new NdogSave(dir).Commit(p)) throw new System.Exception("Gagal menyiapkan preview.");
         }
         SessionState.SetString(Owner,dir);
@@ -60,15 +62,15 @@ public static class GuidePreview
         foreach(bool elara in new[]{false,true})
         {
             for(int phase=0;phase<4;phase++) Check(KeeperLines.Camp(elara,0,(IgnisCare.Phase)phase));
-            for(int level=5;level<=20;level++) Check(KeeperLines.Camp(elara,level,IgnisCare.Phase.Adventure));
+            for(int level=1;level<=20;level++) Check(KeeperLines.Camp(elara,level,IgnisCare.Phase.Adventure));
         }
         for(int level=5;level<=20;level+=5)
         {
             Check(KeeperLines.Boss(level,false));
             Check(KeeperLines.Boss(level,true));
         }
-        if(ids.Count!=48) throw new System.Exception("Cek jumlah percakapan");
-        Debug.Log("[Ndog] 48 percakapan / 144 baris OK");
+        if(ids.Count!=56) throw new System.Exception("Cek jumlah percakapan");
+        Debug.Log("[Ndog] 56 percakapan / 168 baris OK");
     }
 }
 #endif

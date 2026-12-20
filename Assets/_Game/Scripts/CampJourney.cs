@@ -11,6 +11,8 @@ public sealed class CampJourney : MonoBehaviour
 {
     public bool InCamp { get; private set; }
     private bool practice, switchingPreview;
+    public bool ShowingResult => travelling && !InCamp;
+    public bool ResumeFinale { get; private set; }
     public bool Replay { get; private set; }
     public NdogProgress Profile { get; private set; }
     public ChapterOne Stage { get; private set; }
@@ -40,8 +42,9 @@ public sealed class CampJourney : MonoBehaviour
     public void Retry()
     {
         if (travelling) return;
-        if (!Replay && Stage!=null && (Stage.Frozen || Stage.RuinsLayout)) { selection=Stage.Number; Reload(true); }
-        else Reload(Replay);
+        if(Stage==null) return;
+        selection=Stage.Number;
+        Reload(true);
     }
     private NdogSave saves;
     private CombatSystem combat;
@@ -57,6 +60,32 @@ public sealed class CampJourney : MonoBehaviour
         yield return dialogue.Play(talk,"EMBER CAMP",id==5?arven:elara);
         lockUntil=Time.unscaledTime+.25f;
         if(!travelling && hud) RefreshZone();
+    }
+    private EmberSmith smith;
+    internal bool InForge => smith && smith.IsOpen;
+
+    internal bool CommitGear(bool armor,int rank,out string message)
+    {
+        message="Kembali ke bengkel untuk mengubah perlengkapan.";
+        if(!InForge || !InCamp || FirstCamp || Replay || travelling || InDialogue || bag.IsOpen ||
+            !hero || hero.GetComponent<HealthSystem>().IsDead || Nearby()!=1) return false;
+        if(!KeeperGear.Prepare(Profile,armor,rank,out var next,out message))return false;
+        bool crafted=rank>KeeperGear.Owned(Profile,armor);
+        if(!saves.Commit(next))
+        {
+            message="Gagal menyimpan. Saldo dan perlengkapan tetap utuh.";
+            return false;
+        }
+        Profile=next;
+        combat.ApplyCampChange(next);
+        message=crafted?"Berhasil ditempa dan dipasang. Progres tersimpan.":"Perlengkapan terpasang. Progres tersimpan.";
+        return true;
+    }
+
+    internal void LeftForge()
+    {
+        lockUntil=Time.unscaledTime+.32f;
+        if(hud && hero && !travelling) RefreshZone();
     }
     private bool travelling, damagedSave;
     private int zone = -1;
@@ -115,7 +144,7 @@ public sealed class CampJourney : MonoBehaviour
         }
         Profile = p;
         int level;
-        if (!preview && p.completed>=5)
+        if (!preview && p.completed>=1)
         {
             level=ChapterOne.FromCamp(p.completed,request,p.HasPendingLoot);
         }
@@ -124,13 +153,15 @@ public sealed class CampJourney : MonoBehaviour
         practice=preview && UnityEditor.SessionState.GetBool("Ndog.SwitchPractice",false);
         if (practice) level=3;
 #endif
+        ResumeFinale=!preview && p.NeedsEnding;
+        if(ResumeFinale) level=ChapterOne.FinalLast;
         Opening = p.completed==0 ? IgnisCare.Current() : IgnisCare.Phase.Adventure;
         StartPrologue=fromGate && Opening==IgnisCare.Phase.BeforeEgg;
         FirstCamp=Opening!=IgnisCare.Phase.Adventure && !StartPrologue;
         InCamp=FirstCamp || level==0;
-        Replay = !practice && !InCamp && level <= p.completed;
+        Replay = !ResumeFinale && !practice && !InCamp && level <= p.completed;
         if (!InCamp) Stage = ChapterOne.For(level);
-        selection = Replay ? level : !preview && p.completed>=5 ? ChapterOne.CampLimit(p.completed) : 1;
+        selection=Replay ? level : preview ? 1 : ChapterOne.CampLimit(p.completed);
         Time.timeScale = 1f;
         MobileInput.Reset();
         return true;
@@ -167,9 +198,9 @@ public sealed class CampJourney : MonoBehaviour
                 return;
             }
             bool restored=saves.Recovered;
-            if (!saves.Commit(Profile)) Tell("Gagal menyimpan. Save sebelumnya dipertahankan.");
-            else if (Profile.HasPendingLoot) Tell("Ambil loot "+LootName+" di api unggun.");
-            else Tell(restored ? "Save cadangan dipulihkan." : "Camp tersimpan.");
+            if (!saves.Commit(Profile)) Tell("Gagal menyimpan. Progres sebelumnya dipertahankan.");
+            else if (Profile.HasPendingLoot) Tell("Peti "+LootName+" di api unggun.");
+            else Tell(restored ? "Progres dipulihkan dari cadangan." : "Camp tersimpan.");
             RefreshZone();
         }
         else
@@ -179,9 +210,9 @@ public sealed class CampJourney : MonoBehaviour
             var position = (RectTransform)primary.transform;
             position.anchorMin = position.anchorMax = new Vector2(.5f,0);
             position.anchoredPosition = new Vector2(0,79);
-            title.text = Stage.Name+"   /   PRACTICE";
-            body.text = "No rewards. Your Camp progress is protected.";
-            primaryText.text = "Return to Camp  [C]";
+            title.text = Stage.Name+"   /   LATIHAN";
+            body.text = "Tanpa hadiah. Progres di Camp tetap aman.";
+            primaryText.text = "Ke Camp  [C]";
             secondary.gameObject.SetActive(false);
         }
     }
@@ -190,7 +221,7 @@ public sealed class CampJourney : MonoBehaviour
     // collecting the drop cannot grant its contents twice.
     internal bool AcceptChoice(NdogDragon id)
     {
-        if (travelling || damagedSave || WaitingForIgnis || !combat || !combat.HasDragon(id)) return false;
+        if (InForge || travelling || damagedSave || WaitingForIgnis || !combat || !combat.HasDragon(id)) return false;
         if (!InCamp) return true; // No checkpoint in combat or replay.
         var next=Profile.Copy();
         next.activeDragon=id;
@@ -220,7 +251,11 @@ public sealed class CampJourney : MonoBehaviour
         if (Stage.Number != Profile.completed + 1 && !(Stage.IsBoss && Stage.Number==Profile.completed))
             return false;
         var p = Profile.Copy();
+        // A previous chest remains claimable after retry, defeat or replay.
+        // Retire it only after the next first clear is committed successfully.
+        if(Stage.Number>p.completed) p.ClearPending();
         p.completed = Stage.Number;
+        if(Stage.Malgrath) p.endingState=1;
         p.keeperLevel = combat.KeeperLevel;
         p.keeperXP = combat.KeeperExp;
         combat.WriteDragons(p);
@@ -266,37 +301,53 @@ public sealed class CampJourney : MonoBehaviour
         return true;
     }
 
+    public void ContinueFinale()
+    {
+        if(!ResumeFinale || travelling || !Stage.Malgrath) return;
+        travelling=true;
+        MobileInput.Reset();
+        StartCoroutine(AfterExit());
+    }
+
     private IEnumerator AfterExit()
     {
-        if(Stage.Malgrath && !Replay)
-        {
-            yield return null;
-            var closing=KeeperLines.Boss(Stage.Number,true);
-            if(!KeeperDialogue.Read(closing.Id))
-            {
-                yield return new WaitForSecondsRealtime(Stage.Malgrath ? .25f : 1.8f);
-                yield return KeeperDialogue.For(gameObject).Play(closing,Stage.Name.ToUpperInvariant()+"   /   MENANG");
-            }
-        }
+        yield return null;
         if(Stage.Malgrath)
         {
-            yield return null;
-            yield return gameObject.AddComponent<AbyssEpilogue>().Play(hero);
+            if(!Replay)
+            {
+                var closing=KeeperLines.Boss(Stage.Number,true);
+                if(!KeeperDialogue.Read(closing.Id))
+                    yield return KeeperDialogue.For(gameObject).Play(closing,"MALGRATH   /   MENANG");
+            }
+            var epilogue=gameObject.AddComponent<AbyssEpilogue>();
+            yield return epilogue.Play(hero);
+            if(!Replay)
+            {
+                var done=Profile.Copy();
+                done.endingState=2;
+                var retry=gameObject.AddComponent<LevelExitMenu>();
+                while(!saves.Commit(done))
+                {
+                    retry.ShowRetry();
+                    yield return new WaitUntil(()=>retry.Chosen);
+                }
+                Profile=done;
+            }
             Reload(false);
             yield break;
         }
-        yield return new WaitForSecondsRealtime(Stage.IsBoss && !Replay ? .55f : 1.8f);
-        Reload(false);
-    }
-
-    private IEnumerator FinishAtCamp()
-    {
-        yield return null;
-        var closing=KeeperLines.Boss(ChapterOne.FinalLast,true);
-        if(!KeeperDialogue.Read(closing.Id))
-            yield return KeeperDialogue.For(gameObject).Play(closing,"MALGRATH   /   MENANG");
-        yield return gameObject.AddComponent<AbyssEpilogue>().Play(hero);
-        Reload(false);
+        if(Replay || practice)
+        {
+            yield return new WaitForSecondsRealtime(.8f);
+            Reload(false);
+            yield break;
+        }
+        var menu=gameObject.AddComponent<LevelExitMenu>();
+        menu.Show(Stage,Profile.HasPendingLoot);
+        yield return new WaitUntil(()=>menu.Chosen);
+        selection=Stage.Number+1;
+        Reload(menu.Advance);
     }
 
     private void Reload(bool replay)
@@ -319,7 +370,7 @@ public sealed class CampJourney : MonoBehaviour
 
     private void Update()
     {
-        if (InDialogue || hud == null || travelling || hero == null) return;
+        if (InForge || InDialogue || hud == null || travelling || hero == null) return;
         bool visible = !bag.IsOpen && !hero.GetComponent<HealthSystem>().IsDead;
         if (hud.activeSelf != visible) hud.SetActive(visible);
         if (!visible) return;
@@ -403,12 +454,6 @@ public sealed class CampJourney : MonoBehaviour
         noticeUntil = Time.unscaledTime + 2.8f;
     }
 
-    private string Price(int tier)
-    {
-        if (tier >= 3) return "MAX";
-        return (tier+1)*20+" G + "+(tier+1)*2+" Mat";
-    }
-
     private void RefreshZone()
     {
         zone = Nearby();
@@ -466,10 +511,10 @@ public sealed class CampJourney : MonoBehaviour
             primary.gameObject.SetActive(true);
             secondary.gameObject.SetActive(false);
             ((RectTransform)primary.transform).anchoredPosition=new Vector2(0,-124);
-            title.text="LOOT "+LootName.ToUpperInvariant();
+            title.text="PETI "+LootName.ToUpperInvariant();
             body.text=Profile.pendingGold+" Gold   /   "+Profile.pendingMaterials+" Material   /   "+
                 Profile.pendingPotions+" Potion";
-            primaryText.text="[F] Ambil Loot";
+            primaryText.text="[F] Ambil isi peti";
             return;
         }
         if(zone==0 && ChapterStory.Count(Profile.completed)>0)
@@ -491,11 +536,11 @@ public sealed class CampJourney : MonoBehaviour
         ((RectTransform)primary.transform).anchoredPosition = new Vector2(zone == 1 || zone == 4 ? -122 : 0, -124);
         if (zone == 1)
         {
-            title.text = "FORGE    /    EQUIPMENT";
-            body.text = "Blade +" + Profile.blade + "   (+5 ATK per tier)     Armor +" +
-                Profile.armor + "   (+10 HP per tier)";
-            primaryText.text = "[F] Blade   " + Price(Profile.blade);
-            secondaryText.text = "[G] Armor   " + Price(Profile.armor);
+            title.text="BENGKEL BARA";
+            body.text="Terpasang    /    Pedang +"+KeeperGear.Worn(Profile,false)+
+                "    Zirah +"+KeeperGear.Worn(Profile,true)+"    •    Pilih untuk melihat dan menempa";
+            primaryText.text="[F] Pedang";
+            secondaryText.text="[G] Zirah";
         }
         else if (zone == 2)
         {
@@ -508,22 +553,23 @@ public sealed class CampJourney : MonoBehaviour
         }
         else if (zone == 3)
         {
-            title.text = "SUPPLY TENT";
-            body.text = "Potion   /   Restores up to 30 HP to Keeper and active dragon.";
-            primaryText.text = "[F] Buy Potion    15 G";
+            title.text = "TENDA PERBEKALAN";
+            body.text = "Potion   /   Memulihkan hingga 30 HP Keeper dan naga aktif.";
+            primaryText.text = "[F] Beli Potion    15 G";
         }
         else if (zone == 4)
         {
             if(selection>Profile.completed)
             {
-                title.text=selection>=16 ? "CHAPTER 4   /   THE FINAL ABYSS" : selection>=11 ? "CHAPTER 3   /   THE STORMBOUND RUINS" : "CHAPTER 2   /   THE FROZEN DEPTHS";
-                body.text=Profile.HasPendingLoot ? "Ambil loot "+LootName+" di api unggun dahulu." :
-                    "Lv. "+selection+"   /   "+ChapterOne.For(selection).Name+"\n"+ChapterStory.Goal(Profile.completed);
+                var nextLevel=ChapterOne.For(selection);
+                title.text=nextLevel.ChapterLabel;
+                body.text="Lv. "+selection+"   /   "+nextLevel.Name+"\n"+
+                    (Profile.HasPendingLoot ? "Peti di api unggun tersedia sampai level baru selesai." : ChapterStory.Goal(Profile.completed));
                 primaryText.text="[F] Masuk";
                 secondaryText.text="[G] Pilih level";
                 return;
             }
-            title.text = selection>=16 ? "CHAPTER 4   /   REPLAY" : selection>=11 ? "CHAPTER 3   /   REPLAY" : selection>=6 ? "CHAPTER 2   /   REPLAY" : "CHAPTER 1    /    REPLAY";
+            title.text = selection>=16 ? "CHAPTER 4   /   LATIHAN" : selection>=11 ? "CHAPTER 3   /   LATIHAN" : selection>=6 ? "CHAPTER 2   /   LATIHAN" : "CHAPTER 1    /    LATIHAN";
             body.text = "Lv. " + selection + "    " + ChapterOne.For(selection).Name +
                 "\nMode latihan tanpa hadiah. Progres Camp tetap aman.";
             primaryText.text = "[F] Mainkan";
@@ -532,14 +578,14 @@ public sealed class CampJourney : MonoBehaviour
         else
         {
             title.text = Profile.completed>=20 ? "EMBER CAMP   /   TAMAT" : "EMBER CAMP   /   LEVEL "+(Profile.completed+1);
-            body.text = Profile.HasPendingLoot ? "Ambil loot "+LootName+" di api unggun." :
-                ChapterStory.Goal(Profile.completed)+"\nUtara: gerbang     Api unggun: catatan perjalanan";
+            body.text = Profile.HasPendingLoot ? "Peti "+LootName+" di api unggun." :
+                ChapterStory.Goal(Profile.completed)+"\nBarat • Bengkel     Utara • Gerbang     Timur • Naga";
         }
     }
 
     private void Act(bool alternate)
     {
-        if (InDialogue || !isActiveAndEnabled || Time.timeScale<=0 || travelling || bag.IsOpen || Time.unscaledTime < lockUntil ||
+        if (InForge || InDialogue || !isActiveAndEnabled || Time.timeScale<=0 || travelling || bag.IsOpen || Time.unscaledTime < lockUntil ||
             hero.GetComponent<HealthSystem>().IsDead) return;
         lockUntil = Time.unscaledTime + .28f;
         if (Replay) { Reload(false); return; }
@@ -571,24 +617,13 @@ public sealed class CampJourney : MonoBehaviour
             var claim=Profile.Copy();
             if (!claim.ClaimBossLoot() || !saves.Commit(claim))
             {
-                Tell("Gagal menyimpan. Loot belum diambil.");
+                Tell("Gagal menyimpan. Isi peti belum diambil.");
                 return;
             }
             Profile=claim;
             bag.ApplyBalance(claim);
             RefreshZone();
-            if(claim.completed==ChapterOne.FinalLast)
-            {
-                // App closed after beating Malgrath. Finish in the Camp clearing.
-                travelling=true;
-                hud.SetActive(false);
-                MobileInput.Reset();
-                var controls=transform.Find("Mobile Controls Canvas");
-                if(controls) controls.gameObject.SetActive(false);
-                StartCoroutine(FinishAtCamp());
-                return;
-            }
-            Tell("Loot "+ChapterOne.For(claim.completed).Name+" masuk inventaris.");
+            Tell("Hadiah "+ChapterOne.For(claim.completed).Name+" masuk inventaris.");
             return;
         }
         if(zone==0 && !Profile.HasPendingLoot && ChapterStory.Count(Profile.completed)>0)
@@ -604,27 +639,26 @@ public sealed class CampJourney : MonoBehaviour
         if (zone == 4)
         {
             if (alternate) { selection=selection%(switchingPreview ? 5 : ChapterOne.CampLimit(Profile.completed))+1; RefreshZone(); }
-            else if (selection>Profile.completed && Profile.HasPendingLoot) Tell("Ambil loot di api unggun dulu.");
+            
             else Reload(true);
             return;
         }
-        var p = Profile.Copy();
-        if (zone == 1)
+        if(zone==1)
         {
-            int tier = alternate ? p.armor : p.blade;
-            if (tier >= 3) { Tell("Maximum tier reached"); return; }
-            p.gold -= (tier+1)*20;
-            p.materials -= (tier+1)*2;
-            if (alternate) p.armor++; else p.blade++;
+            if(!smith) smith=gameObject.AddComponent<EmberSmith>();
+            smith.Show(this,combat,hero,alternate);
+            return;
         }
-        else if (zone == 3) { p.gold -= 15; p.potions++; }
-        else return;
-        if (p.gold < 0 || p.materials < 0) { Tell("Not enough Gold or Material"); return; }
-        if (!saves.Commit(p)) { Tell("Save failed. Nothing spent."); return; }
+        if(zone!=3) return;
+        var p=Profile.Copy();
+        p.gold-=15;
+        p.potions++;
+        if (p.gold < 0 || p.materials < 0) { Tell("Gold atau Material tidak cukup"); return; }
+        if (!saves.Commit(p)) { Tell("Gagal menyimpan. Saldo tetap utuh."); return; }
         Profile = p;
         combat.ApplyCampChange(p);
         RefreshZone();
-        Tell(zone == 3 ? "Potion purchased  /  Saved" : "Equipment upgraded  /  Saved");
+        Tell("Potion dibeli dan tersimpan");
     }
 
     private RectTransform RectAt(Transform parent, string id, float x, float y, float w, float h)

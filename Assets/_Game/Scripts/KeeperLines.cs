@@ -35,6 +35,10 @@ public sealed class KeeperLines
             case -1:return A(n,"Lihat siapa yang mengikuti langkahmu. Sepertinya kau punya rekan baru.",
                 "Ignis sudah siap. Bagaimana cara keluar dari ruang pertama?",
                 "Habisi penjaga jembatan. Di seberang ada obor batu yang tak bisa dinyalakan dengan api biasa.");
+            case 1:return A(n,"Kau melihat bayangan di langit-langit lorong?","Kukira itu jelaga.","Itu kelelawar. Begitu mereka menukik, mengelaklah ke samping.");
+            case 2:return A(n,"Di ujung jembatan barat ada dua obor.","Kenapa keduanya padam?","Para penjaga memadamkannya. Habisi mereka sebelum mendekati obor.");
+            case 3:return A(n,"Kawah itu punya tiga penanda.","Tiga obor lagi?","Benar. Jangan lewatkan dua yang di sisi ruangan.");
+            case 4:return A(n,"Lantai arena Ignaroth bergetar sebelum lava menyembur.","Bagaimana kalau dia mendekat?","Perhatikan lengannya. Menjauhlah sebelum tinjunya menghantam tanah.");
             case 5:return A(n,"Sejak Ignaroth tumbang, es mulai tumbuh di sisi utara gerbang.",
                 "Jejak kecil itu menuju ke dalam es. Kau melihatnya juga?",
                 "Ya. Kalau masih ada rampasan Ignaroth, ambil dulu di api unggun. Lalu cari sumber jejak itu.");
@@ -102,6 +106,10 @@ public sealed class KeeperLines
             case -1:return E(n,"Ignis sudah bangun. Tadi dia mencoba memanggang ujung selendangku.",
                 "Maaf! Bagaimana caranya mengarahkan api itu?",
                 "Hadap ke obor, lalu tekan E atau ketuk IGNIS. Beri dia waktu untuk menarik napas sebelum mencoba lagi.");
+            case 1:return E(n,"Ignis sudah mengenali langkahmu.","Dia terus menoleh ke belakang.","Dia sedang mengawasimu. Jaga juga kesehatannya.");
+            case 2:return E(n,"Coba berdiri dekat obor saat memanggil Ignis.","Haruskah aku menghadap ke apinya?","Ya. Arahkan napas apinya ke mangkuk batu.");
+            case 3:return E(n,"Ada tiga obor di kawah itu.","Bagaimana kalau api Ignis belum siap?","Lihat indikatornya. Tunggu hingga menyala lagi.");
+            case 4:return E(n,"Sayap Ignis gemetar sejak tadi.","Apa dia takut pada Ignaroth?","Mungkin. Bawa Potion untuk memulihkan kalian berdua.");
             case 5:return E(n,"Dari mana kau mendapatkan serpihan biru ini? Bagian dalamnya masih dingin.",
                 "Aku menemukannya di balik gerbang Ignaroth.",
                 "Itu serpihan cangkang. Cari telur di awal wilayah es. Dekati perlahan, seperti saat kau menemukan Ignis.");

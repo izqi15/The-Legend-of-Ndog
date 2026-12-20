@@ -34,6 +34,10 @@ public static class ChapterStory
     {
         switch(completed)
         {
+            case 1:return "Bersihkan dua ruangan di Lorong Basalt.";
+            case 2:return "Nyalakan dua obor bersama Ignis.";
+            case 3:return "Cari tiga obor di Ambang Kawah.";
+            case 4:return "Hadapi Ignaroth di arena api.";
             case 5:return "Cari sumber hawa dingin di ruang pertama.";
             case 6:return "Bersihkan dua ruangan di timur.";
             case 7:return "Nyalakan obor, lalu bekukan air.";

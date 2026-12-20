@@ -50,7 +50,7 @@ public sealed class FrozenDepths : MonoBehaviour
         {
             if(!found) return "Ikuti penanda biru";
             if(combat.Remaining>0) return "Musuh tersisa  "+combat.Remaining;
-            if(Solved) return combat.HasLoot ? "Ambil loot sebelum keluar" : "Jalur terbuka";
+            if(Solved) return combat.HasLoot ? "Hadiah opsional tersedia" : "Jalur terbuka";
             if(FireStep) return dragon.Active==NdogDragon.Ignis ? "Hadap obor lalu E / IGNIS" : "1 / GANTI  -  pilih Ignis";
             return dragon.Active==NdogDragon.Glacius ? "Hadap air lalu E / GLACIUS" : "2 / GANTI  -  pilih Glacius";
         }

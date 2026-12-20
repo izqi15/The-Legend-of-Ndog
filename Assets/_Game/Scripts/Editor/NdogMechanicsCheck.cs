@@ -43,7 +43,7 @@ public static class NdogMechanicsCheck
                 var db=new NdogSave(path);
                 Check(db.Load(out var q),"baca peti");
                 Check(q.HasPendingLoot && q.gold==7 && q.materials==2 && q.potions==1,"saldo awal");
-                Check(ChapterOne.FromCamp(n,n+1,true)==0,"kunci perjalanan");
+                Check(ChapterOne.FromCamp(n,n+1,true)==(n==20?0:n+1),"peti opsional");
                 var bad=q.Copy();
                 bad.pendingGold=int.MaxValue;
                 Check(!bad.ClaimBossLoot(),"overflow");

@@ -129,7 +129,8 @@ public class CombatSystem : MonoBehaviour
     public void ApplyCampChange(NdogProgress p)
     {
         bag.ApplyBalance(p);
-        playerHealth.Initialize(playerMaxHealth + p.armor * 10f);
+        playerHealth.ResizeKeepingPercent(KeeperGear.Health(playerMaxHealth,KeeperGear.Worn(p,true)));
+        KeeperGear.Dress(player.Find("Keeper"),KeeperGear.Worn(p,false),KeeperGear.Worn(p,true));
     }
     private DungeonInventory bag;
     private string levelNotice, lostRewards;
@@ -167,7 +168,7 @@ public class CombatSystem : MonoBehaviour
             ActiveTrack.Gain(xp);
         if (keeperUp || dragonUp)
         {
-            levelNotice = "LEVEL UP" +
+            levelNotice = "NAIK LEVEL" +
                 (keeperUp ? "    Keeper Lv. " + KeeperLevel : "") +
                 (dragonUp ? "    "+ActiveDragon+" Lv. " + DragonLevel : "");
             noticeUntil = Time.time + 2.4f;
@@ -246,14 +247,14 @@ public class CombatSystem : MonoBehaviour
             if(!journey.TakeBossChest(nearest.coins,nearest.ore,nearest.potions))
             {
                 bag.Offer(null);
-                levelNotice="Save gagal. Peti tetap ada. Coba lagi.";
+                levelNotice="Gagal menyimpan. Peti tetap ada. Coba lagi.";
                 noticeUntil=Time.time+3;
                 return;
             }
         }
         else if (!bag.Store(nearest.coins, nearest.ore, nearest.potions)) return;
         AddPopup(player.position + Vector3.up * 2.8f,
-            "+ Loot", new Color(1f, 0.8f, 0.25f));
+            "+ Barang", new Color(1f, 0.8f, 0.25f));
         Destroy(nearest.model.gameObject);
         drops.Remove(nearest);
         var current = GetComponent<DungeonPuzzleSystem>();
@@ -265,8 +266,8 @@ public class CombatSystem : MonoBehaviour
         if (failed || journey.InCamp) return;
         failed = true;
         lostRewards = "Level " + journey.Stage.Number + "    /    " + earned +
-            " EXP dan loot percobaan ini hilang. Progres sebelumnya aman.";
-        if (journey.Replay) lostRewards = "Replay failed. Your Camp save is safe.";
+            " EXP dan barang dari percobaan ini hilang. Progres sebelumnya aman.";
+        if (journey.Replay) lostRewards = "Latihan gagal. Progres di Camp aman.";
         retryAt = Time.unscaledTime + 4f;
         keeperTrack.Reset();
         foreach (var track in tracks) track.Reset();
@@ -299,7 +300,7 @@ public class CombatSystem : MonoBehaviour
         label.fontStyle = FontStyle.Bold;
         label.fontSize = 16;
         label.normal.textColor = new Color(1f, 0.73f, 0.32f);
-        GUI.Label(new Rect(0, mid - 138, width, 30), "CHAPTER 1    /    FIRE DUNGEON", label);
+        GUI.Label(new Rect(0, mid - 138, width, 30), journey.Stage.ChapterLabel+"    /    LV. "+journey.Stage.Number, label);
         label.fontSize = 54;
         label.normal.textColor = new Color(1f, 0.32f, 0.18f);
         GUI.Label(new Rect(0, mid - 105, width, 80), "GAME OVER", label);
@@ -309,9 +310,9 @@ public class CombatSystem : MonoBehaviour
         GUI.Label(new Rect(0, mid, width, 40), lostRewards, label);
         int seconds = Mathf.Max(0, Mathf.CeilToInt(retryAt - Time.unscaledTime));
         label.normal.textColor = new Color(1f, 0.77f, 0.44f);
-        GUI.Label(new Rect(0, mid + 54, width, 40), "Restarting in " + seconds + "s", label);
+        GUI.Label(new Rect(0, mid + 54, width, 40), "Mengulang dalam " + seconds + "s", label);
         label.fontSize = 14;
-        GUI.Label(new Rect(0, mid + 94, width, 30), "Press R or tap to retry now", label);
+        GUI.Label(new Rect(0, mid + 94, width, 30), "Tekan R atau ketuk untuk mengulang", label);
     }
 
     private int defeatedEnemies;
@@ -328,7 +329,7 @@ public class CombatSystem : MonoBehaviour
             if(!drop.chest || !drop.model) continue;
             Vector3 delta=transform.InverseTransformVector(drop.origin-player.position);
             delta.y=0;
-            if(delta.magnitude<=1.8f) return "Tekan F atau ketuk Pick up";
+            if(delta.magnitude<=1.8f) return "Tekan F atau ketuk Ambil";
             string dir=Mathf.Abs(delta.x)>Mathf.Abs(delta.z)
                 ? (delta.x>0?"timur":"barat") : (delta.z>0?"utara":"selatan");
             return "Peti di "+dir+"   /   "+Mathf.CeilToInt(delta.magnitude)+" m";
@@ -407,7 +408,7 @@ public class CombatSystem : MonoBehaviour
         ice=profile.hasGlacius;
         storm=profile.hasVoltra;
         ActiveDragon=profile.activeDragon;
-        playerHealth.Initialize(playerMaxHealth + 10f * profile.armor);
+        playerHealth.Initialize(KeeperGear.Health(playerMaxHealth,KeeperGear.Worn(profile,true)));
         bag = GetComponent<DungeonInventory>();
         if (bag == null) bag = gameObject.AddComponent<DungeonInventory>();
         bag.Initialize(playerHealth);
@@ -426,6 +427,7 @@ public class CombatSystem : MonoBehaviour
         };
 
         CreateSword();
+        KeeperGear.Dress(player.Find("Keeper"),KeeperGear.Worn(profile,false),KeeperGear.Worn(profile,true));
         CreateSlashEffect();
 
         if (journey.InCamp) { initialized = true; return; }
@@ -515,7 +517,7 @@ public class CombatSystem : MonoBehaviour
             if (angle > attackAngle * 0.5f)
                 continue;
 
-            if (enemy.Health.TakeDamage(attackDamage + 3f * (KeeperLevel - 1) + 5f * journey.Profile.blade))
+            if (enemy.Health.TakeDamage(KeeperGear.Attack(attackDamage,KeeperLevel,KeeperGear.Worn(journey.Profile,false))))
             {
                 enemy.ApplyKnockback(direction);
             }
@@ -743,7 +745,7 @@ public class CombatSystem : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!initialized || gameCamera == null)
+        if (!initialized || gameCamera == null || (journey && journey.ShowingResult))
             return;
 
         Color originalColor = GUI.color;
@@ -809,7 +811,7 @@ public class CombatSystem : MonoBehaviour
         GUI.Label(new Rect(35, 78, 224, 22), keeperTrack.Label, textStyle);
         textStyle.fontSize = 12;
         GUI.Label(new Rect(28, 101, 244, 21),
-            "Gold " + Gold + "    Mat " + Materials + (journey.InCamp || journey.Stage.IsBoss ? "    Potion " + Potions : "    Foes " + defeatedEnemies + "/" + guardCount),
+            "Gold " + Gold + "    Mat " + Materials + (journey.InCamp || journey.Stage.IsBoss ? "    Potion " + Potions : "    Musuh " + defeatedEnemies + "/" + guardCount),
             textStyle);
         textStyle.fontSize = 14;
         if (Time.time < noticeUntil)
@@ -822,13 +824,13 @@ public class CombatSystem : MonoBehaviour
 
         GUI.Label(
             new Rect(width - 320, 18, 310, 30),
-            journey.InCamp ? "EMBER CAMP" : journey.Replay ? "REPLAY  /  NO REWARDS" : journey.Stage.Abyss ? "CHAPTER 4 - THE FINAL ABYSS" : journey.Stage.Storm ? "CHAPTER 3 - STORMBOUND RUINS" : journey.Stage.Frozen ? "CHAPTER 2 - THE FROZEN DEPTHS" : "CHAPTER 1 - THE AWAKENING OF FIRE",
+            journey.InCamp ? "EMBER CAMP" : journey.Replay ? "LATIHAN  /  TANPA HADIAH" : journey.Stage.ChapterLabel,
             textStyle
         );
 
         GUI.Label(
             new Rect(20, height - 40, 600, 30),
-            journey.InCamp ? "WASD  Move     F  Interact     I  Inventory" : "WASD: Move   SHIFT: Run   Q: Dodge   SPACE: Jump   J: Attack",
+            journey.InCamp ? "WASD  Bergerak     F  Interaksi     I  Inventaris" : "WASD Gerak   Shift Lari   Q Elak   Spasi Lompat   J Serang",
             textStyle
         );
 

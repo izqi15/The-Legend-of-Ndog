@@ -22,8 +22,7 @@ public sealed class AbyssEpilogue : MonoBehaviour
         var controller=hero.GetComponent<CharacterController>();
         if(controller) controller.enabled=false;
         var fallen=FindAnyObjectByType<MalgrathBoss>();
-        bool atCamp=GetComponent<CampJourney>().InCamp;
-        Vector3 center=transform.TransformPoint(new Vector3(0,.06f,atCamp ? -2f : 10f));
+        Vector3 center=transform.TransformPoint(new Vector3(0,.06f,10));
         if(fallen) fallen.transform.position=center+Vector3.forward*3;
         hero.SetPositionAndRotation(center-Vector3.forward*2,Quaternion.identity);
         var halo=new GameObject("First light").AddComponent<Light>();

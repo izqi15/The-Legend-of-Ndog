@@ -102,6 +102,14 @@ public class PrototypeSetup : MonoBehaviour
             ComponentOrAdd<DungeonPuzzleSystem>().Initialize(player);
             ComponentOrAdd<DungeonMinimap>().Initialize(player, transform.Find(journey.Stage.RootName));
         }
+        if(journey.ResumeFinale)
+        {
+            journey.Bind(player,combat);
+            GetComponent<DungeonMinimap>().enabled=false;
+            playerHealth.IsInvulnerable=true;
+            journey.ContinueFinale();
+            return;
+        }
         ComponentOrAdd<MobileControlsUI>().Initialize();
         if (journey.WaitingForIgnis)
         {
