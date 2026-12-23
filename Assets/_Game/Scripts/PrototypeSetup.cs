@@ -25,6 +25,7 @@ public class PrototypeSetup : MonoBehaviour
     public float cameraSmoothness = 8f;
 
     private Transform player;
+    private DungeonAudio dungeonAudio;
     private CharacterController controller;
     private HealthSystem playerHealth;
     private Camera gameCamera;
@@ -78,6 +79,11 @@ public class PrototypeSetup : MonoBehaviour
 
         CreatePlayer();
         SetupCamera();
+        if(!journey.InCamp)
+        {
+            dungeonAudio=ComponentOrAdd<DungeonAudio>();
+            dungeonAudio.Begin(journey.Stage,journey.ResumeFinale);
+        }
         var combat = ComponentOrAdd<CombatSystem>();
         combat.Initialize(player);
         playerHealth = player.GetComponent<HealthSystem>();
@@ -126,7 +132,9 @@ public class PrototypeSetup : MonoBehaviour
         else if (journey.Stage.IsBoss && (!journey.Replay || journey.Stage.Cryomor || journey.Stage.Voltazar || journey.Stage.Malgrath))
             gameObject.AddComponent<ChapterIntro>().Play(gameCamera,companion.ModelRoot,journey.Stage.IsBoss);
         var pause = new GameObject("Ndog Pause Menu", typeof(RectTransform));
-        pause.AddComponent<NdogMainMenu>().InstallPause(this,playerHealth);
+        var pausePanel=pause.AddComponent<NdogMainMenu>();
+        pausePanel.InstallPause(this,playerHealth);
+        if(dungeonAudio)dungeonAudio.Bind(pausePanel,GetComponent<DungeonInventory>());
     }
 
     public void ReleaseIgnis()
@@ -440,7 +448,14 @@ public class PrototypeSetup : MonoBehaviour
         velocity.y = verticalVelocity;
 
         // Final movement
+        Vector3 originBeforeMove=player.position;
         controller.Move(velocity * dt);
+        if(dungeonAudio)
+        {
+            Vector3 actualMove=player.position-originBeforeMove;
+            actualMove.y=0;
+            dungeonAudio.Walk(actualMove.magnitude,controller.isGrounded && dodgeTimer<=0);
+        }
         model.Pose(facingDirection.magnitude,dodgeTimer>0,controller.isGrounded);
     }
 }

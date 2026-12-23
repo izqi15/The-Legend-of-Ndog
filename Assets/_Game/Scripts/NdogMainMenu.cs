@@ -108,6 +108,7 @@ public sealed class NdogMainMenu : MonoBehaviour
     private DungeonPuzzleSystem puzzle;
     private HealthSystem keeper;
     private bool pauseMode, paused;
+    internal bool DungeonPaused => pauseMode && paused;
     private float previousSpeed;
     private Button shortcut;
     private Image shade;

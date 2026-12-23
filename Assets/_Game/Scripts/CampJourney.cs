@@ -195,11 +195,16 @@ public sealed class CampJourney : MonoBehaviour
                 "Profil tidak bisa dibuka di versi ini. File asli tetap disimpan.\n" + Application.persistentDataPath);
     }
 
+    internal bool CanReadRelic => isActiveAndEnabled && Time.timeScale>0 && !travelling &&
+        !InDialogue && !InForge && !InSanctuary && (!bag || !bag.IsOpen) && !ResumeFinale;
+
     public void Bind(Transform player, CombatSystem battle)
     {
         hero = player;
         combat = battle;
         bag = GetComponent<DungeonInventory>();
+        if(!ResumeFinale && !GetComponent<NdogRelics>())
+            gameObject.AddComponent<NdogRelics>().Place(this,player);
         if (!InCamp && !Replay) return;
         BuildUI();
         if (InCamp)

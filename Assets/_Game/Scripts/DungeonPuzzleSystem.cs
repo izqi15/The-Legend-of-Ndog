@@ -954,6 +954,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
             return;
 
         gateUnlocked = true;
+        GetComponent<DungeonAudio>()?.Play(stage.IsBoss?DungeonCue.Victory:DungeonCue.Seal);
         if (stage.IsBoss)
         {
             bossDownAt = Time.time;
@@ -1061,6 +1062,7 @@ public class DungeonPuzzleSystem : MonoBehaviour
             return;
         }
         levelCompleted = true;
+        if(!stage.IsBoss)GetComponent<DungeonAudio>()?.Play(DungeonCue.Victory);
         playerHealth.IsInvulnerable = true;
         GetComponent<DungeonMinimap>().enabled = false;
     }

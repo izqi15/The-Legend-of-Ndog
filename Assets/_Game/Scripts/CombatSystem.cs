@@ -168,6 +168,7 @@ public class CombatSystem : MonoBehaviour
             ActiveTrack.Gain(xp);
         if (keeperUp || dragonUp)
         {
+            GetComponent<DungeonAudio>()?.Play(DungeonCue.Rise);
             levelNotice = "NAIK LEVEL" +
                 (keeperUp ? "    Keeper Lv. " + KeeperLevel : "") +
                 (dragonUp ? "    "+ActiveDragon+" Lv. " + DragonLevel : "");
@@ -253,6 +254,7 @@ public class CombatSystem : MonoBehaviour
             }
         }
         else if (!bag.Store(nearest.coins, nearest.ore, nearest.potions)) return;
+        GetComponent<DungeonAudio>()?.Play(DungeonCue.Loot);
         AddPopup(player.position + Vector3.up * 2.8f,
             "+ Barang", new Color(1f, 0.8f, 0.25f));
         Destroy(nearest.model.gameObject);
@@ -265,6 +267,7 @@ public class CombatSystem : MonoBehaviour
     {
         if (failed || journey.InCamp) return;
         failed = true;
+        GetComponent<DungeonAudio>()?.Play(DungeonCue.Defeat);
         lostRewards = "Level " + journey.Stage.Number + "    /    " + earned +
             " EXP dan barang dari percobaan ini hilang. Progres sebelumnya aman.";
         if (journey.Replay) lostRewards = "Latihan gagal. Progres di Camp aman.";
@@ -358,6 +361,7 @@ public class CombatSystem : MonoBehaviour
     {
         if (boss == null || enemies.Contains(boss)) return;
         enemies.Add(boss);
+        boss.Health.OnDamaged += damage => GetComponent<DungeonAudio>()?.Play(DungeonCue.Hit);
         boss.Health.OnDamaged += damage => AddPopup(
             boss.transform.position + Vector3.up * 3.8f,
             Mathf.RoundToInt(damage).ToString(), Color.yellow);
@@ -418,6 +422,7 @@ public class CombatSystem : MonoBehaviour
         playerHealth.OnDamaged += damage =>
         {
             hurtTimer = 0.25f;
+            GetComponent<DungeonAudio>()?.Play(DungeonCue.Hurt);
 
             AddPopup(
                 player.position + Vector3.up * 2.2f,
@@ -495,6 +500,7 @@ public class CombatSystem : MonoBehaviour
     {
         attackTimer = attackCooldown;
         swingTimer = 0.25f;
+        GetComponent<DungeonAudio>()?.Play(DungeonCue.Sword);
 
         foreach (DungeonEnemy enemy in enemies)
         {
@@ -551,6 +557,7 @@ public class CombatSystem : MonoBehaviour
 
         enemy.Health.OnDamaged += damage =>
         {
+            GetComponent<DungeonAudio>()?.Play(DungeonCue.Hit);
             AddPopup(
                 enemy.transform.position +
                 Vector3.up * 1.9f,
@@ -562,6 +569,7 @@ public class CombatSystem : MonoBehaviour
         enemy.Health.OnDeath += target =>
         {
             if (failed) return;
+            GetComponent<DungeonAudio>()?.Play(DungeonCue.Growl);
             defeatedEnemies++;
             if (guard.Room == 1) firstRoomLeft--;
             if (journey.Replay) return;

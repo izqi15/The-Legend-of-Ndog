@@ -367,6 +367,7 @@ public class DragonCompanion : MonoBehaviour
         manualAim=releaseAim=false;
         heldAge=0;
         aiming=true;
+        GetComponent<DungeonAudio>()?.Play(DungeonCue.Charge);
         radius=Mathf.Max(.5f,stormRadius);
         windup=Mathf.Clamp(chargeTime,.2f,.85f);
         AimAtKeeper();
@@ -583,6 +584,7 @@ public class DragonCompanion : MonoBehaviour
         if(!struck)
         {
             struck=true;
+            GetComponent<DungeonAudio>()?.Play(DungeonCue.Thunder);
             ElementCast?.Invoke(NdogDragon.Voltra,castOrigin,castFacing,stormRange,skillAngle);
             var ruins=GetComponent<StormboundRuins>();
             if(ruins) ruins.LightningHit(strikePoint,castOrigin,castFacing,stormRange,skillAngle);
@@ -1095,6 +1097,7 @@ if ((keyboardSkill || mobileSkill) && stormAge<0 &&
     private void FireBreath()
     {
         skillTimer = BreathCooldown;
+        GetComponent<DungeonAudio>()?.Play(Active==NdogDragon.Ignis?DungeonCue.Flame:DungeonCue.Ice);
         breathTimer = 0.65f;
 
         Vector3 direction = player.forward;
